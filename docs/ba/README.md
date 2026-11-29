@@ -17,6 +17,7 @@ Tài liệu nghiệp vụ của Yofina Foresight, bắt đầu soạn ngày 22/1
 | [11-can-bang-chi-phi-va-loi-ich.md](11-can-bang-chi-phi-va-loi-ich.md) | Pain point chi phí trả sau quy ra mỗi năm; bên cho vay lời từ đâu; 6 đòn bẩy G1–G6 giúp người dùng đỡ tốn mà MoMo và ngân hàng không thiệt; điểm hòa vốn của bên cho vay; BR-74 đến 76 | G1–G6, G-xx |
 | [12-tong-hop-va-viec-can-chot.md](12-tong-hop-va-viec-can-chot.md) | Tổng hợp kết luận của 01–11 và mọi câu hỏi đang mở, xếp theo thời điểm cần chốt (demo, slide, pilot, phase 4–5, kiểm trong app) | C-, D-, E-, F-, G-, H-, I-xx |
 | [13-tien-do-technical.md](13-tien-do-technical.md) | Bảng điều khiển tiến độ technical: trạng thái FR1–FR15, kịch bản demo, số đo hiện có, việc BA cần báo lại cho technical (T-01 đến T-07), cách cập nhật | T-xx |
+| [14-ke-hoach-hu-ben-vung-loi-dan-slide.md](14-ke-hoach-hu-ben-vung-loi-dan-slide.md) | Kế hoạch hũ bền vững cho demo và slide: câu chuyện của Minh bằng số thật, hai bản lời dẫn cảnh 4 (theo kết quả #66), nội dung trang slide, câu hỏi giám khảo và cách trả lời | — |
 
 **Chuỗi truy vết:** pain point (P) → khoảng trống (G) → FR → BR → AC → tiêu chí trong file phase → test.
 

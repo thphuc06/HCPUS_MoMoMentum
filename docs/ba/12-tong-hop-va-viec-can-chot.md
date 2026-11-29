@@ -68,7 +68,7 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 
 | ID | Câu hỏi | Đề xuất | Ai chốt | Gỡ việc gì |
 |---|---|---|---|---|
-| **#66** | Demo theo kế hoạch bền vững: lộ trình cảnh 4 rút Dự phòng 362.000 ₫ trong khi vẫn chia cho Du lịch (ngược BR-65); ví demo đệm 10% (kế hoạch 15%), không có Quỹ dồn | BA ưu tiên **B** (lộ trình tuân BR-65: bớt phần chia mục tiêu trước khi chạm đệm), **C** (lời dẫn, slide) luôn làm, **A** (đổi tỷ lệ ví demo) chủ dự án quyết. Mở [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | Kỹ thuật, chủ dự án | Cảnh 4, slide |
+| **#66** | Demo theo kế hoạch bền vững: lộ trình cảnh 4 rút Dự phòng 362.000 ₫ trong khi vẫn chia cho Du lịch (ngược BR-65); ví demo đệm 10% (kế hoạch 15%), không có Quỹ dồn | BA ưu tiên **B** (lộ trình tuân BR-65: bớt phần chia mục tiêu trước khi chạm đệm), **C** (lời dẫn, slide) **đã làm 30/11** ở [14](14-ke-hoach-hu-ben-vung-loi-dan-slide.md), **A** (đổi tỷ lệ ví demo) chủ dự án quyết. Mở [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | Kỹ thuật, chủ dự án | Cảnh 4, slide |
 | **BR-80** | Tiền vào khác lương chia sẵn chờ xác nhận (P8) | Hỏi "có phải thu nhập", có thì chia sẵn theo tỷ lệ chờ một chạm. Chờ Phúc ước lượng ở [#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65); không kịp thì lộ trình, slide kể P8 bằng phần lương đã có | Kỹ thuật ước lượng | P8 |
 | NFR-31 | Bật CloudWatch Transaction Search (có phí) | Không bật; màn trace đọc từ `audit_events` đã đủ cho demo | Chủ dự án | Còn treo trong HANDOFF |
 | NFR-34 | Mức ngân sách AWS mỗi tháng | Chốt một con số để đặt cảnh báo | Chủ dự án | — |
