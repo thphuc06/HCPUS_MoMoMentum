@@ -1,4 +1,4 @@
-# Đặc tả luồng hoạt động của ứng dụng
+ Đặc tả luồng hoạt động của ứng dụng
 
 > Viết ngày 24/11/2026, đối chiếu với code trên nhánh `main`: `agent/`, `gateway/tools/ledger/`, `pipelines/forecast/`, `contracts/`, ADR-0002, ADR-0003.
 > Mục đích: hiểu ứng dụng vận hành ra sao từ đầu tới cuối, và có sẵn nguyên liệu để vẽ diagram. Mỗi luồng có một sơ đồ **Mermaid**. GitHub và VS Code (có extension Markdown Preview Mermaid) hiển thị được trực tiếp; dán vào [mermaid.live](https://mermaid.live) để sửa hoặc xuất PNG/SVG.

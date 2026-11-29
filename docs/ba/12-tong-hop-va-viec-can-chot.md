@@ -62,11 +62,14 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 | **C-01** | Câu "còn N ngày tới lương" | Tách hai câu (ngày cạn; số ngày trống tới lương). **Đã có trong app** | 27/11 |
 | **C-08** | Nhãn "do AI tạo" | Đầu khung chat và cuối mỗi câu trả lời. **Đã có trong app** | 27/11 |
 | **FR14** | Cảnh báo khoản chuyển lệch thói quen | Đã mở [#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55) (`needs-triage`) để **chủ dự án quyết** làm bản nhỏ trước 30/11 hay để lộ trình. BA ưu tiên #52, #54 trước | 27/11 (chờ chủ dự án) |
+| **Định hướng** | Cơ cấu hũ theo kế hoạch bền vững (đệm trước mục tiêu, BR-63 đến 68) | **Giữ làm điểm khác biệt** so với ứng dụng thông thường; demo phải thể hiện đúng tinh thần này. Việc cụ thể ở [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | 30/11 |
 
 ### 2.1 Gấp: technical đang chờ (chốt trước hạn tính năng 30/11)
 
 | ID | Câu hỏi | Đề xuất | Ai chốt | Gỡ việc gì |
 |---|---|---|---|---|
+| **#66** | Demo theo kế hoạch bền vững: lộ trình cảnh 4 rút Dự phòng 362.000 ₫ trong khi vẫn chia cho Du lịch (ngược BR-65); ví demo đệm 10% (kế hoạch 15%), không có Quỹ dồn | BA ưu tiên **B** (lộ trình tuân BR-65: bớt phần chia mục tiêu trước khi chạm đệm), **C** (lời dẫn, slide) luôn làm, **A** (đổi tỷ lệ ví demo) chủ dự án quyết. Mở [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | Kỹ thuật, chủ dự án | Cảnh 4, slide |
+| **BR-80** | Tiền vào khác lương chia sẵn chờ xác nhận (P8) | Hỏi "có phải thu nhập", có thì chia sẵn theo tỷ lệ chờ một chạm. Chờ Phúc ước lượng ở [#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65); không kịp thì lộ trình, slide kể P8 bằng phần lương đã có | Kỹ thuật ước lượng | P8 |
 | NFR-31 | Bật CloudWatch Transaction Search (có phí) | Không bật; màn trace đọc từ `audit_events` đã đủ cho demo | Chủ dự án | Còn treo trong HANDOFF |
 | NFR-34 | Mức ngân sách AWS mỗi tháng | Chốt một con số để đặt cảnh báo | Chủ dự án | — |
 | NFR | Nới NFR-01 (lượt đầu phiên lạnh lên 3 giây); duyệt NFR-18, 23, 24, 28, 30, 37, 41, 43, 44 | Duyệt theo đề xuất trong file 04 | Kỹ thuật | — |

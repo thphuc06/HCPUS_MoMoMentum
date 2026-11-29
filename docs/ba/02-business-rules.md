@@ -135,6 +135,7 @@ Bộ 7 hũ cũ (mặc định của onboarding tới 25/11; từ 26/11 thay bằ
 | BR-11 | Khi chia lương: mỗi hũ nhận phần làm tròn xuống, phần dư vào hũ có tỷ lệ lớn nhất. Lịch lương của dự báo dùng cùng cách chia | contracts/README | Code | — | FR1, FR3 |
 | BR-12 | Lương nhận lệch số đã khai quá ngưỡng thì **hỏi có cập nhật lương không**. Độ lệch = (nhận − khai) / khai × 100 | contracts/README | Code | `salary_deviation_ask_percent` (test dùng 10%, cần đối chiếu SSM) | FR1 |
 | BR-13 | **Tiền vào khác lương không phải thu nhập** (bạn trả lại, được cho, thu nhập phụ). Vẫn tính vào tổng số dư; người dùng tự gán vào hũ nếu muốn. Lý do: coi nhầm tiền vay hay tiền trả lại là thu nhập làm kế hoạch lạc quan sai | Proposal §4 | Code | — | FR1, FR3 |
+| BR-80 | **Tiền vào khác lương cũng được chia sẵn, chờ xác nhận** (P8). Khoản đáng kể thì hỏi một câu "Khoản này có phải thu nhập không?" (giữ BR-13: không tự coi là thu nhập). "Có": tạo đề xuất chia theo tỷ lệ hũ, chờ một chạm xác nhận như sự kiện lương (BR-10, BR-11). "Không": giữ ở Tiền vào khác, có thể gợi ý hũ đã chi khoản đó, vẫn chờ xác nhận. Không tự chuyển khi chưa xác nhận (BC-04, BR-45) | Đề xuất 30/11 (P8) | Đề xuất; chờ technical ước lượng ([#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65)) | Ngưỡng "đáng kể": cấu hình | FR1 |
 
 ### B4. Giao dịch và phân loại
 

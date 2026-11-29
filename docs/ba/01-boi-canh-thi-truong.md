@@ -98,6 +98,7 @@ Lưu ý: chưa có nguồn nào cắt đúng nhóm 18–30. Các khảo sát dù
 | P5 | **Quyết định lúc mua dựa trên cảm hứng.** Thiếu hiểu biết và thiếu tự kiểm soát đúng lúc cần | 68,4% chưa học quản lý tài chính; điểm 2,88/5; tự kiểm soát là yếu tố mạnh nhất; 66,5% phải cắt chi khác để trả | Không có bước "kiểm tra trước khi quẹt" |
 | P6 | **Đệm dự phòng mỏng, không biết mình chịu được cú sốc nào.** | Chỉ 47% Gen Z có tiết kiệm đủ hơn 3 tháng | Chương trình nhiệm vụ cố định, không mô phỏng theo dòng tiền của chính mình |
 | P7 | **Chưa tin lời khuyên của AI.** | 82% tin người thân hơn AI; 76% tin app ngân sách | Chat AI tóm tắt, ít giải thích nguồn số và luật đã áp dụng |
+| P8 | **Phải tự chia tiền vào từng hũ mỗi lần có tiền, nên phiền và bỏ giữa chừng** (bổ sung 30/11) | Hơn 90% muốn quản lý, chỉ 8% làm có hệ thống [#11]; Phân Bổ Lương của MoMo chỉ là máy tính gợi ý, "không lưu lại" ([09 mục 2.1](09-phan-tich-doi-thu.md#21-momo)). Ngoài nước: tự động đưa vào chương trình tiết kiệm làm tỷ lệ người tiết kiệm **cao hơn 40 điểm %** [#26]; quy tắc tự động trong app fintech giữ tiết kiệm tốt hơn khi chạy thường xuyên [#27]; chỉ nhắc thì tác dụng nhỏ (+0,5–1,3%) [#28] | Máy tính gợi ý tỷ lệ, mẹo "chia phong bì"; người dùng tự chuyển tay. Chưa ví nào chia sẵn thành các số dư riêng |
 
 ## 6. Khoảng trống thị trường và cách Yofina lấp
 
@@ -107,7 +108,7 @@ Lưu ý: chưa có nguồn nào cắt đúng nhóm 18–30. Các khảo sát dù
 | G2 | **Nghĩa vụ nhỏ nằm trong kế hoạch**: trả sau, vay, trọ, hóa đơn, thuê bao cùng một lịch tiền ra | P2, P3 | Quản lý nghĩa vụ, trả sau tự sinh | FR4 |
 | G3 | **Tổng chi phí thật lúc mua**: gốc cộng phí, hũ nào hụt tháng sau | P3, P5 | F3 Kiểm tra trước khi quẹt | FR6 |
 | G4 | Mô phỏng "**nếu thì**" bằng hội thoại trên dòng tiền của chính mình | P1, P5 | F2 What-if | FR5 |
-| G5 | **Hũ có số dư riêng**, chia lương một chạm, phân hũ tự động, chỉ hỏi khi đáng hỏi | P4 | Hồ sơ, hũ, sổ cái; phân hũ tự động | FR1, FR2 |
+| G5 | **Hũ có số dư riêng**, chia lương một chạm, phân hũ tự động, chỉ hỏi khi đáng hỏi (P8: tiền chia sẵn, chỉ chờ một chạm xác nhận; lương đã có, tiền vào khác lương ở BR-80) | P4 | Hồ sơ, hũ, sổ cái; phân hũ tự động | FR1, FR2 |
 | G6 | **Cú sốc cá nhân hóa** và lộ trình tự sửa khi hành vi đổi | P6 | F4 Điểm chống chịu, F5 Lộ trình | FR7, FR8 |
 | G7 | **Lời khuyên có lý do kiểm chứng được**: số từ engine, bảng "Vì sao", luật suitability | P7 | Lớp suitability và "Vì sao" | FR11, FR12 |
 
@@ -183,3 +184,6 @@ Lưu ý: chưa có nguồn nào cắt đúng nhóm 18–30. Các khảo sát dù
 | 23 | [Shopee Blog: SPayLater là gì](https://shopee.vn/blog/spaylater-la-gi/) | 19/05/2026 | Trang của nhà cung cấp | Trung bình–cao |
 | 24 | [Viettel Money trên App Store](https://apps.apple.com/vn/app/viettel-money/id1344204781) | 2026 | Mô tả ứng dụng | Trung bình |
 | 25 | [Blog MoMo: Các ví trả sau dễ duyệt nhất](https://www.momo.vn/blog/cac-vi-tra-sau-de-duyet-nhat-hien-nay-c116dt2286) | Số liệu "cập nhật đến 10/2025" | Doanh nghiệp so sánh đối thủ | Thấp (cũ, bên cạnh tranh viết) |
+| 26 | [Berk, Choi, Garg, Beshears, Laibson: tự động đưa vào chương trình tiết kiệm ngắn hạn (NBER 32581)](https://www.nber.org/system/files/working_papers/w32581/w32581.pdf) | Bản sửa 04/2025 | Thử nghiệm ngẫu nhiên, Mỹ | Cao (bằng chứng nhân quả; ngoài mốc 12 tháng, xem tiêu chí ở 08 mục 3.4) |
+| 27 | [Gargano, Rossi: Set it and forget it, quy tắc tiết kiệm tự động trong app fintech](https://www.business.rutgers.edu/sites/default/files/documents/set-it-and-forget-it.pdf) | 10/2025 | Bài nghiên cứu | Trung bình |
+| 28 | [Wharton Knowledge: nhắc tiết kiệm qua email, megastudy khoảng 2 triệu khách ngân hàng](https://knowledge.wharton.upenn.edu/article/can-reminders-help-you-save-more-money/) | — | Bài tóm tắt nghiên cứu | Trung bình |
