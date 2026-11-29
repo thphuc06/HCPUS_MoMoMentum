@@ -2,6 +2,7 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ReviewListResponse } from '@/api/reviewSchemas'
+import { SLOW_START_HINT_MS } from '@/components/StateViews'
 import { restFixture, validBlock } from '@/test/fixtures'
 import { backend, bodyOf, callsTo, json, mountApp, runCalls } from '@/test/mountApp'
 import { runFinished, runStarted, sseResponse, textMessage } from '@/test/sse'
@@ -250,6 +251,26 @@ describe('Tổng quan', () => {
     await userEvent.setup().click(within(alert).getByRole('button', { name: 'Thử lại' }))
     expect(await screen.findByTestId('balance-total')).toBeInTheDocument()
     expect(callsTo(calls, 'GET', '/overview')).toHaveLength(2)
+  })
+
+  it('tải lâu (lần đầu, Aurora đang ngủ): quá ngưỡng thì báo máy chủ đang khởi động; tải xong thì thôi', async () => {
+    // Đồng hồ thật (đồng hồ giả chập chờn khi cả bộ chạy song song); hẹn giờ của dòng báo có test riêng ở StateViews.test.
+    let release!: () => void
+    const gate = new Promise<void>((r) => (release = r))
+    mountApp(
+      backend({
+        'GET /overview': async () => {
+          await gate
+          return restFixture('OverviewResponse.minh')
+        },
+      }),
+    )
+    expect(await screen.findByTestId('overview-skeleton')).toBeInTheDocument()
+    expect(screen.queryByText('Đang đánh thức máy chủ')).toBeNull()
+    expect(await screen.findByText('Đang đánh thức máy chủ', {}, { timeout: SLOW_START_HINT_MS + 4_000 })).toBeInTheDocument()
+    release()
+    expect(await screen.findByTestId('balance-total')).toBeInTheDocument()
+    expect(screen.queryByText('Đang đánh thức máy chủ')).toBeNull()
   })
 
   it('tài khoản trắng (chưa khai): chuyển sang onboarding O1', async () => {

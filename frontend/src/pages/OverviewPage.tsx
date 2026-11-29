@@ -6,7 +6,7 @@ import { MiniTimeline } from '@/components/MiniTimeline'
 import { Notice } from '@/components/Notice'
 import { ProactiveCard } from '@/components/ProactiveCard'
 import { TxRow } from '@/components/TxRow'
-import { ErrorState } from '@/components/StateViews'
+import { ErrorState, SlowStartHint } from '@/components/StateViews'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/auth/AuthProvider'
 import { useOverview } from '@/api/OverviewProvider'
@@ -214,6 +214,7 @@ function ForecastNotes({ data }: { data: OverviewResponse }) {
 function LoadingState() {
   return (
     <div aria-busy="true" aria-label="Đang tải số dư" role="status" data-testid="overview-skeleton">
+      <SlowStartHint className="mx-4 mb-3" />
       <div className="px-4">
         <Skeleton className="h-[260px] w-full rounded-sheet" />
       </div>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { RotateCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -41,6 +41,31 @@ export function ListSkeleton({ rows = 4, label = 'Đang tải', rowClass = 'h-[7
       {Array.from({ length: rows }, (_, i) => (
         <Skeleton key={i} className={`${rowClass} w-full rounded-card`} />
       ))}
+    </div>
+  )
+}
+
+/** Sau ngưỡng này mà lần tải đầu chưa xong thì gần như chắc là Aurora đang ngủ (min 0 ACU, tự ngủ sau 10 phút rảnh). */
+export const SLOW_START_HINT_MS = 4_000
+
+/**
+ * Dòng báo "máy chủ đang khởi động" khi khung chờ kéo dài: lần gọi đầu sau lúc DB ngủ mất khoảng 18 đến 20 giây (đo 29/11
+ * qua log Lambda), nên người dùng cần biết app không treo. Chỉ hiện sau SLOW_START_HINT_MS; tải nhanh thì không thấy.
+ */
+export function SlowStartHint({ className }: { className?: string }) {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setShow(true), SLOW_START_HINT_MS)
+    return () => clearTimeout(t)
+  }, [])
+  if (!show) return null
+  return (
+    <div aria-live="polite" className={`flex items-center gap-3 rounded-card bg-surface-2 px-4 py-3 ${className ?? ''}`}>
+      <RotateCw className="size-5 shrink-0 animate-spin text-brand-text" aria-hidden />
+      <div>
+        <p className="text-small font-semibold text-ink">Đang đánh thức máy chủ</p>
+        <p className="text-small text-ink-2">Lần mở đầu có thể mất khoảng 20 giây.</p>
+      </div>
     </div>
   )
 }
