@@ -1,11 +1,12 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { Navigate, useLocation } from 'react-router'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Navigate, useLocation, useNavigate } from 'react-router'
 import { Eye, EyeOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useAuth } from '@/auth/AuthProvider'
 import { AUTH_MESSAGES, AuthError } from '@/auth/types'
 import { useConfig } from '@/AppContext'
+import { decodeDemoLogin } from '@/auth/demoLink'
 
 function Logo() {
   return (
@@ -31,6 +32,27 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const passwordRef = useRef<HTMLInputElement>(null)
+  const navigate = useNavigate()
+  const demoParam = new URLSearchParams(location.search).get('demo')
+  const demoTried = useRef(false)
+
+  // Liên kết demo từ QR (auth/demoLink.ts): đọc một lần rồi xóa khỏi địa chỉ (replace, giữ state "from"). Chỉ tự đăng
+  // nhập khi chưa có phiên. Lỗi thì điền sẵn email, không điền mật khẩu vào ô.
+  useEffect(() => {
+    // Đang có phiên thì <Navigate> bên dưới đã thay địa chỉ (bỏ tham số); không điều hướng thêm kẻo giành nhau.
+    if (!demoParam || status !== 'signedOut' || demoTried.current) return
+    demoTried.current = true
+    navigate({ pathname: location.pathname, search: '' }, { replace: true, state: location.state })
+    const creds = decodeDemoLogin(demoParam)
+    if (!creds) return
+    setEmail(creds.email)
+    setBusy(true)
+    setError(null)
+    signIn(creds.email, creds.password).catch((err: unknown) => {
+      setError(err instanceof AuthError ? err.message : AUTH_MESSAGES.UNKNOWN)
+      setBusy(false)
+    })
+  }, [demoParam, status, navigate, location.pathname, location.state, signIn])
 
   if (status === 'signedIn') {
     const from = (location.state as { from?: string } | null)?.from

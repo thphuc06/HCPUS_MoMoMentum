@@ -107,7 +107,8 @@ export function buildPlan(
       cursor = from + len + f(GAP_S);
     });
     const voiceEnd = voice.length ? voice[voice.length - 1].from + voice[voice.length - 1].len : 0;
-    let duration = Math.max(voiceEnd + f(TAIL_S), f(app?.minSeconds ?? 0), f(2));
+    const minSeconds = sc.kind === "app" || sc.kind === "end" ? (sc.minSeconds ?? 0) : 0;
+    let duration = Math.max(voiceEnd + f(TAIL_S), f(minSeconds), f(2));
     if (app?.holdClip && clip) duration = Math.max(duration, clip.editedLen);
     return { id: sc.id, duration, voice, clip };
   });

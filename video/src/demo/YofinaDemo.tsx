@@ -2,6 +2,7 @@ import React from "react";
 import { getStaticFiles, staticFile, type CalculateMetadataFunction } from "remotion";
 import { fade } from "@remotion/transitions/fade";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { Soundtrack } from "./Soundtrack";
 import { AppScene } from "./AppScene";
 import { ArchScene } from "./ArchScene";
 import { EndScene } from "./EndScene";
@@ -14,6 +15,8 @@ export type YofinaDemoProps = {
   clips: "auto" | "off";
   /** Ghi đè dữ liệu từng cảnh theo id (thử nghiệm qua --props, không cần sửa scenes.ts). */
   overrides?: Record<string, Partial<SceneData>>;
+  /** Tài khoản demo hiện ở cảnh kết. Không commit: truyền lúc render bằng `--props=login.local.json` (gitignore). */
+  login?: { user: string; password: string };
   /** Do calculateMetadata điền. */
   plan?: DemoPlan;
   scenes?: SceneData[];
@@ -31,7 +34,7 @@ export const calculateDemoMetadata: CalculateMetadataFunction<YofinaDemoProps> =
   return { durationInFrames: plan.total, fps: FPS, props: { ...props, plan, scenes } };
 };
 
-export const YofinaDemo: React.FC<YofinaDemoProps> = ({ plan, scenes }) => {
+export const YofinaDemo: React.FC<YofinaDemoProps> = ({ plan, scenes, login }) => {
   if (!plan || !scenes) return null;
   const items: React.ReactNode[] = [];
   scenes.forEach((sc, i) => {
@@ -50,9 +53,9 @@ export const YofinaDemo: React.FC<YofinaDemoProps> = ({ plan, scenes }) => {
         {sc.kind === "intro" && <IntroScene data={sc} plan={p} />}
         {sc.kind === "app" && <AppScene data={sc} plan={p} />}
         {sc.kind === "arch" && <ArchScene plan={p} />}
-        {sc.kind === "end" && <EndScene data={sc} plan={p} />}
+        {sc.kind === "end" && <EndScene data={sc} plan={p} login={login} />}
       </TransitionSeries.Sequence>,
     );
   });
-  return <TransitionSeries>{items}</TransitionSeries>;
+  return <><Soundtrack /><TransitionSeries>{items}</TransitionSeries></>;
 };

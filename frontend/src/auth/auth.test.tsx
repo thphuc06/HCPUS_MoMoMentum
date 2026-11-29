@@ -9,6 +9,7 @@ import { fakeAuth, session } from '@/test/helpers'
 import { AuthProvider, MIN_TTL_FOR_CALL_MS, REFRESH_LEAD_MS, useAuth } from './AuthProvider'
 import { RequireAuth } from './RequireAuth'
 import { AuthError, type AuthSession } from './types'
+import { encodeDemoLogin } from './demoLink'
 
 const config: Config = {
   region: 'ap-southeast-1',
@@ -75,7 +76,8 @@ describe('route guard', () => {
     const router = renderRoutes(auth)
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
     const user = userEvent.setup()
-    await user.type(screen.getByLabelText('Email'), 'a@example.invalid')
+    // Router đổi địa chỉ trước khi React vẽ xong trang: chờ ô nhập xuất hiện (khi cả bộ chạy song song, body có lúc còn rỗng).
+    await user.type(await screen.findByLabelText('Email'), 'a@example.invalid')
     await user.type(screen.getByLabelText('Mật khẩu'), 'mat-khau-test')
     await user.click(screen.getByRole('button', { name: 'Đăng nhập' }))
     expect(await screen.findByText('Nội dung riêng tư')).toBeInTheDocument()
@@ -113,6 +115,44 @@ describe('màn Đăng nhập', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Email hoặc mật khẩu chưa đúng')
     expect(router.state.location.pathname).toBe('/login')
     expect(screen.getByRole('button', { name: 'Đăng nhập' })).toBeEnabled()
+  })
+
+  it('mở bằng liên kết demo (QR): tự đăng nhập rồi xóa tham số khỏi địa chỉ', async () => {
+    const auth = fakeAuth(null)
+    const router = renderRoutes(auth, config, `/login?demo=${encodeDemoLogin('demo@example.invalid', 'mat-khau-demo')}`)
+    expect(await screen.findByText('Nội dung riêng tư')).toBeInTheDocument()
+    expect(auth.signIn).toHaveBeenCalledTimes(1)
+    expect(auth.signIn).toHaveBeenCalledWith('demo@example.invalid', 'mat-khau-demo')
+    expect(router.state.location.search).toBe('')
+  })
+
+  it('liên kết demo khi đang có phiên: giữ phiên hiện tại, không đăng nhập lại', async () => {
+    const auth = fakeAuth(session())
+    const router = renderRoutes(auth, config, `/login?demo=${encodeDemoLogin('demo@example.invalid', 'x')}`)
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+    expect(auth.signIn).not.toHaveBeenCalled()
+    expect(router.state.location.search).toBe('')
+  })
+
+  it('liên kết demo sai mật khẩu: báo lỗi, điền sẵn email, không lộ mật khẩu ở ô nhập hay địa chỉ', async () => {
+    const auth = fakeAuth(null)
+    auth.signIn = vi.fn(async () => {
+      throw new AuthError('INVALID_CREDENTIALS')
+    })
+    const router = renderRoutes(auth, config, `/login?demo=${encodeDemoLogin('demo@example.invalid', 'mat-khau-cu')}`)
+    expect(await screen.findByRole('alert')).toHaveTextContent('Email hoặc mật khẩu chưa đúng')
+    expect(router.state.location.pathname).toBe('/login')
+    expect(router.state.location.search).toBe('')
+    expect(screen.getByLabelText('Email')).toHaveValue('demo@example.invalid')
+    expect(screen.getByLabelText('Mật khẩu')).toHaveValue('')
+  })
+
+  it('tham số demo hỏng: không gọi đăng nhập, xóa tham số, form bình thường', async () => {
+    const auth = fakeAuth(null)
+    const router = renderRoutes(auth, config, '/login?demo=khong-hop-le')
+    await waitFor(() => expect(router.state.location.search).toBe(''))
+    expect(auth.signIn).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'Đăng nhập' })).toBeDisabled()
   })
 
   it('ô mật khẩu ẩn ký tự, có nút hiện/ẩn', async () => {

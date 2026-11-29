@@ -1,0 +1,61 @@
+// Dữ liệu cột kể chuyện (StoryPanel.tsx); file .ts để scripts/audio-plan.mjs đặt SFX theo cùng mốc.
+
+/**
+ * Một nhịp kể chuyện ở cột trái (giây nguồn `at`). `count`: hero có "{n}", số chạy từ `from` tới `to` (đếm lên hoặc
+ * xuống) với `digits` chữ số thập phân. `fly`: một khung sáng bay từ spotlight đang mở trên màn app sang hero, để mắt
+ * người xem đi theo con số từ app sang tiêu đề.
+ */
+export type Beat = {
+  at: number;
+  eyebrow: string;
+  hero: string;
+  detail: string;
+  tone?: string;
+  count?: { from: number; to: number; digits?: number };
+  fly?: boolean;
+};
+export const beats: Record<string, Beat[]> = {
+  "1": [
+    { at: 1.5, eyebrow: "THE QUESTION", hero: "Will it last?", detail: "Minh checks the days ahead, jar by jar." },
+    { at: 6.8, eyebrow: "THE GAP", hero: "12 days short", detail: "Food runs dry on 23 Nov. Payday is 5 Dec.", tone: "#ff9eb8" },
+    { at: 38, eyebrow: "THE NEXT STEP", hero: "A warning. A way forward.", detail: "His spending habits help explain what to do next." },
+  ],
+  "2": [
+    { at: 4, eyebrow: "A SMALL DECISION", hero: "A 55k coffee?", detail: "Minh asks before spending." },
+    { at: 14.9, eyebrow: "A CLEARER CHOICE", hero: "Choose the right jar", detail: "Entertainment can cover it. Food is already short.", tone: "#9be7c2" },
+  ],
+  "3": [
+    { at: 1, eyebrow: "THE TEMPTATION", hero: "Buy now…", detail: "Headphones today. A bill on payday." },
+    { at: 12.4, eyebrow: "THE CONSEQUENCE", hero: "{n}m short", count: { from: 0, to: 1.17, digits: 2 }, fly: true, detail: "The obligations jar cannot cover the projected bill.", tone: "#ff9eb8" },
+    { at: 59.633, eyebrow: "THE TRADE-OFF", hero: "Wait, or use the buffer?", detail: "Minh can compare the impact before choosing." },
+    { at: 71.2, eyebrow: "THE CONTROL", hero: "Minh decides", detail: "Nothing moves without his confirmation.", tone: "#9be7c2" },
+  ],
+  "4": [
+    { at: 5.6, eyebrow: "A HARDER QUESTION", hero: "Two months without work?", detail: "Test a shock before it happens." },
+    { at: 10.0, eyebrow: "RESILIENCE SCORE", hero: "{n} / 100", count: { from: 29, to: 12 }, fly: true, detail: "Two months without income: down 17 points.", tone: "#ff9eb8" },
+    { at: 12.25, eyebrow: "THE RESULT", hero: "{n} days", count: { from: 0, to: 26 }, fly: true, detail: "Estimated runway. Resilience falls from 29 to 12.", tone: "#ff9eb8" },
+  ],
+  "5": [
+    { at: 7.2, eyebrow: "ONE GOAL", hero: "5 million before Tet", detail: "Turn an intention into a plan." },
+    { at: 50.2, eyebrow: "A PATH FORWARD", hero: "3 stages. 4 steps.", detail: "Each step has a reason. Essentials stay in view." },
+    { at: 75, eyebrow: "HIS CHOICE", hero: "Ready to adopt", detail: "Yofina proposes the plan. Minh chooses to use it.", tone: "#9be7c2" },
+  ],
+  "6": [
+    { at: 9.2, eyebrow: "THEN LIFE CHANGES", hero: "More meals out", detail: "Two weeks of spending outside the wallet." },
+    { at: 31.4, eyebrow: "NEW EVIDENCE", hero: "{n} transactions", count: { from: 0, to: 32 }, fly: true, detail: "Minh reviews the statement before adding it." },
+    { at: 87.8, eyebrow: "A NEW PROPOSAL", hero: "The plan changes too", detail: "Compare the new version and see why it changed.", tone: "#9be7c2" },
+    { at: 124.7, eyebrow: "A CLEAR BOUNDARY", hero: "Spending guidance", detail: "Stock-picking advice stays outside its scope." },
+  ],
+  "7": [
+    { at: 5.6, eyebrow: "ONE MORE WAY IN", hero: "A receipt is enough", detail: "Bring outside spending into the picture." },
+    { at: 20.6, eyebrow: "PRIVACY FIRST", hero: "Names masked", detail: "Personal details are masked before saving.", tone: "#9be7c2" },
+  ],
+};
+
+export const storyTitles: Record<string, string> = {
+  "1": "Payday is still\n14 days away.", "2": "Small spend.\nBetter decision.",
+  "3": "What happens\non payday?", "4": "How long could\nMinh hold out?",
+  "5": "Give his goal\na way forward.", "6": "Life changes.\nHis plan should too.",
+  "7": "More context.\nLess exposed.", "8": "Clarity today.\nA fresh view tomorrow.",
+};
+
