@@ -2,9 +2,24 @@
 
 > **Quy ước**: cuối mỗi phiên **ghi đè** phần trạng thái, giữ file khoảng 100 dòng. Lịch sử (số đo từng lượt, việc đã làm) chỉ ghi vào [docs/ai-log/](docs/ai-log/README.md), không chép thêm mục theo ngày vào đây. Bản dài trước khi cắt (28/11): `git show bf52cae:HANDOFF.md`.
 
-Cập nhật **28/11 tối**. Runtime **v38** đang phục vụ qua endpoint DEFAULT (READY 17:22 +07), gói `agent-ec81c1d99c5e.zip`. Mã của gói này nằm trên `main` từ nhánh `fix/purchase-funding-28-11` (v37 `bfe9dfb` cộng luật chọn nguồn trả của mô phỏng mua hàng); đã đối chiếu từng tệp `.py` của `yofina_agent` (29) và `yofina_core` (25) trong zip với mã commit: khớp hết. Amplify **job 30**, migration tới **0059**, Aurora **min 0**. Video demo dài 2:58, MP4 ở Drive, mã ở [video/](video/README.md).
+Cập nhật **28/11 tối**. Runtime **v38** đang phục vụ qua endpoint DEFAULT (READY 17:22 +07), gói `agent-ec81c1d99c5e.zip`. Mã của gói này nằm trên `main` từ nhánh `fix/purchase-funding-28-11` (v37 `bfe9dfb` cộng luật chọn nguồn trả của mô phỏng mua hàng); đã đối chiếu từng tệp `.py` của `yofina_agent` (29) và `yofina_core` (25) trong zip với mã commit: khớp hết. Amplify **job 32** (29/11: tự đăng nhập qua QR, báo "máy chủ đang khởi động"), migration tới **0059**, Aurora **min 0**. Video demo dài 2:58, MP4 ở Drive, mã ở [video/](video/README.md).
 
 > **Chưa chạy golden eval trên v37 và v38** (chủ dự án hoãn ngày 28/11, kể cả phase 3 và 4). Eval đầy đủ gần nhất là v36. Lượt v37 dừng ở `clarify-funding` sau G3 14/17, G4 1/2 (ca này đã sửa ở v38, mới kiểm tay hai lượt trên Runtime). Chạy lại golden phase 3 và 4 trước khi coi v38 là nền cho freeze.
+
+## Máy local của chủ dự án
+
+- `main` local còn 3 commit chưa push (`b4de12f` sửa CORS, alarm Guardrail chuyển sang Agent, đọc câu hỏi nhiều dòng trong `clarify.py`; cộng hai merge). Chưa deploy, không thuộc Runtime v38; PR video ngày 29/11 tách khỏi chúng. Quyết định đẩy hay bỏ trước freeze 01/12.
+
+## Video demo v4 (29/11, PR `p6/video-v4-qr`)
+
+- Bản đã chọn trước đó: `video/out/yofina-demo-intro-outro-music.mp4` (27/11), chỉ có nhạc ở intro và outro.
+- v4 đang làm theo lựa chọn của chủ dự án: nhạc nền nhỏ chạy suốt video; ở cảnh 1 có biểu đồ quạt Monte Carlo minh họa, đường trung vị cạn đúng 23/11; các số chính bay từ spotlight sang cột trái rồi đếm số; SFX tổng hợp, mốc lấy từ `scenes.ts`. Lệnh và bốn bài nhạc ứng viên (không đăng ký Content ID) ở [video/README.md](video/README.md).
+- Cảnh kết có mã QR tới app và tài khoản demo **giamkhao2** (chủ dự án chọn 29/11, dùng mật khẩu hiện tại). Email và mật khẩu không commit. Chủ dự án tự tạo `video/login.local.json` (gitignore) từ secret, lệnh chạy ở gốc repo, không in gì ra:
+  `uv run python -c "import json,sys; sys.path.insert(0,'scripts'); from _demo_auth import demo_accounts; a=demo_accounts()['giamkhao2']; json.dump({'login':{'user':a['email'],'password':a['password']}}, open('video/login.local.json','w',encoding='utf-8'))"`
+  Đổi mật khẩu theo #35 thì video cũ sẽ hiện mật khẩu sai: tạo lại file rồi render lại. Ai xem video cũng đăng nhập được giamkhao2, nên đặt lại dữ liệu tài khoản này trước buổi chấm.
+- QR cuối video **tự đăng nhập**: QR chứa `/#/login?demo=<base64url email+mật khẩu>`; LoginPage đọc một lần, xóa tham số, tự đăng nhập khi chưa có phiên. Đã deploy (Amplify job 31, rồi job 32 thêm dòng báo chờ) và merge vào `main` qua PR `p6/video-v4-qr`.
+- **Lần mở app đầu chậm khoảng 18,6 s** (đo 29/11 qua log `yofina-ledger`: 2 lượt đầu 18,6 s và 18,7 s, trong đó Lambda lạnh chỉ khoảng 1 s; các lượt sau dưới 0,6 s) vì Aurora min 0 tự ngủ sau 600 s. QR tự đăng nhập làm ai quét cũng gặp ngay chỗ chậm này. **Chủ dự án chốt 29/11: không bật 0,5 ACU (không có ngân sách), giữ min 0 tới hết chung kết**, chấp nhận lần mở đầu chậm khoảng 20 giây. Tổng quan có dòng báo "Đang đánh thức máy chủ" khi tải quá 4 giây (job 32).
+- **Chờ chủ dự án chọn bài nhạc.** Tải MP3 về `video/public/music/bed-src.mp3`, rồi chạy `mix.py` và bước mux. Không phải render lại hình.
 
 ## Hạn
 
@@ -27,7 +42,7 @@ Tính năng 30/11 · freeze 01/12 · RC và eval cuối 02/12 (#34, #35) · **n�
 2. **Tính năng trước 30/11**: #52 (phí trả chậm Trả sau), #54 (G1 chi phí trả sau quy ra năm), #53 (BR-79, chờ ước lượng), #55 (FR14, chờ chủ dự án), #47 (bộ nhớ lưu yêu cầu bị luật chặn), #31 (20 câu giữ riêng, người viết), #30 (chờ BA chốt C-02).
 3. **Kiểm job đêm 29/11 02:00 chạy 6/6** (Step Functions `yofina-nightly`), vì trust policy Scheduler đã đổi ở #50.
 4. **Freeze 01/12**: #45 (preflight, eval_summary, runbook), #32. Bỏ CORS localhost ở bản RC: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest.
-5. **RC 02/12**: #34 (eval cuối đầy đủ), #35 (Aurora 0,5 ACU tới 11/12, đổi mật khẩu demo, trần SSM, preflight). Đi lại 6 cảnh và sửa số lời dẫn (#4).
+5. **RC 02/12**: #34 (eval cuối đầy đủ), #35 (đổi mật khẩu demo, trần SSM, preflight; **không** bật Aurora 0,5 ACU, chủ dự án chốt 29/11). Đi lại 6 cảnh và sửa số lời dẫn (#4).
 6. **Nộp 03/12**: #36 (bộ nộp, link video vào README), #37 (slide), #33 (số kinh doanh).
 7. **Dọn repo, chờ chủ dự án duyệt**: đánh tag rồi bỏ `spikes/` khỏi `main` (22 tài liệu đang trỏ tới, phải sửa link); bỏ ảnh PNG cũ ở `docs/research/assets/frontend-spike/`.
 8. Còn mở từ trước, cần soát để đóng: #2–#7, #9, #11, #13–#15, #19, #21, #23, #39.
@@ -44,7 +59,7 @@ Tính năng 30/11 · freeze 01/12 · RC và eval cuối 02/12 (#34, #35) · **n�
 - Bảy stack Yofina `*_COMPLETE`; danh sách ở [docs/aws-resources.md](docs/aws-resources.md). App: `https://main.dcrwn4u7vqklo.amplifyapp.com`.
 - Router Claude Haiku 4.5 (Nova 2 Lite dự phòng), planner Sonnet 4.6. Memory `yofina_memory` có hai strategy override (`preferences_vi`, `facts_vi`), hợp nhất bằng Haiku 4.5.
 - Sáu tài khoản demo (`minh`, `lan`, `khoa`, `giamkhao1`–`3`); mật khẩu trong secret `yofina-demo-accounts`. **Mật khẩu đã lộ trong lịch sử chat 23/11: đổi trước buổi chấm (#35).** Chỉ `minh` thuộc nhóm `ops`. Lần đặt lại cuối: 28/11 sau eval. Bộ nhớ của `minh`, `giamkhao1`, `giamkhao2` trống.
-- Aurora `yofina-db` min 0 (lần gọi đầu chậm 15–20 s). Trước buổi chấm: `uv run scripts/cdk.py deploy YofinaData --require-approval never -c dbMinAcu=0.5`, xong trả về `-c dbMinAcu=0`.
+- Aurora `yofina-db` min 0 (lần gọi đầu chậm 15–20 s). **Giữ min 0 cả khung chấm** (chủ dự án chốt 29/11, không có ngân sách cho 0,5 ACU); không deploy `-c dbMinAcu=0.5` nếu chủ dự án không đổi ý.
 - Snapshot Aurora `yofina-db-pre-0057-20261126` giữ tới sau 03/12, rồi xóa.
 - Cùng tài khoản AWS có tài nguyên của dự án khác: `Jars*`, `jars-dev-db`, EC2 `sidewalk-labelstudio`. Không đụng tới.
 
