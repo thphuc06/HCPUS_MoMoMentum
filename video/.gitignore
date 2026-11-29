@@ -9,3 +9,10 @@ out
 # Đoạn quay app thật (MP4 lớn, chữ trên màn) và mẫu giọng thử: giữ ở máy, không đưa vào repo
 public/rec/
 voice-samples/
+
+# Original synth bed regenerated with scripts/music.py
+public/music/*.wav
+public/music/*.mp3
+
+# Tài khoản demo cho cảnh kết (props lúc render), không commit
+login.local.json

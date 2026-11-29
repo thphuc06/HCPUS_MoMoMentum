@@ -45,6 +45,29 @@ export type NightlyStats = {
   latestSeconds: number;
 };
 
+/**
+ * Biểu đồ quạt minh họa Monte Carlo ở cột trái (cảnh 1). Thời gian là giây nguồn của clip. Ngày cạn, ngày lương, số ngày
+ * trống và số dư lấy từ màn app (REPORT.md cảnh 1, 2); mức chi trung bình theo ngày trong tuần chỉ để vẽ minh họa và được
+ * chọn để đường trung vị cạn đúng ngày app báo (scripts/check-fan.mjs kiểm điều này).
+ */
+export type FanSpec = {
+  at: number;
+  dryAt: number;
+  until: number;
+  balance: number;
+  days: number;
+  /** Chỉ số ngày cạn tính từ hôm nay (0 = hôm nay). */
+  dryDay: number;
+  emptyDays: number;
+  todayLabel: string;
+  dryLabel: string;
+  paydayLabel: string;
+  /** Chi trung bình mỗi ngày, bắt đầu từ hôm nay, lặp theo tuần. */
+  dailyMean: number[];
+  paths: number;
+  seed: number;
+};
+
 export type AppScene = {
   kind: "app";
   /** Số cảnh, khớp tiêu đề `## <số> ·` trong narration.md. */
@@ -58,6 +81,8 @@ export type AppScene = {
   minSeconds?: number;
   /** true: cảnh dài ít nhất bằng clip đã cắt và tua. */
   holdClip?: boolean;
+  /** Biểu đồ quạt minh họa thay cột kể chuyện trong khoảng [at, until]. */
+  fan?: FanSpec;
   /** Chỉ cảnh 8: thẻ batch đêm; `stats: null` là chưa có số (giai đoạn 1). */
   nightly?: { at?: number; stats: NightlyStats | null };
 };
@@ -71,7 +96,15 @@ export type IntroScene = {
   spends: { label: string; amount: number }[];
 };
 export type ArchScene = { kind: "arch"; id: string };
-export type EndScene = { kind: "end"; id: string; title: string; tagline: string };
+export type EndScene = {
+  kind: "end";
+  id: string;
+  title: string;
+  tagline: string;
+  /** Mã QR và dòng địa chỉ ở thẻ "Try it live". Email và mật khẩu KHÔNG nằm ở đây: lấy từ props `login` lúc render. */
+  url: string;
+  minSeconds?: number;
+};
 export type SceneData = IntroScene | AppScene | ArchScene | EndScene;
 
 export const FEATURE_NAMES: Record<string, string> = {
@@ -121,6 +154,22 @@ export const SCENES: SceneData[] = [
         { from: 6.8, to: 9.2, box: { x: 24, y: 2, w: 346, h: 166 } },
         { from: 38.0, box: { x: 16, y: 205, w: 358, h: 245 } },
       ],
+    },
+    // 21/11/2026 là thứ Bảy: hai ngày cuối tuần chi nhiều hơn (Hồ sơ: chi cuối tuần 47%).
+    fan: {
+      at: 4.8,
+      dryAt: 6.8,
+      until: 37.9,
+      balance: 380000,
+      days: 14,
+      dryDay: 2,
+      emptyDays: 12,
+      todayLabel: "21/11",
+      dryLabel: "23/11",
+      paydayLabel: "05/12",
+      dailyMean: [180000, 180000, 95000, 95000, 95000, 95000, 95000],
+      paths: 140,
+      seed: 21,
     },
     labels: [
       { vi: "Hũ Ăn uống dự kiến cạn ngày 23/11", en: "Food jar expected to run dry on 23/11", from: 1.5, to: 9.267 },
@@ -349,5 +398,13 @@ export const SCENES: SceneData[] = [
     nightly: { stats: { runs: 10, succeeded: 9, failed: 1, latest: "27/11 02:00", latestSeconds: 32.5 } },
   },
   { kind: "arch", id: "9" },
-  { kind: "end", id: "10", title: "Yofina Foresight", tagline: "See which jar runs dry, before it does." },
+  {
+    kind: "end",
+    id: "10",
+    title: "Yofina Foresight",
+    tagline: "See which jar runs dry, before it does.",
+    url: "https://main.dcrwn4u7vqklo.amplifyapp.com",
+    // Giữ thẻ đăng nhập đủ lâu để quét QR; tổng video vẫn dưới 3:00 (scripts/check-edit.mjs in tổng).
+    minSeconds: 7.4,
+  },
 ];

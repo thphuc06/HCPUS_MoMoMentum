@@ -9,6 +9,8 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
+import { FanChart } from "./FanChart";
+import { StoryPanel, storyTitles } from "./StoryPanel";
 import { Phone } from "../Phone";
 import { c, font } from "../theme";
 import { FEATURE_NAMES, type AppScene as AppSceneData, type Label } from "./scenes";
@@ -27,6 +29,14 @@ const PHONE_LEFT = 1920 - 150 - (SCREEN_W + BEZEL * 2);
 const PHONE_TOP = (1080 - (SCREEN_H + BEZEL * 2)) / 2;
 const COL_LEFT = 110;
 const COL_W = PHONE_LEFT - COL_LEFT - 90;
+
+/** Hộp CSS px trên viewport app -> toạ độ khung 1920×1080 (màn điện thoại không zoom, chỉ thu theo K). */
+export const boxToFrame = (b: { x: number; y: number; w: number; h: number }) => ({
+  x: PHONE_LEFT + BEZEL + b.x * K,
+  y: PHONE_TOP + BEZEL + b.y * K,
+  w: b.w * K,
+  h: b.h * K,
+});
 
 export const Night: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
@@ -199,7 +209,7 @@ const SpedUp: React.FC<{ fr: number; plan: ScenePlan }> = ({ fr, plan }) => {
   );
 };
 
-const Labels: React.FC<{ fr: number; plan: ScenePlan; labels: Label[]; duration: number }> = ({ fr, plan, labels, duration }) => {
+const Labels: React.FC<{ fr: number; plan: ScenePlan; labels: Label[]; duration: number; compact?: boolean }> = ({ fr, plan, labels, duration, compact }) => {
   const segs = plan.clip?.segments ?? null;
   const shown = labels
     .map((l, i) => {
@@ -207,11 +217,11 @@ const Labels: React.FC<{ fr: number; plan: ScenePlan; labels: Label[]; duration:
       const b = l.to == null ? duration : srcToOut(segs, l.to);
       return { l, i, o: l.from == null && l.to == null ? interpolate(fr, [10 + i * 6, 24 + i * 6], [0, 1], clamp) : fadeWindow(fr, a, b) };
     })
-    .filter((x) => x.o > 0);
+    .filter((x) => x.o > 0).slice(-1);
   if (!shown.length) return null;
   return (
-    <div style={{ position: "absolute", left: COL_LEFT, top: 452, width: COL_W }}>
-      <div style={{ fontSize: 22, letterSpacing: 2, color: "#8a7b93", fontWeight: 600, marginBottom: 14 }}>ON SCREEN</div>
+    <div style={{ position: "absolute", left: COL_LEFT, top: compact ? 760 : 452, width: COL_W }}>
+
       {shown.map(({ l, i, o }) => (
         <div
           key={i}
@@ -219,7 +229,7 @@ const Labels: React.FC<{ fr: number; plan: ScenePlan; labels: Label[]; duration:
             display: "flex",
             alignItems: "baseline",
             gap: 18,
-            fontSize: 34,
+            fontSize: compact ? 21 : 26,
             padding: "10px 0",
             borderBottom: "1px solid rgba(255,255,255,0.08)",
             opacity: o,
@@ -285,6 +295,15 @@ const NightlyCard: React.FC<{ fr: number; plan: ScenePlan; data: AppSceneData }>
 export const AppScene: React.FC<{ data: AppSceneData; plan: ScenePlan }> = ({ data, plan }) => {
   const fr = useCurrentFrame();
   const intro = interpolate(fr, [0, 16], [0, 1], { ...clamp, easing: ease });
+  const segs = plan.clip?.segments ?? null;
+  const fanOn = data.fan
+    ? interpolate(
+        fr,
+        [srcToOut(segs, data.fan.at) - 8, srcToOut(segs, data.fan.at), srcToOut(segs, data.fan.until), srcToOut(segs, data.fan.until) + 12],
+        [0, 1, 1, 0],
+        clamp,
+      )
+    : 0;
   return (
     <Night>
       {/* Cột trái: tính năng, tiêu đề, nhãn dịch */}
@@ -322,9 +341,13 @@ export const AppScene: React.FC<{ data: AppSceneData; plan: ScenePlan }> = ({ da
             </span>
           ))}
         </div>
-        <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.08, marginTop: 26, whiteSpace: "pre-line" }}>{data.title}</div>
+        <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.08, marginTop: 26, whiteSpace: "pre-line" }}>{storyTitles[data.id] ?? data.title}</div>
       </div>
-      <Labels fr={fr} plan={plan} labels={data.labels ?? []} duration={plan.duration} />
+      <div style={{ opacity: 1 - fanOn }}>
+        <StoryPanel data={data} plan={plan} left={COL_LEFT} width={COL_W} toFrame={boxToFrame} />
+        <Labels compact={data.id !== "8"} fr={fr} plan={plan} labels={data.labels ?? []} duration={plan.duration} />
+      </div>
+      {data.fan && <FanChart spec={data.fan} plan={plan} left={COL_LEFT} top={435} />}
       <NightlyCard fr={fr} plan={plan} data={data} />
       <SpedUp fr={fr} plan={plan} />
 
