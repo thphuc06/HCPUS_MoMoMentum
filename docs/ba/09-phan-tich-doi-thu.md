@@ -124,7 +124,7 @@ Nhóm quyết định **không xét VNPAY là đối thủ**: VNPAY mạnh ở c
 - ✗ không thấy trên các trang chính thức đã đọc.
 - ? không đọc được trang.
 
-**Cột Yofina** (cập nhật 24/11 tối): "Đã chạy" là đã có trên bản deploy. Chi tiết và lỗi còn lại ở [13-tien-do-technical.md](13-tien-do-technical.md).
+**Cột Yofina** (cập nhật 30/11): "Đã chạy" là đã có trên bản deploy. Chi tiết và lỗi còn lại ở [13-tien-do-technical.md](13-tien-do-technical.md).
 
 | Tiêu chí | MoMo | ZaloPay | ShopeePay | Viettel Money | **Yofina** |
 |---|---|---|---|---|---|
@@ -137,6 +137,8 @@ Nhóm quyết định **không xét VNPAY là đối thủ**: VNPAY mạnh ở c
 | **B. Hũ và lương** | | | | | |
 | Chia lương | ◐ Máy tính gợi ý, "không lưu lại" | ✗ | ✗ | ✗ | ✅ Chia thật một chạm khi lương về |
 | Hũ có số dư riêng | ✗ (có sản phẩm tiết kiệm riêng) | ✗ | ✗ | ✗ | ✅ |
+| Hũ theo mục đích: đệm, quỹ dồn có ngày cần, mục tiêu có số tiền và hạn | ✗ | ◐ Bài mẹo "tiết kiệm tiền Tết", không phải tính năng | ✗ | ✗ | ✅ Đã chạy từ 26/11 (thứ tự "đệm trước mục tiêu" trong lộ trình đang hoàn thiện, #66) |
+| Tỷ lệ chia theo tiền nhà người dùng khai | ✗ | ✗ | ✗ | ✗ | ✅ Đã chạy (BR-78 phần 1) |
 | Tách tiền vào khác khỏi thu nhập | ✗ | ✗ | ✗ | ✗ | ✅ |
 | **C. Nhìn trước** | | | | | |
 | Dự báo ngày tiền cạn | ✗ ("Dự phóng" chỉ cho đầu tư) | ✗ | ✗ | ✗ | ✅ Đã chạy |
@@ -151,11 +153,52 @@ Nhóm quyết định **không xét VNPAY là đối thủ**: VNPAY mạnh ở c
 | **E. Minh bạch và an toàn của AI** | | | | | |
 | Giải thích vì sao có gợi ý | ◐ Lý do của quy tắc chia | ✗ | ✗ | ✗ | ✅ Đã chạy: bảng "Vì sao" và trace |
 | Bước xác nhận trước khi AI làm việc liên quan tới tiền | ✗ (trang không mô tả, dù chatbot thanh toán được hóa đơn) | — | — | — | ✅ Token dùng một lần (đã chạy) |
-| Miễn trừ, nhãn AI | ◐ "không mang tính tư vấn đầu tư" | ✗ | ✗ | ✗ | Đề xuất BC-05 |
+| Miễn trừ, nhãn AI | ◐ "không mang tính tư vấn đầu tư" | ✗ | ✗ | ✗ | ✅ Nhãn "Do AI tạo" ở đầu khung chat và cuối mỗi câu trả lời (đã chạy) |
 | **F. Thế mạnh mà Yofina không có** | | | | | |
 | Thanh toán thật, mạng lưới đối tác | ✅ | ✅ | ✅ | ✅ | ✗ |
 | Tín dụng thật qua đối tác | ✅ | ✅ | ✅ | ✅ | ✗ |
 | Chống gian lận bằng AI | ✅ "bảo mật 5 lớp AI" | ? | ? | ? | ✗ |
+
+## 3a. So sánh gọn: ngang bằng, chỉ Yofina có, Yofina chưa có (30/11)
+
+Bảng chi tiết ở trên liệt kê từng tiêu chí. Bảng dưới gom lại theo câu hỏi giám khảo sẽ hỏi: **"Yofina có đủ những gì ví đã có không, và có thêm gì?"** Mọi ô của ví lấy từ trang chính thức ở mục 2; ô Yofina theo bản đang chạy ([13](13-tien-do-technical.md)).
+
+### Nhóm 1. Ngang bằng: ví đã có, Yofina cũng có
+
+| Tính năng | Ví đã có | Yofina | Yofina làm thêm gì |
+|---|---|---|---|
+| Lịch sử theo danh mục, báo cáo | MoMo, ZaloPay | ✅ | — |
+| Tự phân loại giao dịch | MoMo | ✅ đúng 92% trên ví demo | Không chắc thì hỏi gộp một lần mỗi ngày, sửa một chạm thành luật |
+| Chatbot AI về chi tiêu | MoMo | ✅ | Trả lời bằng số do engine tính, kèm bảng "Vì sao" |
+| Ghi giao dịch ngoài ví | MoMo (nhập tay, chat) | ✅ ảnh, CSV | Chống ghi trùng; che thông tin người khác trước khi lưu |
+| Nhắc hạn trả sau | MoMo, ZaloPay, ShopeePay, Viettel Money | ✅ | Gắn với số dư hũ: báo hũ nào sẽ không đủ tiền trả |
+| Xem chi phí trả sau | MoMo (mô phỏng phí trả góp), Viettel Money (ví dụ phí) | ✅ tổng phải trả | Cộng thêm ảnh hưởng tới các hũ tháng sau |
+
+### Nhóm 2. Chỉ Yofina có (chưa ví nào công bố)
+
+| Tính năng | Ví gần nhất | Yofina |
+|---|---|---|
+| Hũ có **số dư riêng thật**, chia lương **một chạm** | MoMo Phân Bổ Lương: máy tính gợi ý, "MoMo không lưu lại" | ✅ |
+| **Hũ theo nhu cầu bền vững** (đệm, quỹ dồn, mục tiêu) và thứ tự ưu tiên | Không có | ✅ một phần (bảng chi tiết ở trên) |
+| **Dự báo ngày hũ cạn** trước kỳ lương, xác suất hụt | MoMo "Dự phóng" chỉ cho tăng trưởng đầu tư | ✅ |
+| **Nghĩa vụ và trả sau nằm trong kế hoạch chi** | Mỗi sản phẩm tín dụng hiện dư nợ riêng | ✅ |
+| **Trước khi mua thấy hũ nào hụt tháng sau** (xanh, vàng, đỏ) | Chỉ tính phí, không xét ngân sách | ✅ |
+| **Hỏi "nếu thì"** trên dòng tiền của chính mình | Không có | ✅ |
+| **Điểm chống chịu, cú sốc** (mất việc, tăng tiền trọ, ốm) | Không có | ✅ |
+| **Lộ trình tự sửa** khi hành vi chi tiêu đổi | MoMo: chatbot giúp đặt mục tiêu | ✅ |
+| **Tách tiền vào khác khỏi thu nhập** (tiền trả lại, tiền vay) | Không có | ✅ |
+| **Bảng "Vì sao"** và **xác nhận bằng token** trước mọi thay đổi số dư | MoMo: chatbot thanh toán được hóa đơn, trang không mô tả bước xác nhận | ✅ |
+
+### Nhóm 3. Ví có, Yofina không có (nói thẳng)
+
+| Tính năng | Lý do | Khi tích hợp |
+|---|---|---|
+| Thanh toán thật, mạng lưới đối tác | Yofina là bản dự thi, dùng ví mô phỏng (BC-01) | Dùng hạ tầng thanh toán của ví |
+| Tín dụng thật qua đối tác | Trả sau mô phỏng (BC-02) | Nối biểu phí và dư nợ thật của bên cho vay |
+| Chống gian lận bằng AI | Ngoài phạm vi; FR14 chưa làm ([#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55)) | Dùng hệ thống chống gian lận sẵn có của ví |
+| Ngân sách theo danh mục và cảnh báo vượt | **Cố ý không làm**: Yofina thay bằng dự báo ngày cạn (nhìn trước thay vì báo sau khi đã vượt) | — |
+
+**Câu tóm cho slide:** *"Yofina có đủ nền mà ví đã có, và thêm lớp nhìn trước mà chưa ví nào có. Yofina không thay ví, mà là lớp kế hoạch nằm trên ví."*
 
 ## 4. Các khác biệt chính
 
