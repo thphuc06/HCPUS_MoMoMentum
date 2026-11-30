@@ -302,3 +302,7 @@ def test_vi_sao_ghi_cong_thuc_va_nguon_chi_phi_quy_nam(tool, key):
     rows = data_used([outcome])
     assert any("12" in r["value"] and "33.000" in r["value"] and "2.167.000" in r["value"] for r in rows if r.get("value"))
     assert any("Biểu phí công khai" in r["value"] for r in rows if r.get("value"))
+    assert any("https://example.com/fees" in r["value"] for r in rows if r.get("value"))
+    annual["reference_source_name"] = "Nguồn " * 30
+    rows = data_used([outcome])
+    assert any("https://example.com/fees" in r["value"] for r in rows if r.get("value"))

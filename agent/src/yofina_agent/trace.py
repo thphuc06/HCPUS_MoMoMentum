@@ -131,8 +131,14 @@ def data_used(outcomes: Iterable[ToolOutcome]) -> list[dict[str, Any]]:
                 extra = B.DataUsed(label="Chi phí kỳ quy năm", value=formula, tool=o.name).model_dump(exclude_none=True)
                 rows.setdefault((extra["label"], extra["value"]), extra)
             source = annual.get("reference_source_name")
-            if source:
-                extra = B.DataUsed(label="Biểu phí hiện hành (tham khảo)", value=str(source)[:120], tool=o.name).model_dump(exclude_none=True)
+            url = annual.get("reference_source_url")
+            if isinstance(url, str) and url.startswith("https://") and len(url) <= 120:
+                combined = f"{source} · {url}" if source else url
+                source_value = combined if len(combined) <= 120 else url
+            else:
+                source_value = str(source)[:120] if source else None
+            if source_value:
+                extra = B.DataUsed(label="Biểu phí hiện hành (tham khảo)", value=source_value, tool=o.name).model_dump(exclude_none=True)
                 rows.setdefault((extra["label"], extra["value"]), extra)
     if not rows:  # lượt không đụng dữ liệu tài khoản (từ chối ngoài phạm vi, xã giao, hỏi lại): bảng "Vì sao" vẫn nói thật
         return [B.DataUsed(label="Chỉ câu hỏi của bạn (không dùng dữ liệu tài khoản)", tool="agent").model_dump(exclude_none=True)]
