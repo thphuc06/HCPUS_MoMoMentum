@@ -17,6 +17,7 @@ from typing import Any
 from yofina_agent.tools import ToolKind, ToolOutcome
 from yofina_core import blocks as B
 from yofina_core.errors import ErrorCode
+from yofina_core.money import format_vnd
 from yofina_core.suitability import SuitabilityVerdict
 
 _BAND_ORDER = {"high": 2, "medium": 1, "low": 0}
@@ -120,6 +121,19 @@ def data_used(outcomes: Iterable[ToolOutcome]) -> list[dict[str, Any]]:
         label, value = describe_tool(o)
         item = B.DataUsed(label=label, value=value, tool=o.name, as_of=(o.payload or {}).get("as_of")).model_dump(exclude_none=True)
         rows.setdefault((label, value), item)
+        name = short_name(o.name)
+        key = {"affordability_check": "credit", "run_scenario": "obligation_impact"}.get(name)
+        data = (o.payload or {}).get("data") or {}
+        annual = (((data.get(key) or {}).get("cost") or {}).get("annual_cost") or {}) if key else {}
+        if annual:
+            with contextlib.suppress(KeyError, TypeError, ValueError):
+                formula = f"{format_vnd(annual['period_fee_vnd'])} × 12 ÷ {format_vnd(annual['principal_vnd'])} ≈ {annual['percent']}%"
+                extra = B.DataUsed(label="Chi phí kỳ quy năm", value=formula, tool=o.name).model_dump(exclude_none=True)
+                rows.setdefault((extra["label"], extra["value"]), extra)
+            source = annual.get("reference_source_name")
+            if source:
+                extra = B.DataUsed(label="Biểu phí hiện hành (tham khảo)", value=str(source)[:120], tool=o.name).model_dump(exclude_none=True)
+                rows.setdefault((extra["label"], extra["value"]), extra)
     if not rows:  # lượt không đụng dữ liệu tài khoản (từ chối ngoài phạm vi, xã giao, hỏi lại): bảng "Vì sao" vẫn nói thật
         return [B.DataUsed(label="Chỉ câu hỏi của bạn (không dùng dữ liệu tài khoản)", tool="agent").model_dump(exclude_none=True)]
     return list(rows.values())[:20]

@@ -45,6 +45,7 @@ def compute_credit_cost(
     principal_vnd: int,
     due_date: date,
     existing_due_vnd: int | None,
+    existing_fee_vnd: int | None = None,
     product_label: str,
     line: Mapping[str, Any] | None,
     fee: Any | None,
@@ -91,6 +92,16 @@ def compute_credit_cost(
             "source_name": fee.source_name[:200],
             "effective_from": fee.effective_from.isoformat(),
         }
+    period_fee = fee_added if existing == 0 else existing_fee_vnd
+    if period_fee is not None and 0 < period_fee <= cost["total_due_vnd"]:
+        debt = cost["total_due_vnd"] - period_fee
+        if debt > 0:
+            annual = (Decimal(period_fee) * 1200 / Decimal(debt)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+            cost["annual_cost"] = {"percent": int(annual), "period_fee_vnd": period_fee, "principal_vnd": debt}
+            if fee is not None:
+                cost["annual_cost"]["reference_source_name"] = fee.source_name[:200]
+                if getattr(fee, "source_url", None):
+                    cost["annual_cost"]["reference_source_url"] = fee.source_url
     if late_fee is not None:
         if late_fee.amount_vnd is not None:
             cost["late_penalty_vnd"] = int(late_fee.amount_vnd)

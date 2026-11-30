@@ -425,5 +425,9 @@ def test_runtime_doc_ket_qua_cu_va_phi_tre_cua_lambda_moi(tool, fixture, key, va
         {"condition_note": "1–4 ngày", "amount_vnd": 47250},
         {"condition_note": "từ 15 ngày", "amount_vnd": 189000},
     ]
+    new["data"][key]["cost"]["annual_cost"] = {
+        "percent": 18, "period_fee_vnd": 33000, "principal_vnd": 2167000,
+        "reference_source_name": "Biểu phí hiện hành", "reference_source_url": "https://example.com/fees",
+    }
     assert not _schema_errors(validators[tool], new)
     READERS[tool](_outcome(tool, new))

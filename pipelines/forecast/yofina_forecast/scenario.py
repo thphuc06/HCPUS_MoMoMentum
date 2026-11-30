@@ -321,6 +321,7 @@ def apply_scenario(
             principal_vnd=spec.amount_vnd,
             due_date=due,
             existing_due_vnd=int_of(existing["amount_vnd"]) if existing else None,
+            existing_fee_vnd=int_of(existing["fee_vnd"]) if existing and existing.get("fee_vnd") is not None else None,
             product_label=credit.label,
             line=line,
             fee=credit.fee,
@@ -703,6 +704,13 @@ class ScenarioEngine:
             else None
         )
 
+        # Forecast context không mang fee_vnd; đọc sổ nghĩa vụ để dùng phí thực của kỳ Trả sau.
+        ob_rows = self.repo.list_obligations(user_id, status="active", limit=100) if credit else []
+        fee_by_id = {str(o["id"]): o.get("fee_vnd") for o in ob_rows if o.get("kind") == "bnpl"}
+        scenario_obligations = [
+            {**o, "fee_vnd": fee_by_id.get(str(o.get("id")))} if o.get("kind") == "bnpl" else o
+            for o in ctx.obligations
+        ]
         applied = apply_bundle(
             bundle_specs,
             built.inputs,
@@ -711,7 +719,7 @@ class ScenarioEngine:
             horizon=s.horizon_days,
             shares=[(j["code"], j["split_percent"]) for j in user_jars],
             salary_vnd=int_of(profile.get("monthly_salary_vnd")),
-            obligations=ctx.obligations,
+            obligations=scenario_obligations,
             credit=credit,
         )
         errors = check_inputs(applied.inputs)
@@ -721,11 +729,8 @@ class ScenarioEngine:
                 "Kịch bản tạo đầu vào không hợp lệ: " + "; ".join(errors[:2]),
             )
 
-        ob_rows = (
-            self.repo.list_obligations(user_id, status="active", limit=100)
-            if applied.added_obligation_vnd
-            else []
-        )
+        if applied.added_obligation_vnd and not credit:
+            ob_rows = self.repo.list_obligations(user_id, status="active", limit=100)
         previous, parent_run_id, _rows = self._previous(user_id, built.inputs, applied.targets)
         before = update_forecast(built.inputs, previous, applied.targets)
         after = update_forecast(applied.inputs, previous, applied.targets)

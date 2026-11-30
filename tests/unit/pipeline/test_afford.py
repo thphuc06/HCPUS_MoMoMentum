@@ -405,3 +405,13 @@ def test_credit_cost_returns_each_overdue_tier_for_card():
         {"condition_note": "1–4 ngày", "amount_vnd": 47250},
         {"condition_note": "từ 15 ngày", "amount_vnd": 189000},
     ]
+
+
+def test_the_tra_sau_hien_chi_phi_quy_nam_tu_phi_ky_cu():
+    eng, _, _ = engine()
+    existing = next(o for o in eng.repo._obligations if o["kind"] == "bnpl")
+    existing["fee_vnd"] = 33_000
+    c = ok(eng, amount_vnd=1_200_000, funding_source="credit")["credit"]["cost"]
+    assert c["annual_cost"]["percent"] == 18
+    assert c["annual_cost"]["period_fee_vnd"] == 33_000
+    assert c["annual_cost"]["principal_vnd"] == 2_167_000

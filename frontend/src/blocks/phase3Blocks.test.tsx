@@ -92,6 +92,17 @@ describe('obligation_impact', () => {
   })
 })
 
+describe('chi phí Trả sau quy năm', () => {
+  it.each(['affordability_card.credit_only', 'obligation_impact.minh_headphones'])('hiện số và lưu ý trên %s', (fixture) => {
+    const b = validBlock(fixture) as Json
+    const cost = b.type === 'affordability_card' ? b.data.credit.cost : b.data.cost
+    cost.annual_cost = { percent: 18, period_fee_vnd: 33000, principal_vnd: 2167000 }
+    setup(b)
+    expect(screen.getByText(/quy ra năm khoảng 18%/)).toBeInTheDocument()
+    expect(screen.getByText(/không phải lãi suất theo hợp đồng/)).toBeInTheDocument()
+  })
+})
+
 describe('options (phương án) và POST /feedback', () => {
   const block = () => validBlock('options.move_remind_skip') as Json
 

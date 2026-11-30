@@ -653,6 +653,7 @@ class AffordabilityEngine:
                 principal_vnd=amount,
                 due_date=due,
                 existing_due_vnd=int_of(existing["amount_vnd"]) if existing else None,
+            existing_fee_vnd=int_of(existing["fee_vnd"]) if existing and existing.get("fee_vnd") is not None else None,
                 product_label=label,
                 line=line,
                 fee=self.ref.bnpl_monthly_fee(today),

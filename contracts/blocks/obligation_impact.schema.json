@@ -57,6 +57,18 @@
         "amount_vnd": { "$ref": "envelope.schema.json#/$defs/Vnd" }
       }
     },
+    "AnnualCost": {
+      "type": "object",
+      "required": ["percent", "period_fee_vnd", "principal_vnd"],
+      "additionalProperties": false,
+      "properties": {
+        "percent": { "type": "integer", "minimum": 0 },
+        "period_fee_vnd": { "$ref": "envelope.schema.json#/$defs/Vnd" },
+        "principal_vnd": { "$ref": "envelope.schema.json#/$defs/VndPositive" },
+        "reference_source_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "reference_source_url": { "type": "string", "pattern": "^https://", "maxLength": 2048 }
+      }
+    },
     "CreditCost": {
       "description": "Chi phí thật của một món mua bằng Trả sau, TÁCH 'chi phí của món này' (`item_cost_vnd`) khỏi 'tổng phải trả ngày đến hạn' (`total_due_vnd`, cộng dồn với nghĩa vụ đã có). Bất biến: item_cost_vnd = principal_vnd + fee_added_vnd; total_due_vnd = existing_due_vnd + item_cost_vnd (test kiểm).",
       "type": "object",
@@ -104,6 +116,7 @@
         "late_penalties": {
           "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/LatePenalty" }
         },
+        "annual_cost": { "$ref": "#/$defs/AnnualCost" },
         "limit_vnd": {
           "description": "Hạn mức Trả sau.",
           "$ref": "envelope.schema.json#/$defs/Vnd"

@@ -292,3 +292,13 @@ def test_params_do_model_nho_tra_thanh_chuoi_van_doc_duoc():
     assert r.params.amount_vnd == 5 and r.params.jar_text is None
     assert IntentResult.model_validate({**base, "params": None}).params == IntentParams()
     assert IntentResult.model_validate({**base, "params": '{"amount_vnd": 7}'}).params.amount_vnd == 7
+
+
+@pytest.mark.parametrize(("tool", "key"), [("affordability_check", "credit"), ("run_scenario", "obligation_impact")])
+def test_vi_sao_ghi_cong_thuc_va_nguon_chi_phi_quy_nam(tool, key):
+    annual = {"percent": 18, "period_fee_vnd": 33_000, "principal_vnd": 2_167_000,
+              "reference_source_name": "Biểu phí công khai", "reference_source_url": "https://example.com/fees"}
+    outcome = ToolOutcome(f"forecast___{tool}", ToolKind.OK, payload={"data": {key: {"cost": {"annual_cost": annual}}}})
+    rows = data_used([outcome])
+    assert any("12" in r["value"] and "33.000" in r["value"] and "2.167.000" in r["value"] for r in rows if r.get("value"))
+    assert any("Biểu phí công khai" in r["value"] for r in rows if r.get("value"))
