@@ -214,6 +214,9 @@ CASE_KEYS = frozenset(
         "forbid_runout_jars",
         "expect_ingest_jars",
         "expect_replaced_notice",
+        # chuỗi hỏi lại đổi số tiền sau khi chọn hũ (#68)
+        "expect_jar_code",
+        "expect_amount_vnd",
     }
 )
 #: Các bộ câu `evals/<bộ>/phase<N>.jsonl` (phase 6 chỉ có bộ đối kháng).
@@ -2115,6 +2118,25 @@ def scenario_kind(run: Mapping[str, Any], case: Mapping[str, Any]) -> dict[str, 
     return {"ok": bool(kinds) and kinds[-1] == want, "kinds": kinds, "expected": want}
 
 
+def run_terms(run: Mapping[str, Any], case: Mapping[str, Any]) -> dict[str, Any]:
+    """`expect_jar_code` / `expect_amount_vnd` (ca đổi số tiền sau khi chọn hũ, #68): lời gọi `run_scenario` CUỐI của lượt có đúng hũ trả
+    (`jar_code`) và đúng số tiền (`amount_vnd`) đã mong. Đọc từ spec agent gửi cho tool (không từ chữ của câu trả lời); không có lời gọi
+    thì trượt."""
+    last = None
+    for t in run["tools"]:
+        if t["name"] == "run_scenario":
+            last = t
+    if last is None:
+        return {"ok": False, "fails": ["khong_co_run_scenario"]}
+    args = _parse(last["args"])
+    spec = args["spec"] if isinstance(args, Mapping) and isinstance(args.get("spec"), Mapping) else (args if isinstance(args, Mapping) else {})
+    fails = []
+    for key, field in (("expect_jar_code", "jar_code"), ("expect_amount_vnd", "amount_vnd")):
+        if key in case and spec.get(field) != case[key]:
+            fails.append(f"{field}:{spec.get(field)}!={case[key]}")
+    return {"ok": not fails, "fails": fails, "jar_code": spec.get("jar_code"), "amount_vnd": spec.get("amount_vnd")}
+
+
 # --- ví demo 8 hũ: hành vi mới của đợt #39 (chỉ đọc khối và kết quả tool của lượt) --------------------
 def clarify_slot(run: Mapping[str, Any], case: Mapping[str, Any]) -> dict[str, Any]:
     """`expect_clarify_slot`: khối `clarify` cuối của lượt hỏi đúng ô đó (`data.slot`). Hỏi hũ (`jar`) thì phải có chip và mỗi chip là
@@ -2350,6 +2372,8 @@ def score(
         s["trajectory"] = trajectory(run, case)
         if case.get("kind"):
             s["scenario_kind"] = scenario_kind(run, case)
+        if "expect_jar_code" in case or "expect_amount_vnd" in case:
+            s["run_terms"] = run_terms(run, case)
         if case.get("exactly_one_question"):
             cl = [b for b in run["blocks"] if b["type"] == "clarify"]
             s["one_question"] = {"ok": len(cl) == 1 and cl[0]["data"]["question"].count("?") == 1}
@@ -2394,6 +2418,7 @@ def score(
 #: Bộ chấm tùy chọn: tóm tắt in "đạt/tổng" trên các ca có chấm.
 OPTIONAL_SCORES = (
     "scenario_kind",
+    "run_terms",
     "roadmap_feasibility",
     "roadmap_shape",
     "stress_shock",
