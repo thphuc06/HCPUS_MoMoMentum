@@ -324,7 +324,7 @@ def apply_scenario(
             product_label=credit.label,
             line=line,
             fee=credit.fee,
-            late_fee=next((f for f in credit.late_fee if f.amount_vnd is not None), None),
+            late_fee=next((f for f in credit.late_fee if f.amount_vnd is not None and f.amount_vnd > 0), None),
             late_fees=[f for f in credit.late_fee if f.amount_vnd is None],
         )
         pay = resolve_obligation_pay_jar(

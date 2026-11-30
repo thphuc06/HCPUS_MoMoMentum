@@ -366,8 +366,9 @@ def test_phi_tre_co_dinh_co_ghi_chu_van_dung_truong_cu():
     eng, _, _ = engine()
     fee = eng.ref.bnpl_monthly_fee(APP_DATE)
     fixed = replace(fee, fee_type="late_fixed", amount_vnd=50_000, condition_code="overdue", condition_note="sau hạn")
+    zero = replace(fixed, fee_type="late_zero", amount_vnd=0)
     original = eng.ref.active_fees
-    eng.ref.active_fees = lambda product, day: original(product, day) + [fixed]
+    eng.ref.active_fees = lambda product, day: original(product, day) + [zero, fixed]
     c = ok(eng, amount_vnd=250_000, funding_source="credit")["credit"]["cost"]
     assert c["late_penalty_vnd"] == 50_000
     assert "late_penalties" not in c
