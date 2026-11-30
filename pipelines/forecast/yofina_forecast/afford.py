@@ -52,6 +52,7 @@ from yofina_forecast.common import (
 )
 from yofina_forecast.credit import (
     compute_credit_cost,
+    overdue_fee_rows,
     jar_at_due,
     obligation_impact,
 )
@@ -644,7 +645,7 @@ class AffordabilityEngine:
             else None
         )
         fees = self.ref.active_fees(product, today)
-        late = next((f for f in fees if f.condition_code == "overdue" and f.amount_vnd), None)
+        late = overdue_fee_rows(fees)
         try:
             if due is None:
                 raise YofinaError(ErrorCode.CREDIT_LIMIT_EXCEEDED, f"Bạn chưa có hạn mức {label}.")
@@ -655,7 +656,8 @@ class AffordabilityEngine:
                 product_label=label,
                 line=line,
                 fee=self.ref.bnpl_monthly_fee(today),
-                late_fee=late,
+                late_fee=next((f for f in late if f.amount_vnd is not None and not f.condition_note), None),
+                late_fees=late,
             )
         except YofinaError as exc:
             if funding == "credit" or exc.code != ErrorCode.CREDIT_LIMIT_EXCEEDED:

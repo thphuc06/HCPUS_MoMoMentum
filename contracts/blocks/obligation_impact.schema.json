@@ -48,6 +48,15 @@
         "text": { "type": "string", "minLength": 1, "maxLength": 140 }
       }
     },
+    "LatePenalty": {
+      "type": "object",
+      "required": ["condition_note", "amount_vnd"],
+      "additionalProperties": false,
+      "properties": {
+        "condition_note": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "amount_vnd": { "$ref": "envelope.schema.json#/$defs/Vnd" }
+      }
+    },
     "CreditCost": {
       "description": "Chi phí thật của một món mua bằng Trả sau, TÁCH 'chi phí của món này' (`item_cost_vnd`) khỏi 'tổng phải trả ngày đến hạn' (`total_due_vnd`, cộng dồn với nghĩa vụ đã có). Bất biến: item_cost_vnd = principal_vnd + fee_added_vnd; total_due_vnd = existing_due_vnd + item_cost_vnd (test kiểm).",
       "type": "object",
@@ -91,6 +100,9 @@
         "late_penalty_vnd": {
           "description": "Phạt nếu trả trễ, CHỈ khi biểu phí có nguồn cho khoản này; vắng nghĩa là chưa có nguồn (không bịa).",
           "$ref": "envelope.schema.json#/$defs/Vnd"
+        },
+        "late_penalties": {
+          "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/LatePenalty" }
         },
         "limit_vnd": {
           "description": "Hạn mức Trả sau.",

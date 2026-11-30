@@ -410,3 +410,20 @@ def test_moi_fixture_loi_cu_doc_duoc_va_khong_hoi_hu_tra():
             and outcome.error_field is None
             and not asks_pay_jar(outcome)
         )
+
+
+@pytest.mark.parametrize(("tool", "fixture", "key"), [
+    ("affordability_check", "affordability_check.ok.json", "credit"),
+    ("run_scenario", "run_scenario.ok_bnpl.json", "obligation_impact"),
+])
+def test_runtime_doc_ket_qua_cu_va_phi_tre_cua_lambda_moi(tool, fixture, key, validators):
+    old = _load(fixture)
+    assert not _schema_errors(validators[tool], old)
+    READERS[tool](_outcome(tool, old))
+    new = copy.deepcopy(old)
+    new["data"][key]["cost"]["late_penalties"] = [
+        {"condition_note": "1–4 ngày", "amount_vnd": 47250},
+        {"condition_note": "từ 15 ngày", "amount_vnd": 189000},
+    ]
+    assert not _schema_errors(validators[tool], new)
+    READERS[tool](_outcome(tool, new))

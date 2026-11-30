@@ -341,8 +341,9 @@ def test_bieu_phi_co_nguon_ngay_hieu_luc_va_khong_bia_them_khoan_phi():
     assert "'bnpl_sim'" in sql and "'monthly_service_fee'" in sql and "33000" in sql
     assert "month_has_transaction" in sql and "DATE '2026-03-31'" in sql
     assert re.search(r"'https://[^']+'", sql)  # nguồn có đường dẫn
-    assert sql.count("INSERT INTO") == 1 and sql.count("33000") == 1  # chỉ khoản phí có nguồn
-    assert "late" not in sql.lower().replace("ví dụ phí trả chậm", "")  # không bịa phí trả chậm
+    assert sql.count("33000") == 1
+    assert all(t in sql for t in ("late_01_04", "late_05_09", "late_10_14", "late_15_plus"))
+    assert "DATE '2026-04-01'" in sql and "https://www.momo.vn/vi-tra-sau" in sql
 
 
 def test_go_moi_check_cu_nhac_toi_balance_vnd_truoc_khi_them_check_moi():

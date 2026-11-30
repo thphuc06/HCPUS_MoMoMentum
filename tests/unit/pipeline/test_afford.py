@@ -343,3 +343,19 @@ def test_khong_ghi_gi_va_khong_dung_model():
     ok(eng, amount_vnd=250_000)
     assert mem.saves == saves  # dự báo còn tươi: chỉ đọc
     assert NOW.tzinfo is UTC and isinstance(NOW, datetime)
+
+
+def test_phi_tra_cham_tu_bieu_phi_hien_tren_the():
+    from dataclasses import replace
+    from decimal import Decimal
+
+    eng, _, _ = engine()
+    fee = eng.ref.bnpl_monthly_fee(APP_DATE)
+    tiers = [replace(fee, fee_type=f"late_{i}", amount_vnd=None, rate_percent=Decimal(rate),
+                     condition_code="overdue", condition_note=note)
+             for i, (rate, note) in enumerate([("5.25", "1–4 ngày"), ("21", "từ 15 ngày")])]
+    original = eng.ref.active_fees
+    eng.ref.active_fees = lambda product, day: original(product, day) + tiers
+    c = ok(eng, amount_vnd=250_000, funding_source="credit")["credit"]["cost"]
+    assert c["late_penalties"] == [{"condition_note": "1–4 ngày", "amount_vnd": 65625},
+                                    {"condition_note": "từ 15 ngày", "amount_vnd": 262500}]

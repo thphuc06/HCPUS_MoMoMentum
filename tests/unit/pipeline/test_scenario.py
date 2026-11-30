@@ -341,3 +341,19 @@ def test_recurring_without_shared_jar_names_jar_code_not_pay_jar(saved):
     assert error.value.code == ErrorCode.PARAMS_INVALID and error.value.field is None
     data = run(eng, {**spec, "jar_code": "an_uong"}, saved)
     assert data["spec"]["jar_code"] == "an_uong"
+
+
+def test_whatif_hien_phi_tra_cham_tu_bieu_phi(saved):
+    from dataclasses import replace
+    from decimal import Decimal
+
+    eng, _ = engine()
+    fee = eng.ref.bnpl_monthly_fee(APP_DATE)
+    tiers = [replace(fee, fee_type=f"late_{i}", amount_vnd=None, rate_percent=Decimal(rate),
+                     condition_code="overdue", condition_note=note)
+             for i, (rate, note) in enumerate([("5.25", "1–4 ngày"), ("21", "từ 15 ngày")])]
+    original = eng.ref.active_fees
+    eng.ref.active_fees = lambda product, day: original(product, day) + tiers
+    c = run(eng, {"kind": "bnpl_purchase", "amount_vnd": 1_200_000, "funding_source": "credit"}, saved)["obligation_impact"]["cost"]
+    assert c["late_penalties"] == [{"condition_note": "1–4 ngày", "amount_vnd": 115500},
+                                    {"condition_note": "từ 15 ngày", "amount_vnd": 462000}]

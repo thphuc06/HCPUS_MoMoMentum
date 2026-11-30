@@ -59,7 +59,7 @@ from yofina_forecast.common import (
     min_band,
     to_date,
 )
-from yofina_forecast.credit import compute_credit_cost, jar_at_due, obligation_impact
+from yofina_forecast.credit import compute_credit_cost, jar_at_due, obligation_impact, overdue_fee_rows
 from yofina_forecast.due_status import due_window as _due_window
 from yofina_forecast.due_status import events_payload as _events_payload
 from yofina_forecast.due_status import shown_p as _p
@@ -324,7 +324,8 @@ def apply_scenario(
             product_label=credit.label,
             line=line,
             fee=credit.fee,
-            late_fee=credit.late_fee,
+            late_fee=next((f for f in credit.late_fee if f.amount_vnd is not None and not f.condition_note), None),
+            late_fees=credit.late_fee,
         )
         pay = resolve_obligation_pay_jar(
             ((j.code, j.kind) for j in inputs.jars),
@@ -900,7 +901,7 @@ class ScenarioEngine:
         code = (line or {}).get("product_code") or BNPL_PRODUCT_CODE
         fees = self.ref.active_fees(code, today)
         fee = self.ref.bnpl_monthly_fee(today)
-        late = next((f for f in fees if f.condition_code == "overdue" and f.amount_vnd), None)
+        late = overdue_fee_rows(fees)
         return CreditEnv(
             line=line, fee=fee, late_fee=late, label=self.ref.product_label(code, today)
         )

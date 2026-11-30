@@ -611,6 +611,11 @@ class Caution(_Strict):
     text: Annotated[str, Field(min_length=1, max_length=140)]
 
 
+class LatePenalty(_Strict):
+    condition_note: Annotated[str, Field(min_length=1, max_length=200)]
+    amount_vnd: Vnd
+
+
 class CreditCost(_Strict):
     product_label: Annotated[str, Field(min_length=1, max_length=60)]
     principal_vnd: VndPositive
@@ -621,6 +626,7 @@ class CreditCost(_Strict):
     total_due_vnd: VndPositive
     fee: FeeApplied | None = None
     late_penalty_vnd: Vnd | None = None
+    late_penalties: Annotated[list[LatePenalty], Field(max_length=20)] | None = None
     limit_vnd: Vnd | None = None
     available_before_vnd: Vnd | None = None
     available_after_vnd: Vnd | None = None

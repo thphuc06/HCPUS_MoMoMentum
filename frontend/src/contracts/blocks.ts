@@ -541,6 +541,12 @@ export const Caution = z.object({
 })
 export type Caution = z.infer<typeof Caution>
 
+export const LatePenalty = z.object({
+  condition_note: z.string().min(1).max(200),
+  amount_vnd: Vnd,
+})
+export type LatePenalty = z.infer<typeof LatePenalty>
+
 /** Chi phí thật của một món mua bằng Trả sau, TÁCH 'chi phí của món này' (`item_cost_vnd`) khỏi 'tổng phải trả ngày đến hạn' (`total_due_vnd`, cộng dồn với nghĩa vụ đã có). Bất biến: item_cost_vnd = principal_vnd + fee_added_vnd; total_due_vnd = existing_due_vnd + item_cost_vnd (test kiểm). */
 export const CreditCost = z.object({
   product_label: z.string().min(1).max(60),
@@ -552,6 +558,7 @@ export const CreditCost = z.object({
   total_due_vnd: VndPositive,
   fee: FeeApplied.optional(),
   late_penalty_vnd: Vnd.optional(),
+  late_penalties: z.array(LatePenalty).max(20).optional(),
   limit_vnd: Vnd.optional(),
   available_before_vnd: Vnd.optional(),
   available_after_vnd: Vnd.optional(),
