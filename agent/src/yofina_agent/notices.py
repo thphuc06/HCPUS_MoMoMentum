@@ -367,3 +367,8 @@ def roadmap_outlook(data: RoadmapData) -> list[str]:
     if undated:
         out.append(ROADMAP_OUTLOOK_NO_DEADLINE.format(names=", ".join(dict.fromkeys(g.jar.name for g in undated))))
     return out
+
+REPEATED_CLARIFY: tuple[str, str] = (
+    "Chưa tính được khoản này",
+    "Mình chưa nhận được lựa chọn cho câu hỏi trước nên chưa tính. Bạn chọn lại ở câu hỏi đó giúp mình nhé.",
+)

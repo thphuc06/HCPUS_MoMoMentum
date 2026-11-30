@@ -52,7 +52,7 @@ from yofina_agent.schemas import (
     date_spec_args,
     date_spec_field,
 )
-from yofina_agent.textutil import parse_amount_vnd, resolved_date_facts
+from yofina_agent.textutil import normalize, parse_amount_vnd, resolved_date_facts
 from yofina_agent.tools import (
     ToolKind,
     ToolOutcome,
@@ -338,6 +338,9 @@ async def bundle_with_previous(
     Có khoản trước cùng hũ mà người dùng chưa nói giữ hay bỏ thì hỏi lại đúng một câu (khối `clarify`) và kết thúc lượt; lượt sau router
     ghép câu trả lời với câu hỏi cũ và đặt `keep_previous`. Không đọc được thì chạy khoản mới một mình (không đoán).
     """
+    if turn.amended is not None:
+        # đổi số tiền khoản vừa chạy: các khoản khác đã gộp cùng lần chạy đó vẫn gộp (quyết định giữ/bỏ đã nằm trong bộ), không hỏi lại
+        return [carry_spec(o, turn.app_date) for o in turn.amended.others], False
     if pay_jar(spec) is None or not turn.conversation_id:
         return [], False
     res = listed if listed is not None else await _list_scenarios(turn)
@@ -353,6 +356,36 @@ async def bundle_with_previous(
         await turn.emit_clarify(keep_previous_question(previous, spec, turn.jar_rows), r)
         return [], True
     return ([carry_spec(it["spec"], turn.app_date) for it in previous] if keep else []), False
+
+
+@dataclass(frozen=True)
+class AmendedItem:
+    """Khoản vừa chạy trong cuộc trò chuyện (spec chính của lần chạy MỚI NHẤT, do tool lưu) và các khoản khác đã gộp cùng lần đó."""
+
+    spec: Mapping[str, Any]
+    others: list[dict[str, Any]]
+
+
+async def latest_item(turn: Turn) -> AmendedItem | None:
+    """Khoản vừa chạy để đổi số tiền (`same_item`): spec chính của dòng MỚI NHẤT của `list_scenarios`, không tìm theo nhãn. None khi không
+    đọc được hoặc dòng cũ không có spec kịch bản mua hàng (dữ liệu cũ): khi đó mã coi câu là khoản mới, không đoán."""
+    res = await _list_scenarios(turn)
+    if not res.outcome.ok:
+        log.warning(json.dumps({"event": "list_scenarios_failed", "code": res.outcome.code}))
+        return None
+    rows = ((res.outcome.payload or {}).get("data") or {}).get("scenarios") or []
+    row = rows[0] if rows and isinstance(rows[0], Mapping) else None
+    main = row.get("spec") if row is not None else None
+    if not isinstance(main, Mapping) or main.get("kind") not in ("one_time_purchase", "bnpl_purchase"):
+        return None
+    if main["kind"] == "one_time_purchase" and not main.get("jar_code"):
+        return None
+    others = [
+        dict(it["spec"])
+        for it in row.get("bundle") or []
+        if isinstance(it, Mapping) and isinstance(it.get("spec"), Mapping) and it["spec"] != main and it["spec"].get("kind") in BUNDLE_KINDS
+    ]
+    return AmendedItem(dict(main), others[:MAX_WITH_SCENARIOS])
 
 
 def carry_spec(spec: Mapping[str, Any], app_date: Any) -> dict[str, Any]:
@@ -696,6 +729,12 @@ async def run_what_if(turn: Turn, r: IntentResult, question: str, history: str) 
                 return st
             spec.pop("pay_jar", None)
             spec.update(kind="one_time_purchase", funding_source="jar", jar_code=chosen.code)
+    # Sau khi đổi khoản hoặc trả lời giữ/bỏ, planner có thể nhìn thấy cả giá cũ trong lịch sử.
+    if turn.amended is not None or ("keep" in turn.asked_kinds and r.params.keep_previous is not None):
+        if "amount_vnd" in spec and r.params.amount_vnd is not None:
+            spec["amount_vnd"] = r.params.amount_vnd
+    if turn.amended is not None and (label := turn.amended.spec.get("label")):
+        spec["label"] = label
     st.spec = spec
 
     # 1b) khoản trước cùng hũ trong cuộc trò chuyện: hỏi giữ hay bỏ, giữ thì gộp
@@ -859,7 +898,12 @@ OBLIGATIONS_TOOL = "ledger___get_obligations"
 
 
 async def _list_scenarios(turn: Turn) -> Any:
-    return await turn.call_tool_retry("list_scenarios", {"conversation_id": turn.conversation_id}, target="forecast")
+    """Đọc `list_scenarios` MỘT lần mỗi lượt (lượt có amend đọc trước, mọi bước sau dùng lại kết quả đó, kể cả khi lỗi)."""
+    if turn.scenario_listing is None:
+        turn.scenario_listing = await turn.call_tool_retry(
+            "list_scenarios", {"conversation_id": turn.conversation_id}, target="forecast"
+        )
+    return turn.scenario_listing
 
 
 async def _none() -> None:

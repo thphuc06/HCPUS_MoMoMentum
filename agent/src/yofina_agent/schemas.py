@@ -230,6 +230,10 @@ _ANSWERS_PENDING_DESCRIPTION = (
     "nếu <cau_moi> trả lời điều đó (ngắn hay dài), false nếu <cau_moi> là yêu cầu mới. Null khi không có <lich_su> hoặc dòng cuối của "
     "Yofina không hỏi gì."
 )
+_SAME_ITEM_DESCRIPTION = (
+    "Chỉ xét khi là what_if và <lich_su> có một kịch bản “nếu ... thì sao” vừa chạy: true nếu <cau_moi> đổi số tiền hoặc chi tiết của "
+    "ĐÚNG khoản đó (cùng món, chỉ khác con số hay chi tiết), false nếu là khoản khác, null khi không có khoản trước hoặc không rõ."
+)
 _JAR_TEXT_DESCRIPTION = (
     "Tên hũ người dùng TỰ NÊU trong câu, chép đúng chữ họ gõ: hũ được hỏi (lookup), hũ để trả khoản chi (what_if mua hàng, "
     "affordability) hoặc hũ chứa mục tiêu lộ trình. Họ không nêu tên hũ thì null; hũ bạn chọn theo mục đích khoản chi đặt ở "
@@ -307,6 +311,9 @@ class IntentParams(_Model):
     due_day: Annotated[int, Field(ge=1, le=31)] | None = None
     # what_if: người dùng vừa trả lời câu "vẫn giữ khoản trước để tính gộp không": true giữ, false bỏ, null khi không có câu hỏi đó
     keep_previous: bool | None = None
+    # what_if: câu này đổi số tiền hay chi tiết của CHÍNH khoản what-if vừa chạy (cùng món) thay vì là khoản mới. Mã chỉ kế thừa hũ và
+    # thay khoản cũ khi cờ này đúng; khoản mới không kế thừa (`turn.inherit_amended_item`, `whatif.latest_item`).
+    same_item: bool | None = Field(default=None, description=_SAME_ITEM_DESCRIPTION)
     shock_id: str | None = None  # stress: handler kiểm mã cú sốc theo cấu hình cú sốc
     # roadmap: xem, lập/lập lại, hoặc sửa một bước của bản đang dùng. Mục tiêu người dùng nói dùng lại amount_vnd (số tiền mục tiêu),
     # jar_text (hũ, giữ chữ họ gõ) và date_text (cụm chỉ hạn họ nói, ví dụ "cuối tháng này"); handler đổi hũ và ngày bằng mã.
@@ -348,7 +355,7 @@ class IntentParams(_Model):
             log.warning(json.dumps({"event": "router_tx_type_dropped", "value": str(value)[:40]}, ensure_ascii=False))
         return None
 
-    @field_validator("answers_pending", "spend_jar_named", mode="before")
+    @field_validator("answers_pending", "spend_jar_named", "same_item", mode="before")
     @classmethod
     def _answers_pending_bool(cls, value: Any) -> Any:
         """Chỉ nhận true/false; giá trị khác coi như router không nói (mã giữ đường cũ: không ghép, không bỏ jar_text), không bắt

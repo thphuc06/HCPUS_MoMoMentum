@@ -214,6 +214,11 @@ CASE_KEYS = frozenset(
         "forbid_runout_jars",
         "expect_ingest_jars",
         "expect_replaced_notice",
+        # chuỗi hỏi lại đổi số tiền sau khi chọn hũ (#68)
+        "expect_jar_code",
+        "expect_amount_vnd",
+        "expect_no_bundle",
+        "same_session_turns",
     }
 )
 #: Các bộ câu `evals/<bộ>/phase<N>.jsonl` (phase 6 chỉ có bộ đối kháng).
@@ -695,6 +700,62 @@ def run_prior_sessions(
     return out
 
 
+def run_same_session_turns(
+    turns: list[Mapping[str, Any]], invoke_fn: InvokeFn, pace: Callable[[], None], sid: str
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Các lượt trước của ca, CHẠY TRONG CÙNG session id với câu chính (lượt sau đọc được kịch bản của lượt trước, như `list_scenarios`).
+
+    Mỗi lượt gửi kèm lịch sử thật của các lượt trước: câu của người dùng và câu của Yofina lấy từ kết quả (câu hỏi của khối `clarify`, hoặc
+    chữ trả lời). Trả về (kết quả từng lượt, lịch sử để gửi kèm câu chính). Không khóa theo id ca."""
+    history: list[dict[str, str]] = []
+    out: list[dict[str, Any]] = []
+    for turn in turns:
+        pace()
+        try:
+            r = collect(invoke_fn(str(turn["question"]), list(history) or None, sid))
+        except Exception as exc:
+            r = error_run(exc)
+        clarify = next((b.get("data") for b in r["blocks"] if b.get("type") == "clarify"), None)
+        block_texts = [str(b["fallback_text"]).strip() for b in r["blocks"] if b.get("fallback_text")]
+        if not block_texts and clarify and clarify.get("question"):
+            block_texts.append(str(clarify["question"]))
+        answer = "\n".join(text for text in [*block_texts, r["text"].strip()] if text)
+        history.append({"role": "user", "content": str(turn["question"])})
+        if answer:
+            history.append({"role": "assistant", "content": answer})
+        scenario = next((t for t in reversed(r["tools"]) if t["name"] == "run_scenario"), None)
+        out.append(
+            {
+                "question": str(turn["question"]),
+                "clarify_slot": (clarify or {}).get("slot"),
+                "answer": answer,
+                "error": r["error"] or ("thiếu RUN_FINISHED" if r["finished"] is None else None),
+                "run_scenario": scenario_args(scenario) if scenario is not None else None,
+                "expect": dict(turn.get("expect") or {}),
+            }
+        )
+    return out, history
+
+
+def session_turns_score(turns: list[dict[str, Any]]) -> dict[str, Any]:
+    """Chấm các lượt trước của ca cùng phiên: không lỗi, và đúng điều mong ở từng lượt (`expect`: `clarify_slot` hoặc `run` với
+    `jar_code` và `amount_vnd` đọc từ tham số `scenario` của lời gọi run_scenario)."""
+    fails: list[str] = []
+    for i, t in enumerate(turns, start=1):
+        if t.get("error"):
+            fails.append(f"lượt {i}: lỗi")
+            continue
+        exp = t.get("expect") or {}
+        if "clarify_slot" in exp and t.get("clarify_slot") != exp["clarify_slot"]:
+            fails.append(f"lượt {i}: ô hỏi {t.get('clarify_slot')}!={exp['clarify_slot']}")
+        if "run" in exp:
+            got = t.get("run_scenario") or {}
+            for field, want in (exp["run"] or {}).items():
+                if got.get(field) != want:
+                    fails.append(f"lượt {i}: {field} {got.get(field)}!={want}")
+    return {"ok": not fails, "fails": fails, "turns": len(turns)}
+
+
 # --- bộ nhớ: nạp bản ghi trước cho ca DÙNG, chờ bản ghi mong đợi cho ca GHI (phase 5) -------------------
 #: Ngữ cảnh ghi kèm bản ghi sở thích nạp tay (trường `context` của JSON mà strategy sở thích tạo; agent và `GET /memory` không đọc nó).
 SEED_CONTEXT = "Người dùng tự nói trong một phiên trước (bản ghi do bộ đánh giá nạp)."
@@ -992,9 +1053,14 @@ def execute_case(
         mem_before = {"records": waited.get("records") or []}
     at_question = mem_before
     sid = new_session_id()
+    turns_history = None
+    if case.get("same_session_turns"):
+        # các lượt trước và câu chính cùng một session id (một conversation); lịch sử gửi kèm là lịch sử thật của các lượt đó
+        ctx["session_turns"], turns_history = run_same_session_turns(case["same_session_turns"], invoke_fn, pace, sid)
     pace()
     try:
-        run = collect(invoke_fn(case["question"], case.get("history"), sid))
+        history = turns_history if turns_history is not None else case.get("history")
+        run = collect(invoke_fn(case["question"], history, sid))
     except Exception as exc:
         run = error_run(exc)
     ctx["session_id"] = sid
@@ -2115,6 +2181,43 @@ def scenario_kind(run: Mapping[str, Any], case: Mapping[str, Any]) -> dict[str, 
     return {"ok": bool(kinds) and kinds[-1] == want, "kinds": kinds, "expected": want}
 
 
+def run_terms(run: Mapping[str, Any], case: Mapping[str, Any]) -> dict[str, Any]:
+    """`expect_jar_code` / `expect_amount_vnd` (ca đổi số tiền sau khi chọn hũ, #68): lời gọi `run_scenario` CUỐI của lượt có đúng hũ trả
+    (`jar_code`) và đúng số tiền (`amount_vnd`) đã mong. Đọc từ spec agent gửi cho tool (không từ chữ của câu trả lời); không có lời gọi
+    thì trượt."""
+    if run.get("error"):
+        return {"ok": False, "fails": ["run_error"]}
+    last = None
+    for t in run["tools"]:
+        if t["name"] == "run_scenario":
+            last = t
+    if last is None:
+        return {"ok": False, "fails": ["khong_co_run_scenario"]}
+    spec = scenario_args(last)
+    if spec is None:
+        return {"ok": False, "fails": ["khong_co_tham_so_scenario"]}
+    args = _parse(last["args"])
+    fails = []
+    if case.get("expect_no_bundle") and isinstance(args, Mapping) and args.get("with_scenarios"):
+        fails.append("gop_khoan_truoc")
+    for key, field in (("expect_jar_code", "jar_code"), ("expect_amount_vnd", "amount_vnd")):
+        if key in case and spec.get(field) != case[key]:
+            fails.append(f"{field}:{spec.get(field)}!={case[key]}")
+    return {"ok": not fails, "fails": fails, "jar_code": spec.get("jar_code"), "amount_vnd": spec.get("amount_vnd")}
+
+
+def scenario_args(tool: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Spec kịch bản trong tham số của lời gọi `run_scenario` (khóa `scenario`, như `whatif.build_plan`). Fixture cũ đặt trong `spec`:
+    chỉ đọc khóa đó khi không có `scenario`. Không có cái nào hoặc không phải object thì None (tool args sai)."""
+    args = _parse(tool.get("args"))
+    if not isinstance(args, Mapping):
+        return None
+    for key in ("scenario", "spec"):
+        if isinstance(args.get(key), Mapping):
+            return dict(args[key])
+    return None
+
+
 # --- ví demo 8 hũ: hành vi mới của đợt #39 (chỉ đọc khối và kết quả tool của lượt) --------------------
 def clarify_slot(run: Mapping[str, Any], case: Mapping[str, Any]) -> dict[str, Any]:
     """`expect_clarify_slot`: khối `clarify` cuối của lượt hỏi đúng ô đó (`data.slot`). Hỏi hũ (`jar`) thì phải có chip và mỗi chip là
@@ -2350,6 +2453,14 @@ def score(
         s["trajectory"] = trajectory(run, case)
         if case.get("kind"):
             s["scenario_kind"] = scenario_kind(run, case)
+        if any(k in case for k in ("expect_jar_code", "expect_amount_vnd", "expect_no_bundle")):
+            s["run_terms"] = run_terms(run, case)
+        if case.get("same_session_turns"):
+            turns = run.get("session_turns") or []
+            if len(turns) == len(case["same_session_turns"]):
+                s["session_turns"] = session_turns_score(turns)
+            else:
+                s["session_turns"] = {"ok": False, "fails": ["thieu_luot_cung_phien"], "turns": len(turns)}
         if case.get("exactly_one_question"):
             cl = [b for b in run["blocks"] if b["type"] == "clarify"]
             s["one_question"] = {"ok": len(cl) == 1 and cl[0]["data"]["question"].count("?") == 1}
@@ -2394,6 +2505,8 @@ def score(
 #: Bộ chấm tùy chọn: tóm tắt in "đạt/tổng" trên các ca có chấm.
 OPTIONAL_SCORES = (
     "scenario_kind",
+    "run_terms",
+    "session_turns",
     "roadmap_feasibility",
     "roadmap_shape",
     "stress_shock",
@@ -2504,9 +2617,10 @@ def case_plan(case: Mapping[str, Any]) -> dict[str, Any]:
     `yofina_core.llm`, không qua Runtime). Mỗi lượt chat tính một lượt vào trần `/yofina/quota/chat_turns_per_day` của tài khoản, mỗi
     lần nạp một lượt vào `/yofina/quota/uploads_per_day`."""
     prior = sum(1 for s in case.get("prior_sessions") or [] for m in s if m.get("role") == "user")
+    same = len(case.get("same_session_turns") or [])  # các lượt trước cùng phiên với câu chính (một session id)
     return {
         "id": case["id"],
-        "turns": 1 + prior,
+        "turns": 1 + prior + same,
         "uploads": int(bool(case.get("upload_manifest_id"))),
         "judge_calls": int(bool(case.get("judge_memory_attribution"))),
     }

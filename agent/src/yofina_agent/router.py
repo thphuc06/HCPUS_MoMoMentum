@@ -156,6 +156,8 @@ gì cũng không làm câu mới thành out_of_scope.
 - keep_previous: nếu dòng "Yofina:" gần nhất trong <lich_su> hỏi người dùng có còn giữ ý định một khoản trước đó để tính gộp không, \
 và <cau_moi> trả lời câu đó: đồng ý (giữ, vẫn mua, gộp, có) thì keep_previous=true, từ chối (bỏ, không mua nữa, chỉ tính khoản mới) thì false, \
 intent là what_if (hệ thống tự lấy lại khoản mới từ câu hỏi trước, các tham số khác có thể để null). Mọi trường hợp khác để keep_previous null.
+- same_item (theo mô tả của trường): khi <cau_moi> chỉ đổi số tiền hay chi tiết của khoản "nếu ... thì sao" vừa chạy trong <lich_su>, \
+điền true và giữ tên khoản (label) như khoản đó; câu nêu một khoản khác thì false. Không có khoản trước thì để null.
 - Việc dòng "Ứng dụng:" đã ghi nhận là đã thực hiện xong: nếu người dùng hỏi lại kết quả thì chọn chitchat (reply dựa đúng dòng đó), KHÔNG chọn move hay profile_update lần nữa.
 
 Hỏi lại (needs_clarification=true kèm clarify) chỉ có ở what_if, affordability, move và profile_update, khi thiếu thông tin BẮT BUỘC \
@@ -422,6 +424,7 @@ _ROUTED_CODE_KEYS = (
     "currency",
     "keep_previous",
     "answers_pending",
+    "same_item",
     "shock_id",
 )
 
@@ -460,6 +463,7 @@ _CODE_KEYS = (
 )
 #: Ô mang qua lượt trả lời, theo nhóm: một nhóm là một ô (cụm chỉ hạn và đặc tả của hạn là một ô), lấy trọn từ một nguồn.
 _CARRY_GROUPS: tuple[tuple[str, ...], ...] = (
+    ("keep_previous",),  # lựa chọn giữ/bỏ khoản trước đã trả lời trong chuỗi: mang qua câu hỏi hũ/số tiền sau đó (false vẫn là giá trị)
     ("amount_vnd",),
     ("jar_text",),
     ("from_jar_text",),
@@ -594,6 +598,8 @@ def pending_params(
         merged["_intent"] = last.intent
     merged["_prompt"] = last
     merged["_jar_names"] = tuple(jar_names)
+    # các loại câu hỏi đã có trong chuỗi chưa hoàn tất (kể cả câu đã trả lời): mã không phát lại cùng loại (`Turn.emit_clarify`)
+    merged["_asked"] = frozenset(k for k in (last.kind, *(a.kind for _, a in chain if a is not None)) if k)
     return merged
 
 
