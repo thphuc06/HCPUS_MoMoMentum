@@ -54,6 +54,8 @@
 
 ## D. Technical có, BA chưa ghi
 
+> **Đã ghi vào tài liệu BA 30/11:** D1 thành **BR-81** (02), FR5 (03), AC-FR5-07, 08 (05); D2 vào **BR-61** (02) và AC-DEMO-04 (05). Giữ hay bỏ QR vẫn chờ chủ dự án (E1).
+
 | # | Hành vi trong code | Nguồn | Đề xuất cho BA |
 |---|---|---|---|
 | D1 | **Mô phỏng mua hàng chỉ dùng nguồn trả người dùng nêu hoặc chọn**; chưa có thì hỏi hũ trả. Kiểm tra trước khi chi vẫn tự suy hũ từ loại chi | Runtime v38 (HANDOFF 28/11) | Thêm quy tắc mới vào 02 (nhóm what-if), nối BR-40 (hỏi lại đúng một câu) |

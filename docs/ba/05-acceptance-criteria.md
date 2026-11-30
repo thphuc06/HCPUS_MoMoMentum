@@ -79,6 +79,8 @@ Bằng chứng cho từng AC ghi vào mục "Kết quả thực hiện" của fi
 | AC-FR5-04 | Bộ golden có 6 loại kịch bản | Chạy | Mỗi loại có ít nhất một câu đạt; quỹ đạo tool đúng từ 85% | BR-39 | Đạt (golden 30/30, đủ 6 loại) |
 | AC-FR5-05 | Ép lỗi model | Hỏi what-if | Vẫn trả thẻ số liệu | BR-44 | Đạt (`test_degraded_live.py` 6/6) |
 | AC-FR5-06 | Một lượt what-if | Đếm trong trace | Không quá 4 lượt gọi model | BR-41 | Đạt (3 lượt gọi model) |
+| AC-FR5-07 **[bổ sung 30/11]** | `minh` vừa đặt lại | Gõ "Nếu mua tai nghe 1,2 triệu thì sao?" (không nói trả bằng gì) | Hỏi đúng một câu trả bằng gì, chip là các hũ của ví và Trả sau; chưa chạy mô phỏng khi chưa có câu trả lời | BR-40, BR-81 | Code (v38); kiểm tay 2 lượt trên `lan`, chờ golden v38 |
+| AC-FR5-08 **[bổ sung 30/11]** | Như trên | Gõ "Nếu mua tai nghe 1,2 triệu bằng Trả sau thì sao?" hoặc "… lấy từ hũ Giải trí" | Không hỏi nguồn trả; mô phỏng đúng nguồn đã nêu | BR-81 | Code (v38) |
 
 ## FR6 — Kiểm tra trước khi quẹt
 
@@ -172,4 +174,5 @@ Bằng chứng cho từng AC ghi vào mục "Kết quả thực hiện" của fi
 |---|---|---|---|---|
 | AC-DEMO-01 | `giamkhao1` vừa đặt lại, trên URL Amplify | Đi 6 cảnh theo [demo-script](../plan/demo-script.md) | Đi liền mạch, không lỗi; mọi số do engine và tool tính ở lượt đó | Chờ kiểm (tiêu chí 10 phase 5, việc B1 của Học) |
 | AC-DEMO-02 | Safari trên iPhone thật | Đi cảnh 1 và 2 | Hiển thị và thao tác đúng | Một phần: Học thử nạp ảnh trên điện thoại; Safari iPhone chưa ghi |
-| AC-DEMO-03 **[bổ sung]** | Mọi câu trả lời của trợ lý | Xem | Có nhãn "do AI tạo" | Đề xuất (BC-05) |
+| AC-DEMO-04 **[bổ sung 30/11]** | Video cuối có mã QR | Quét QR bằng điện thoại chưa đăng nhập | App mở, tự đăng nhập `giamkhao2`, địa chỉ không còn tham số `demo`; lần mở đầu có dòng báo chờ khi Aurora đang ngủ (BR-61) | Đã deploy (Amplify job 31, 32); giữ hay bỏ chờ chủ dự án ([#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67)) |
+| AC-DEMO-03 **[bổ sung]** | Mọi câu trả lời của trợ lý | Xem | Có nhãn "do AI tạo" | Đạt: nhãn "Do AI tạo" ở đầu khung chat và cuối mỗi câu trả lời (C-08, 27/11) |

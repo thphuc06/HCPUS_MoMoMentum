@@ -124,10 +124,11 @@
 - **6 loại kịch bản**: mua một lần, mua trả sau, đổi thu nhập, thêm khoản định kỳ, chuyển giữa hũ, lùi mục tiêu.
 - **Ngoại lệ**
   - Thiếu tham số: hỏi lại đúng một câu.
+  - Câu "nếu mua…" chưa nói trả bằng gì: hỏi nguồn trả (chip là các hũ và Trả sau); chọn trả bằng tiền hũ thì hỏi hũ nào. Không tự đoán nguồn trả (BR-81). Kiểm tra trước khi chi (FR6) thì được tự suy hũ theo loại chi.
   - Ngoài phạm vi: từ chối kèm gợi ý.
   - LLM lỗi hoặc hết trần: chỉ trả thẻ số liệu.
   - Tool lỗi: thử lại một lần, rồi trả phần đã có và nói rõ phần thiếu.
-- **BR**: BR-21, 39–44, 48
+- **BR**: BR-21, 39–44, 48, 81
 - **AC**: [AC-FR5](05-acceptance-criteria.md#fr5--what-if-hội-thoại)
 
 ## FR6 — Kiểm tra trước khi quẹt
