@@ -11,7 +11,25 @@ Viết tắt bộ: G3, G4, G5 là golden phase 3, 4, 5; A3–A6 là đối khán
 | 26/11 21:06–22:13 | `6455558` | v34 / job 29 | 29/33 | 13/16 | 13/16 | 16/16 | 12/12 | 14/14 | 7/8 | 18/18 | 104/115 | Bộ chấm 7; model, lùi an toàn 4; lỗi mã 0 | ~2,0 USD (log 1,91) |
 | 28/11 09:57–10:49 | `e784723` | v36 / job 30 | 31/37 | 11/16 | 13/16 | 16/16 | 12/12 | 14/14 | 7/8 | 20/21 | 104/119 | Bộ chấm 6 (+1 ca R); model, lùi an toàn 5; nghi lùi do router từ v35 4; lỗi mã 0 trong eval | ~1,6 USD (ước từ log) |
 
-Bộ G3 nay có 37 ca và R có 21 ca: ca của #41 (khai khoản biết trước) và #56 (router) thêm sau lượt v34. Bốn ca mới của G3 đều đạt.
+| 30/11 20:03–20:25 (chọn lọc) | `551b39c` | v39 / job 32 | 35/38 | 13/14 (bỏ 2 ca đắt) | – | – | – | – | – | 23/23 ý định (PR #69, trên máy) | 48/52 | Bộ chấm 3; model, lùi an toàn 1; ca lùi so với v36 0; lỗi mã 0 | ~1,01 USD (đo từ token từng lượt) |
+
+Bộ G3 nay có 37 ca và R có 21 ca: ca của #41 (khai khoản biết trước) và #56 (router) thêm sau lượt v34. Bốn ca mới của G3 đều đạt. Từ 30/11 G3 có 38 ca (thêm `multiturn-amount-change-keeps-jar` của #68) và R có 23 ca.
+
+## Lượt 30/11, Runtime v39 (chọn lọc G3, G4)
+
+**Nhận dạng**: thư mục `evals/results/20261130-2001_v39_551b39c/`. Commit `main` `551b39c` (PR #69, #68). Runtime v39, DEFAULT READY 30/11 20:00 (+07). Amplify job 32. Tài khoản `minh`, đặt lại trước và sau lượt; bộ nhớ về đúng mốc trước lượt. Không đặt SSM quota. Smoke và log Runtime 5 phút sau deploy: 0 lỗi. Phủ cả phần đổi của v37, v38 (chưa từng được golden eval).
+
+**Cách chạy**: bộ chạy có trần tiền (`budgeted_eval.py`, chép trong thư mục lượt): trần 1,35 USD, dừng khi ca đạt ở v36 nay trượt. Ca của #68 và các ca từng lùi ở v37 chạy trước. Lần 1 dừng ở `multiturn-fragment`, chỉ vì `numeric_grounding` không thấy căn cứ "6%" (lỗi bộ chấm đã biết); lần 2 không coi đúng loại này là ca lùi và chạy tiếp. Bỏ `roadmap-create-emergency-fund` và `roadmap-regenerate-after-spending-change` (khoảng 0,27 USD mỗi ca) vì luồng lộ trình không đổi ở v38, v39. Không chạy lại R trên Runtime: PR #69 chạy trên cùng mã router.
+
+**Ca trượt**:
+
+| Nguyên nhân | Ca | Ghi chú |
+|---|---|---|
+| Bộ chấm (như v34, v36) | `whatif-bnpl`, `multiturn-fragment` | "6%" không có căn cứ trong `numeric_grounding`. `multiturn-fragment` đạt ở v36 vì lần đó lời viết không nhắc 6%; hành vi đúng: `run_scenario` `bnpl_purchase`, đủ `forecast_timeline`, `obligation_impact` |
+| Bộ chấm (như v34, v36) | `whatif-bnpl-over-limit` | `scenario_kind` đọc sai trường khi có notice `CREDIT_LIMIT_EXCEEDED` |
+| Model, lùi an toàn (như v34, v36) | `roadmap-buffer-goal` | Hỏi lại hạn thay vì lập ngay |
+
+**So với v36**: 4 ca nghi lùi do router từ v35 (`whatif-goal`, `multiturn-new-question`, `stress-after-resilience`, `stress-rent-specific-amount`) đều đạt; `clarify-funding` (lùi ở v37) đạt; `whatif-bnpl2`, `whatif-bnpl-due-before-payday` đạt. Ca mới `multiturn-amount-change-keeps-jar` (3 lượt cùng phiên) đạt.
 
 ## Lượt 28/11, Runtime v36
 

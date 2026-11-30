@@ -2,9 +2,9 @@
 
 > **Quy ước**: cuối mỗi phiên **ghi đè** phần trạng thái, giữ file khoảng 100 dòng. Lịch sử (số đo từng lượt, việc đã làm) chỉ ghi vào [docs/ai-log/](docs/ai-log/README.md), không chép thêm mục theo ngày vào đây. Bản dài trước khi cắt (28/11): `git show bf52cae:HANDOFF.md`.
 
-Cập nhật **28/11 tối**. Runtime **v38** đang phục vụ qua endpoint DEFAULT (READY 17:22 +07), gói `agent-ec81c1d99c5e.zip`. Mã của gói này nằm trên `main` từ nhánh `fix/purchase-funding-28-11` (v37 `bfe9dfb` cộng luật chọn nguồn trả của mô phỏng mua hàng); đã đối chiếu từng tệp `.py` của `yofina_agent` (29) và `yofina_core` (25) trong zip với mã commit: khớp hết. Amplify **job 32** (29/11: tự đăng nhập qua QR, báo "máy chủ đang khởi động"), migration tới **0059**, Aurora **min 0**. Video demo dài 2:58, MP4 ở Drive, mã ở [video/](video/README.md).
+Cập nhật **30/11 tối**. Runtime **v39** đang phục vụ qua endpoint DEFAULT (READY 20:00 +07), gói `agent-13545c29bc79.zip`, từ `main` `551b39c` (PR #69: sửa vòng lặp hỏi hũ trả và hỏi gộp khi đổi số tiền, #68). Amplify **job 32** (29/11: tự đăng nhập qua QR, báo "máy chủ đang khởi động"), migration tới **0059**, Aurora **min 0**. Video demo dài 2:58, MP4 ở Drive, mã ở [video/](video/README.md).
 
-> **Chưa chạy golden eval trên v37 và v38** (chủ dự án hoãn ngày 28/11, kể cả phase 3 và 4). Eval đầy đủ gần nhất là v36. Lượt v37 dừng ở `clarify-funding` sau G3 14/17, G4 1/2 (ca này đã sửa ở v38, mới kiểm tay hai lượt trên Runtime). Chạy lại golden phase 3 và 4 trước khi coi v38 là nền cho freeze.
+> **Golden chọn lọc trên v39 (30/11, khoảng 1,01 USD)**: G3 35/38, G4 13/14 (bỏ 2 ca lộ trình đắt), không ca nào lùi so với v36 (G3 31/37, G4 11/16); ca trượt là lỗi bộ chấm "6%" và `scenario_kind`, cùng ca lùi an toàn `roadmap-buffer-goal`. Lượt này phủ cả phần đổi của v37, v38. Chi tiết: [eval-report.md](docs/research/eval-report.md). v39 đủ làm nền cho freeze. #68 còn mở: chờ kiểm tay chuỗi U1–U6 trên `giamkhao1`.
 
 ## Máy local của chủ dự án
 
@@ -38,7 +38,7 @@ Tính năng 30/11 · freeze 01/12 · RC và eval cuối 02/12 (#34, #35) · **n�
 
 ## Việc kế tiếp
 
-1. **Golden phase 3 và 4 trên v38** (khoảng 0,4 USD, theo chính sách eval bên dưới), so với v36 (G3 31/37, G4 11/16). Rồi đi cảnh 2, 5, 6 trên `giamkhao1` (#4) và sửa số lời dẫn.
+1. **Kiểm tay #68 trên `giamkhao1`** (chuỗi U1–U6: kịch bản 2 triệu ở hũ Giải trí, lựa chọn gộp/thay), rồi đóng #68. Đi cảnh 2, 5, 6 trên `giamkhao1` (#4) và sửa số lời dẫn.
 2. **Tính năng trước 30/11**: #52 (phí trả chậm Trả sau), #54 (G1 chi phí trả sau quy ra năm), #53 (BR-79, chờ ước lượng), #55 (FR14, chờ chủ dự án), #47 (bộ nhớ lưu yêu cầu bị luật chặn), #31 (20 câu giữ riêng, người viết), #30 (chờ BA chốt C-02).
 3. **Kiểm job đêm 29/11 02:00 chạy 6/6** (Step Functions `yofina-nightly`), vì trust policy Scheduler đã đổi ở #50.
 4. **Freeze 01/12**: #45 (preflight, eval_summary, runbook), #32. Bỏ CORS localhost ở bản RC: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest.
@@ -49,7 +49,7 @@ Tính năng 30/11 · freeze 01/12 · RC và eval cuối 02/12 (#34, #35) · **n�
 
 ## Chính sách eval (chủ dự án chốt 28/11)
 
-- **Sau mỗi đợt sửa đã deploy**: chạy golden phase 3 và 4 cùng bộ diễn đạt lại router, khoảng 0,5–0,8 USD. Đợt v35 không được eval, nên 4 ca router lùi tới v36 mới lộ.
+- **Sau mỗi đợt sửa đã deploy**: chạy golden phase 3 và 4 cùng bộ diễn đạt lại router; thực đo khoảng 1,0–1,3 USD (v37, v39), không phải 0,5–0,8 USD như ước lúc đầu. Bộ chạy có trần tiền và dừng khi lùi: `evals/results/v39-prep/budgeted_eval.py` trên máy chủ dự án (gitignored). Đợt v35 không được eval, nên 4 ca router lùi tới v36 mới lộ.
 - **Đang sửa một ca**: `evals/run.py … --only <id>`, mỗi ca chạy một lần. Sửa router thì chạy `evals/paraphrase/run_router.py` trên máy (vài cent).
 - **Eval đầy đủ** (khoảng 1,6–2 USD) chỉ chạy ở bản RC (#34).
 - Mỗi lượt có thư mục `evals/results/<YYYYMMDD-HHMM>_v<NN>_<sha7>/` kèm `manifest.json`, và thêm một dòng vào [eval-report.md](docs/research/eval-report.md). Cách chạy ở [evals/README.md](evals/README.md).
