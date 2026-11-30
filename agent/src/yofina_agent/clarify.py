@@ -326,8 +326,9 @@ class AskedPrompt:
         if norm in self.chips:
             return dict(self.chips[norm])
         if self.jar_chips:
+            # chip "Hũ {tên}", hoặc đúng tên một hũ của ví (câu hỏi liệt kê các hũ đó: người dùng gõ tên hũ trần)
             for name in jar_names:
-                if norm == normalize(f"Hũ {name}"):
+                if norm in (normalize(f"Hũ {name}"), normalize(name)):
                     return {self.jar_key: name} if self.jar_key else {}
         if self.date_chips and (m := _GOAL_DATE_CHIP_RE.match(norm)):
             try:
@@ -408,6 +409,18 @@ _PROMPTS: tuple[tuple[str | re.Pattern[str], AskedPrompt], ...] = (
     (
         GOAL_DATE_QUESTION,
         AskedPrompt(keys=("date_text", "date_spec"), date_chips=True, intent="roadmap", implies=_ROADMAP_CREATE),
+    ),
+    # câu giữ hay bỏ khoản trước (`whatif.keep_previous_question`): không điền ô nào, chip đặt keep_previous (giữ true, bỏ false) và
+    # kéo theo ý định what_if; câu trả lời được xử lý ở `turn.answer_keep_previous` bằng chính chip này
+    (
+        _template(notices.KEEP_PREVIOUS_QUESTION),
+        AskedPrompt(
+            keys=(),
+            chips=_chip_map(
+                ((notices.KEEP_PREVIOUS_CHIPS[0]["value"], {"keep_previous": True}), (notices.KEEP_PREVIOUS_CHIPS[1]["value"], {"keep_previous": False}))
+            ),
+            intent="what_if",
+        ),
     ),
     (_template(notices.INFERRED_JAR_MESSAGE), AskedPrompt(keys=("jar_text", "funding"), chips=_notice_chips())),
     (_template(notices.INFERRED_JAR_MESSAGE_INTENT), AskedPrompt(keys=("jar_text", "funding"), chips=_notice_chips())),

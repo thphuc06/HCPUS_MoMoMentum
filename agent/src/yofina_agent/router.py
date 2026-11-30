@@ -156,6 +156,8 @@ gì cũng không làm câu mới thành out_of_scope.
 - keep_previous: nếu dòng "Yofina:" gần nhất trong <lich_su> hỏi người dùng có còn giữ ý định một khoản trước đó để tính gộp không, \
 và <cau_moi> trả lời câu đó: đồng ý (giữ, vẫn mua, gộp, có) thì keep_previous=true, từ chối (bỏ, không mua nữa, chỉ tính khoản mới) thì false, \
 intent là what_if (hệ thống tự lấy lại khoản mới từ câu hỏi trước, các tham số khác có thể để null). Mọi trường hợp khác để keep_previous null.
+- same_item (theo mô tả của trường): khi <cau_moi> chỉ đổi số tiền hay chi tiết của khoản "nếu ... thì sao" vừa chạy trong <lich_su>, \
+điền true và giữ tên khoản (label) như khoản đó; câu nêu một khoản khác thì false. Không có khoản trước thì để null.
 - Việc dòng "Ứng dụng:" đã ghi nhận là đã thực hiện xong: nếu người dùng hỏi lại kết quả thì chọn chitchat (reply dựa đúng dòng đó), KHÔNG chọn move hay profile_update lần nữa.
 
 Hỏi lại (needs_clarification=true kèm clarify) chỉ có ở what_if, affordability, move và profile_update, khi thiếu thông tin BẮT BUỘC \
@@ -422,6 +424,7 @@ _ROUTED_CODE_KEYS = (
     "currency",
     "keep_previous",
     "answers_pending",
+    "same_item",
     "shock_id",
 )
 

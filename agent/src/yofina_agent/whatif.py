@@ -52,7 +52,7 @@ from yofina_agent.schemas import (
     date_spec_args,
     date_spec_field,
 )
-from yofina_agent.textutil import parse_amount_vnd, resolved_date_facts
+from yofina_agent.textutil import normalize, parse_amount_vnd, resolved_date_facts
 from yofina_agent.tools import (
     ToolKind,
     ToolOutcome,
@@ -268,15 +268,18 @@ def _same_item(a: Mapping[str, Any], b: Mapping[str, Any]) -> bool:
     return all(a.get(k) == b.get(k) for k in keys) and (a.get("label") or "") == (b.get("label") or "")
 
 
-def previous_same_jar(rows: list[Any], spec: Mapping[str, Any]) -> list[dict[str, Any]]:
+def previous_same_jar(rows: list[Any], spec: Mapping[str, Any], *, replacing: str | None = None) -> list[dict[str, Any]]:
     """Các khoản người dùng ĐANG cân nhắc cùng hũ với `spec`, lấy từ kết quả `list_scenarios` (mới nhất trước).
 
     Lần chạy gần nhất có đụng hũ đó là trạng thái hiện tại: nó đã gộp những khoản người dùng giữ và bỏ những khoản họ bỏ. Bỏ khoản
     trùng với khoản đang hỏi (hỏi lại cùng câu) và chỉ giữ một khoản Trả sau trong cả bộ (engine không gộp hai khoản Trả sau).
+    `replacing`: nhãn của khoản mà `spec` THAY (đổi số tiền cùng món, router đặt `same_item`): khoản đó không còn là khoản đang cân nhắc
+    nên không gộp và không hỏi giữ hay bỏ.
     """
     jar = pay_jar(spec)
     if jar is None:
         return []
+    replaced = normalize(replacing) if replacing else None
     for row in rows:
         if not isinstance(row, Mapping):
             continue
@@ -294,7 +297,7 @@ def previous_same_jar(rows: list[Any], spec: Mapping[str, Any]) -> list[dict[str
         has_credit = spec.get("kind") == "bnpl_purchase"
         for it in items:
             s = it["spec"]
-            if _same_item(s, spec):
+            if _same_item(s, spec) or (replaced is not None and normalize(str(s.get("label") or "")) == replaced):
                 continue
             if s.get("kind") == "bnpl_purchase":
                 if has_credit:
@@ -345,14 +348,41 @@ async def bundle_with_previous(
         log.warning(json.dumps({"event": "list_scenarios_failed", "code": res.outcome.code}))
         return [], False
     rows = ((res.outcome.payload or {}).get("data") or {}).get("scenarios") or []
-    previous = previous_same_jar(list(rows), spec)
+    replacing = r.params.label if r.params.same_item is True else None  # đổi số tiền cùng món: khoản cũ được thay, không gộp
+    previous = previous_same_jar(list(rows), spec, replacing=replacing)
     if not previous:
         return [], False
+    if replacing is not None:
+        # đổi số tiền khoản đã có trong bộ gộp: quyết định giữ/bỏ đã nằm trong bộ đó (`previous` là các khoản đang giữ), không hỏi lại
+        return [carry_spec(it["spec"], turn.app_date) for it in previous], False
     keep = r.params.keep_previous
     if keep is None:
         await turn.emit_clarify(keep_previous_question(previous, spec, turn.jar_rows), r)
         return [], True
     return ([carry_spec(it["spec"], turn.app_date) for it in previous] if keep else []), False
+
+
+async def inherit_item_jar(turn: Turn, label: str) -> str | None:
+    """Mã hũ trả của khoản cùng nhãn gần nhất trong cuộc trò chuyện, cho câu đổi số tiền khoản đó (`same_item`): đổi số tiền không đổi
+    hũ. None khi không đọc được danh sách kịch bản hoặc không có khoản cùng nhãn (khi đó mã hỏi hũ như khoản mới, không đoán)."""
+    if not turn.conversation_id or not label:
+        return None
+    res = await _list_scenarios(turn)
+    if not res.outcome.ok:
+        log.warning(json.dumps({"event": "list_scenarios_failed", "code": res.outcome.code}))
+        return None
+    want = normalize(label)
+    for row in ((res.outcome.payload or {}).get("data") or {}).get("scenarios") or []:  # mới nhất trước
+        for it in (row.get("bundle") or []) if isinstance(row, Mapping) else []:
+            s = it.get("spec") if isinstance(it, Mapping) else None
+            if (
+                isinstance(s, Mapping)
+                and s.get("kind") in BUNDLE_KINDS
+                and s.get("jar_code")
+                and normalize(str(s.get("label") or "")) == want
+            ):
+                return str(s["jar_code"])
+    return None
 
 
 def carry_spec(spec: Mapping[str, Any], app_date: Any) -> dict[str, Any]:

@@ -129,7 +129,7 @@ from yofina_agent.tools import (
     stress_block,
 )
 from yofina_agent.verifier import Allowed, NumericGrounding
-from yofina_agent.whatif import WhatIfState, run_what_if
+from yofina_agent.whatif import WhatIfState, inherit_item_jar, run_what_if
 from yofina_agent.writer import (
     MEMORY_TASKS,
     PHASE4_TASKS,
@@ -1029,6 +1029,7 @@ class Turn:
         handler = self._intent_handlers()[routed.intent]
         if routed.intent == "what_if":
             routed = purchase_funding(routed, question, self._router_jar_list or self._jar_rows, pending)
+            routed = await self.inherit_amended_jar(routed)
         elif routed.intent == "affordability":
             routed = await self.infer_pay_jar(routed)
         # Chỉ ý định có ô bắt buộc mới hỏi lại (clarify.CLARIFY_INTENTS); handler khác tự xử lý phần còn thiếu.
@@ -1056,28 +1057,51 @@ class Turn:
             "memory": lambda r, q: agent_memory.on_memory(self, r, q),
         }
 
+    async def inherit_amended_jar(self, routed: IntentResult) -> IntentResult:
+        """Đổi số tiền khoản vừa chạy (router: `same_item`, nhãn của khoản đó) mà câu không nêu hũ thì giữ hũ của khoản cùng nhãn gần nhất.
+        Khoản mới (`same_item` không đúng) không kế thừa hũ: mã hỏi hũ như trước. Không tìm thấy khoản cùng nhãn thì cũng hỏi hũ."""
+        p = routed.params
+        if p.same_item is not True or p.jar_text is not None or p.funding is not None or not p.label:
+            return routed
+        code = await inherit_item_jar(self, p.label)
+        name = next((str(j["name"]) for j in self._jar_rows if j.get("code") == code), None) if code else None
+        if name is None:
+            return routed
+        return routed.model_copy(update={"params": p.model_copy(update={"jar_text": name, "funding": "jar"})})
+
+    def _pending_messages(self, end: int) -> list[tuple[str, str]]:
+        """(vai, chữ) các tin trước `end` (bỏ dòng hệ thống, đã che PII) cho `router.pending_params`."""
+        return [
+            (m.role, mask_pii(ev.message_text(m)).text)
+            for m in self.run_input.messages[:end]
+            if m.role in ("user", "assistant") and ev.message_text(m)
+        ]
+
+    def _jar_names(self) -> list[str]:
+        """Tên các hũ của ví (danh sách hũ của lượt) để nhận ra chip "Hũ {tên}"."""
+        names = [str(j["name"]) for j in [*self._router_jar_list, *self._jar_rows] if j.get("name")]
+        return list(dict.fromkeys(names))
+
     def pending_params_before(self, index: int) -> dict[str, Any] | None:
         """Câu đang chờ trả lời câu hỏi lại (đọc bằng mã) từ các tin trước `index` (bỏ dòng hệ thống, đã che PII). Tên hũ của ví (danh
         sách hũ của lượt) để nhận ra chip "Hũ {tên}"."""
-        msgs = [
-            (m.role, mask_pii(ev.message_text(m)).text)
-            for m in self.run_input.messages[:index]
-            if m.role in ("user", "assistant") and ev.message_text(m)
-        ]
-        names = [str(j["name"]) for j in [*self._router_jar_list, *self._jar_rows] if j.get("name")]
         return pending_params(
-            msgs, marker_excluded=notices.KEEP_PREVIOUS_MARKER, jar_names=list(dict.fromkeys(names))
+            self._pending_messages(index),
+            marker_excluded=notices.KEEP_PREVIOUS_MARKER,
+            jar_names=self._jar_names(),
         )
 
     async def answer_keep_previous(self, routed: IntentResult, question: str, index: int) -> bool:
         """Người dùng trả lời câu "vẫn giữ khoản trước chứ" (lượt trước agent hỏi để gộp kịch bản). True nếu đã xử lý lượt.
 
-        Router chỉ quyết định GIỮ hay BỎ (đo trên model thật: đúng ổn định); khoản MỚI lấy lại bằng cách chạy what-if trên chính câu hỏi
-        "nếu ... thì sao" trước đó của người dùng (câu đứng riêng thì Orchestrator dựng đúng), không nhờ model ghép hai câu có hai số tiền.
-        Bấm chip thì giữ/bỏ theo đúng chuỗi chip. Guardrail chặn (ra out_of_scope) thì không đi đường này.
+        Trạng thái của khoản mới đọc bằng mã từ CẢ chuỗi hỏi lại đến câu giữ/bỏ (`router.pending_params`, không chỉ câu ngay trước): câu
+        gốc (`_text`), số tiền, và hũ người dùng đã chọn ở câu hỏi hũ. Hũ đó truyền vào `purchase_funding` như câu trả lời đang chờ, nên
+        câu giữ/bỏ không hỏi hũ lại. Router chỉ quyết định GIỮ hay BỎ (đo trên model thật: đúng ổn định); khoản mới chạy lại từ câu gốc,
+        không nhờ model ghép hai câu có hai số tiền. Bấm chip thì giữ/bỏ theo đúng chuỗi chip. Guardrail chặn (ra out_of_scope) thì không
+        đi đường này.
         """
-        pending = ev.pending_question_before(self.run_input, before_index=index, marker=notices.KEEP_PREVIOUS_MARKER)
-        if pending is None or routed.intent == "out_of_scope":
+        asked = ev.keep_question_index(self.run_input, before_index=index, marker=notices.KEEP_PREVIOUS_MARKER)
+        if asked is None or routed.intent == "out_of_scope":
             return False
         chips = [c["value"] for c in notices.KEEP_PREVIOUS_CHIPS]
         if question.strip() == chips[0]:
@@ -1088,11 +1112,15 @@ class Turn:
             keep = routed.params.keep_previous if routed.intent == "what_if" else None
         if keep is None:
             return False
-        pending_q = mask_pii(ev.message_text(self.run_input.messages[pending])).text
+        chain = pending_params(self._pending_messages(asked + 1), jar_names=self._jar_names())
+        if chain is None or "_text" not in chain:
+            return False
+        pending_q = chain["_text"]  # type: ignore[index]
+        carried = {k: v for k, v in chain.items() if not k.startswith("_") and k in IntentParams.model_fields}
         pending_history = mask_pii(
             ev.format_history(
                 self.run_input,
-                before_index=pending,
+                before_index=asked,
                 max_messages=self.s.history_messages,
                 max_chars=self.s.history_chars_per_message,
             )
@@ -1100,11 +1128,11 @@ class Turn:
         self.intent = "what_if"
         r = IntentResult(
             intent="what_if",
-            params=IntentParams(keep_previous=keep),
+            params=IntentParams(**carried, keep_previous=keep, answers_pending=True),
             confidence=routed.confidence,
             needs_clarification=False,
         )
-        r = purchase_funding(r, pending_q, self._router_jar_list or self._jar_rows, None)
+        r = purchase_funding(r, pending_q, self._router_jar_list or self._jar_rows, chain)
         self.whatif = await run_what_if(self, r, pending_q, pending_history)
         if self.whatif.spec is None and not self.whatif.handled:
             t, m = notices.SCENARIO_UNBUILDABLE

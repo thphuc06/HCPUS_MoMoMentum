@@ -146,11 +146,10 @@ _ROLE_LABEL = {
 }
 
 
-def pending_question_before(run_input: RunAgentInput, *, before_index: int, marker: str) -> int | None:
-    """Chỉ số câu hỏi của người dùng mà agent đang chờ trả lời giữ/bỏ khoản trước, hoặc None.
+def keep_question_index(run_input: RunAgentInput, *, before_index: int, marker: str) -> int | None:
+    """Chỉ số tin của Yofina chứa câu hỏi giữ/bỏ khoản trước (mã đặt), hoặc None.
 
-    Tin trợ lý gần nhất trước `before_index` (bỏ qua dòng hệ thống) phải chứa `marker` (chuỗi sản phẩm cố định của câu hỏi giữ/bỏ);
-    câu hỏi cần lấy lại là tin người dùng gần nhất trước tin trợ lý đó.
+    Tin trợ lý gần nhất trước `before_index` (bỏ qua dòng hệ thống) phải chứa `marker` (chuỗi sản phẩm cố định của câu hỏi giữ/bỏ).
     """
     msgs = run_input.messages
     a = next(
@@ -159,7 +158,7 @@ def pending_question_before(run_input: RunAgentInput, *, before_index: int, mark
     )
     if a is None or msgs[a].role != "assistant" or marker not in message_text(msgs[a]):
         return None
-    return next((i for i in range(a - 1, -1, -1) if msgs[i].role == "user" and message_text(msgs[i])), None)
+    return a
 
 
 #: Nhãn dòng lời của trợ lý trong lịch sử (`format_history`): lời model của các lượt trước, không phải căn cứ cho số liệu.
