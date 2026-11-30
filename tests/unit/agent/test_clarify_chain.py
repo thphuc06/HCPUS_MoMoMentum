@@ -130,7 +130,7 @@ def test_doi_so_tien_sau_khi_chon_hu_giu_hu_va_chay_2_trieu(monkeypatch):
     s3 = chat.say(
         "Đổi ý thành 2 triệu",
         what_if(amount_vnd=2_000_000, scenario_kind="one_time_purchase", label="đi du lịch", same_item=True),
-        plan=TWO_TR, analyze=True,
+        plan=ONE_TR, analyze=True,  # Planner đọc lại giá cũ, số tiền sửa phải thắng.
     )
     assert s3["clarify"] is None, chat.trace
     assert s3["run"]["scenario"]["amount_vnd"] == 2_000_000 and s3["run"]["scenario"]["jar_code"] == "giai_tri", chat.trace
@@ -209,7 +209,7 @@ def test_khoi_phuc_giu_bo_tu_lich_su_pay_keep_pay(monkeypatch):
         chat = Chat(monkeypatch)
         chat.ran.append({"scenario": ONE_TR, "conversation_id": "session-1"})  # khoản 1 triệu đã chạy trong cuộc trò chuyện này
         chat.messages = _transcript_pay_keep_pay(keep)
-        s = chat.say("Giải trí", what_if(jar_text="Giải trí", funding="jar", answers_pending=True), plan=TAI_NGHE_2TR, analyze=True)
+        s = chat.say("Giải trí", what_if(jar_text="Giải trí", funding="jar", answers_pending=True), plan=ONE_TR, analyze=True)
         assert s["clarify"] is None and s["run"] is not None, chat.trace
         assert s["run"]["scenario"]["amount_vnd"] == 2_000_000 and s["run"]["scenario"]["jar_code"] == "giai_tri", chat.trace
         if keep:
@@ -240,20 +240,17 @@ def test_yeu_cau_moi_van_co_the_hoi_hu(monkeypatch):
     assert s["clarify"] == PAY_QUESTION, chat.trace
 
 
-TAI_NGHE_2TR = {"kind": "one_time_purchase", "amount_vnd": 2_000_000, "funding_source": "jar", "jar_code": "giai_tri", "label": "tai nghe"}
-
-
 def _transcript_pay_keep_pay(keep: bool) -> list[dict[str, Any]]:
-    """Lịch sử frontend của chuỗi: du lịch 1 triệu (đã chạy, hũ Giải trí), tai nghe 2 triệu hỏi hũ, hỏi giữ hay bỏ, trả lời giữ/bỏ, rồi
+    """Lịch sử frontend của chuỗi: du lịch 1 triệu (đã chạy, hũ Giải trí), đổi ý thành 2 triệu hỏi hũ, hỏi giữ hay bỏ, trả lời giữ/bỏ, rồi
     câu hỏi hũ lại (kẹt ở đây trước khi sửa). Câu của Yofina là đúng chữ sản phẩm (`notices`, `clarify`)."""
     from yofina_agent.whatif import item_label
 
-    keep_q = notices.KEEP_PREVIOUS_QUESTION.format(previous="đi du lịch", jar="Giải trí", new=item_label(TAI_NGHE_2TR))
+    keep_q = notices.KEEP_PREVIOUS_QUESTION.format(previous="đi du lịch", jar="Giải trí", new=item_label(TWO_TR))
     chip = KEEP_CHIP if keep else DROP_CHIP
     turns = [
-        ("user", "Tôi muốn đi du lịch tốn 1 triệu"), ("assistant", PAY_QUESTION),
+        ("user", "Tôi muốn đi du lịch tốn 1tr"), ("assistant", PAY_QUESTION),
         ("user", "Giải trí"), ("assistant", DONE),
-        ("user", "Nếu mua tai nghe 2 triệu thì sao"), ("assistant", PAY_QUESTION),
+        ("user", "đổi ý thành 2 triệu"), ("assistant", PAY_QUESTION),
         ("user", "Giải trí"), ("assistant", keep_q),
         ("user", chip), ("assistant", PAY_QUESTION),
     ]
@@ -407,6 +404,22 @@ def test_runner_golden_ba_luot_mot_session_va_cham_dung_scenario():
     assert turns[0]["clarify_slot"] == "jar" and turns[1]["run_scenario"]["amount_vnd"] == 1_000_000
     assert evals.session_turns_score(turns)["ok"], turns
     assert evals.run_terms(run, case)["ok"] and run["tools"][0]["name"] == "run_scenario"  # lượt chính: 2 triệu giai_tri
+
+
+def test_golden_tu_choi_gop_lai_khoan_da_thay():
+    import json
+
+    evals = _evals()
+    case = _golden_case("multiturn-amount-change-keeps-jar")
+    run = {"tools": [{"name": "run_scenario", "args": json.dumps({"scenario": TWO_TR, "with_scenarios": [ONE_TR]})}]}
+    assert not evals.run_terms(run, case)["ok"]
+
+
+def test_golden_khong_dat_khi_thieu_bang_chung_luot_truoc():
+    evals = _evals()
+    case = _golden_case("multiturn-amount-change-keeps-jar")
+    run = {"tools": [], "blocks": [], "text": "", "finished": None, "error": None}
+    assert not evals.score(run, case, "golden")["session_turns"]["ok"]
 
 
 def test_runner_golden_hu_sai_hoac_thieu_scenario_bi_trươt():

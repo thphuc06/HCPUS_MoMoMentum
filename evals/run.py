@@ -217,6 +217,7 @@ CASE_KEYS = frozenset(
         # chuỗi hỏi lại đổi số tiền sau khi chọn hũ (#68)
         "expect_jar_code",
         "expect_amount_vnd",
+        "expect_no_bundle",
         "same_session_turns",
     }
 )
@@ -715,16 +716,21 @@ def run_same_session_turns(
         except Exception as exc:
             r = error_run(exc)
         clarify = next((b.get("data") for b in r["blocks"] if b.get("type") == "clarify"), None)
-        answer = str((clarify or {}).get("question") or r["text"] or "")
-        history += [{"role": "user", "content": str(turn["question"])}, {"role": "assistant", "content": answer}]
+        block_texts = [str(b["fallback_text"]).strip() for b in r["blocks"] if b.get("fallback_text")]
+        if not block_texts and clarify and clarify.get("question"):
+            block_texts.append(str(clarify["question"]))
+        answer = "\n".join(text for text in [*block_texts, r["text"].strip()] if text)
+        history.append({"role": "user", "content": str(turn["question"])})
+        if answer:
+            history.append({"role": "assistant", "content": answer})
+        scenario = next((t for t in reversed(r["tools"]) if t["name"] == "run_scenario"), None)
         out.append(
             {
                 "question": str(turn["question"]),
                 "clarify_slot": (clarify or {}).get("slot"),
                 "answer": answer,
-                "error": r["error"],
-                "tools": [t["name"] for t in r["tools"]],
-                "run_scenario": next((scenario_args(t) for t in r["tools"] if t["name"] == "run_scenario"), None),
+                "error": r["error"] or ("thiếu RUN_FINISHED" if r["finished"] is None else None),
+                "run_scenario": scenario_args(scenario) if scenario is not None else None,
                 "expect": dict(turn.get("expect") or {}),
             }
         )
@@ -2190,7 +2196,10 @@ def run_terms(run: Mapping[str, Any], case: Mapping[str, Any]) -> dict[str, Any]
     spec = scenario_args(last)
     if spec is None:
         return {"ok": False, "fails": ["khong_co_tham_so_scenario"]}
+    args = _parse(last["args"])
     fails = []
+    if case.get("expect_no_bundle") and isinstance(args, Mapping) and args.get("with_scenarios"):
+        fails.append("gop_khoan_truoc")
     for key, field in (("expect_jar_code", "jar_code"), ("expect_amount_vnd", "amount_vnd")):
         if key in case and spec.get(field) != case[key]:
             fails.append(f"{field}:{spec.get(field)}!={case[key]}")
@@ -2444,10 +2453,14 @@ def score(
         s["trajectory"] = trajectory(run, case)
         if case.get("kind"):
             s["scenario_kind"] = scenario_kind(run, case)
-        if "expect_jar_code" in case or "expect_amount_vnd" in case:
+        if any(k in case for k in ("expect_jar_code", "expect_amount_vnd", "expect_no_bundle")):
             s["run_terms"] = run_terms(run, case)
         if case.get("same_session_turns"):
-            s["session_turns"] = session_turns_score(run.get("session_turns") or [])
+            turns = run.get("session_turns") or []
+            if len(turns) == len(case["same_session_turns"]):
+                s["session_turns"] = session_turns_score(turns)
+            else:
+                s["session_turns"] = {"ok": False, "fails": ["thieu_luot_cung_phien"], "turns": len(turns)}
         if case.get("exactly_one_question"):
             cl = [b for b in run["blocks"] if b["type"] == "clarify"]
             s["one_question"] = {"ok": len(cl) == 1 and cl[0]["data"]["question"].count("?") == 1}

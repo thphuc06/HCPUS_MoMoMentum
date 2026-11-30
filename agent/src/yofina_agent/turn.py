@@ -1140,6 +1140,7 @@ class Turn:
         chain = pending_params(self._pending_messages(asked + 1), jar_names=self._jar_names())
         if chain is None or "_text" not in chain:
             return False
+        self.asked_kinds = chain.get("_asked", frozenset())
         pending_q = chain["_text"]  # type: ignore[index]
         carried = {k: v for k, v in chain.items() if not k.startswith("_") and k in IntentParams.model_fields and k != "keep_previous"}
         pending_history = mask_pii(

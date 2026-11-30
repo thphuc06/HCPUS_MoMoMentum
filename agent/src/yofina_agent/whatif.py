@@ -376,7 +376,9 @@ async def latest_item(turn: Turn) -> AmendedItem | None:
     rows = ((res.outcome.payload or {}).get("data") or {}).get("scenarios") or []
     row = rows[0] if rows and isinstance(rows[0], Mapping) else None
     main = row.get("spec") if row is not None else None
-    if not isinstance(main, Mapping) or main.get("kind") not in BUNDLE_KINDS or (main.get("kind") != "bnpl_purchase" and not main.get("jar_code")):
+    if not isinstance(main, Mapping) or main.get("kind") not in ("one_time_purchase", "bnpl_purchase"):
+        return None
+    if main["kind"] == "one_time_purchase" and not main.get("jar_code"):
         return None
     others = [
         dict(it["spec"])
@@ -727,8 +729,12 @@ async def run_what_if(turn: Turn, r: IntentResult, question: str, history: str) 
                 return st
             spec.pop("pay_jar", None)
             spec.update(kind="one_time_purchase", funding_source="jar", jar_code=chosen.code)
-    if turn.amended is not None and turn.amended.spec.get("label"):
-        spec = {**spec, "label": turn.amended.spec["label"]}  # đổi số tiền giữ nhãn đã lưu của khoản, không theo chữ model dựng lại
+    # Sau khi đổi khoản hoặc trả lời giữ/bỏ, planner có thể nhìn thấy cả giá cũ trong lịch sử.
+    if turn.amended is not None or ("keep" in turn.asked_kinds and r.params.keep_previous is not None):
+        if "amount_vnd" in spec and r.params.amount_vnd is not None:
+            spec["amount_vnd"] = r.params.amount_vnd
+    if turn.amended is not None and (label := turn.amended.spec.get("label")):
+        spec["label"] = label
     st.spec = spec
 
     # 1b) khoản trước cùng hũ trong cuộc trò chuyện: hỏi giữ hay bỏ, giữ thì gộp
