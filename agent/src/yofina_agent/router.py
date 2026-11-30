@@ -463,6 +463,7 @@ _CODE_KEYS = (
 )
 #: Ô mang qua lượt trả lời, theo nhóm: một nhóm là một ô (cụm chỉ hạn và đặc tả của hạn là một ô), lấy trọn từ một nguồn.
 _CARRY_GROUPS: tuple[tuple[str, ...], ...] = (
+    ("keep_previous",),  # lựa chọn giữ/bỏ khoản trước đã trả lời trong chuỗi: mang qua câu hỏi hũ/số tiền sau đó (false vẫn là giá trị)
     ("amount_vnd",),
     ("jar_text",),
     ("from_jar_text",),
@@ -597,6 +598,8 @@ def pending_params(
         merged["_intent"] = last.intent
     merged["_prompt"] = last
     merged["_jar_names"] = tuple(jar_names)
+    # các loại câu hỏi đã có trong chuỗi chưa hoàn tất (kể cả câu đã trả lời): mã không phát lại cùng loại (`Turn.emit_clarify`)
+    merged["_asked"] = frozenset(k for k in (last.kind, *(a.kind for _, a in chain if a is not None)) if k)
     return merged
 
 

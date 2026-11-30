@@ -312,7 +312,7 @@ class IntentParams(_Model):
     # what_if: người dùng vừa trả lời câu "vẫn giữ khoản trước để tính gộp không": true giữ, false bỏ, null khi không có câu hỏi đó
     keep_previous: bool | None = None
     # what_if: câu này đổi số tiền hay chi tiết của CHÍNH khoản what-if vừa chạy (cùng món) thay vì là khoản mới. Mã chỉ kế thừa hũ và
-    # thay khoản cũ khi cờ này đúng; khoản mới không kế thừa (`turn.inherit_amended_jar`, `whatif.inherit_item_jar`).
+    # thay khoản cũ khi cờ này đúng; khoản mới không kế thừa (`turn.inherit_amended_item`, `whatif.latest_item`).
     same_item: bool | None = Field(default=None, description=_SAME_ITEM_DESCRIPTION)
     shock_id: str | None = None  # stress: handler kiểm mã cú sốc theo cấu hình cú sốc
     # roadmap: xem, lập/lập lại, hoặc sửa một bước của bản đang dùng. Mục tiêu người dùng nói dùng lại amount_vnd (số tiền mục tiêu),

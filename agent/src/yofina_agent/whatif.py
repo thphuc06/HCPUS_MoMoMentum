@@ -268,18 +268,15 @@ def _same_item(a: Mapping[str, Any], b: Mapping[str, Any]) -> bool:
     return all(a.get(k) == b.get(k) for k in keys) and (a.get("label") or "") == (b.get("label") or "")
 
 
-def previous_same_jar(rows: list[Any], spec: Mapping[str, Any], *, replacing: str | None = None) -> list[dict[str, Any]]:
+def previous_same_jar(rows: list[Any], spec: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Các khoản người dùng ĐANG cân nhắc cùng hũ với `spec`, lấy từ kết quả `list_scenarios` (mới nhất trước).
 
     Lần chạy gần nhất có đụng hũ đó là trạng thái hiện tại: nó đã gộp những khoản người dùng giữ và bỏ những khoản họ bỏ. Bỏ khoản
     trùng với khoản đang hỏi (hỏi lại cùng câu) và chỉ giữ một khoản Trả sau trong cả bộ (engine không gộp hai khoản Trả sau).
-    `replacing`: nhãn của khoản mà `spec` THAY (đổi số tiền cùng món, router đặt `same_item`): khoản đó không còn là khoản đang cân nhắc
-    nên không gộp và không hỏi giữ hay bỏ.
     """
     jar = pay_jar(spec)
     if jar is None:
         return []
-    replaced = normalize(replacing) if replacing else None
     for row in rows:
         if not isinstance(row, Mapping):
             continue
@@ -297,7 +294,7 @@ def previous_same_jar(rows: list[Any], spec: Mapping[str, Any], *, replacing: st
         has_credit = spec.get("kind") == "bnpl_purchase"
         for it in items:
             s = it["spec"]
-            if _same_item(s, spec) or (replaced is not None and normalize(str(s.get("label") or "")) == replaced):
+            if _same_item(s, spec):
                 continue
             if s.get("kind") == "bnpl_purchase":
                 if has_credit:
@@ -341,6 +338,9 @@ async def bundle_with_previous(
     Có khoản trước cùng hũ mà người dùng chưa nói giữ hay bỏ thì hỏi lại đúng một câu (khối `clarify`) và kết thúc lượt; lượt sau router
     ghép câu trả lời với câu hỏi cũ và đặt `keep_previous`. Không đọc được thì chạy khoản mới một mình (không đoán).
     """
+    if turn.amended is not None:
+        # đổi số tiền khoản vừa chạy: các khoản khác đã gộp cùng lần chạy đó vẫn gộp (quyết định giữ/bỏ đã nằm trong bộ), không hỏi lại
+        return [carry_spec(o, turn.app_date) for o in turn.amended.others], False
     if pay_jar(spec) is None or not turn.conversation_id:
         return [], False
     res = listed if listed is not None else await _list_scenarios(turn)
@@ -348,13 +348,9 @@ async def bundle_with_previous(
         log.warning(json.dumps({"event": "list_scenarios_failed", "code": res.outcome.code}))
         return [], False
     rows = ((res.outcome.payload or {}).get("data") or {}).get("scenarios") or []
-    replacing = r.params.label if r.params.same_item is True else None  # đổi số tiền cùng món: khoản cũ được thay, không gộp
-    previous = previous_same_jar(list(rows), spec, replacing=replacing)
+    previous = previous_same_jar(list(rows), spec)
     if not previous:
         return [], False
-    if replacing is not None:
-        # đổi số tiền khoản đã có trong bộ gộp: quyết định giữ/bỏ đã nằm trong bộ đó (`previous` là các khoản đang giữ), không hỏi lại
-        return [carry_spec(it["spec"], turn.app_date) for it in previous], False
     keep = r.params.keep_previous
     if keep is None:
         await turn.emit_clarify(keep_previous_question(previous, spec, turn.jar_rows), r)
@@ -362,27 +358,32 @@ async def bundle_with_previous(
     return ([carry_spec(it["spec"], turn.app_date) for it in previous] if keep else []), False
 
 
-async def inherit_item_jar(turn: Turn, label: str) -> str | None:
-    """Mã hũ trả của khoản cùng nhãn gần nhất trong cuộc trò chuyện, cho câu đổi số tiền khoản đó (`same_item`): đổi số tiền không đổi
-    hũ. None khi không đọc được danh sách kịch bản hoặc không có khoản cùng nhãn (khi đó mã hỏi hũ như khoản mới, không đoán)."""
-    if not turn.conversation_id or not label:
-        return None
+@dataclass(frozen=True)
+class AmendedItem:
+    """Khoản vừa chạy trong cuộc trò chuyện (spec chính của lần chạy MỚI NHẤT, do tool lưu) và các khoản khác đã gộp cùng lần đó."""
+
+    spec: Mapping[str, Any]
+    others: list[dict[str, Any]]
+
+
+async def latest_item(turn: Turn) -> AmendedItem | None:
+    """Khoản vừa chạy để đổi số tiền (`same_item`): spec chính của dòng MỚI NHẤT của `list_scenarios`, không tìm theo nhãn. None khi không
+    đọc được hoặc dòng cũ không có spec kịch bản mua hàng (dữ liệu cũ): khi đó mã coi câu là khoản mới, không đoán."""
     res = await _list_scenarios(turn)
     if not res.outcome.ok:
         log.warning(json.dumps({"event": "list_scenarios_failed", "code": res.outcome.code}))
         return None
-    want = normalize(label)
-    for row in ((res.outcome.payload or {}).get("data") or {}).get("scenarios") or []:  # mới nhất trước
-        for it in (row.get("bundle") or []) if isinstance(row, Mapping) else []:
-            s = it.get("spec") if isinstance(it, Mapping) else None
-            if (
-                isinstance(s, Mapping)
-                and s.get("kind") in BUNDLE_KINDS
-                and s.get("jar_code")
-                and normalize(str(s.get("label") or "")) == want
-            ):
-                return str(s["jar_code"])
-    return None
+    rows = ((res.outcome.payload or {}).get("data") or {}).get("scenarios") or []
+    row = rows[0] if rows and isinstance(rows[0], Mapping) else None
+    main = row.get("spec") if row is not None else None
+    if not isinstance(main, Mapping) or main.get("kind") not in BUNDLE_KINDS or (main.get("kind") != "bnpl_purchase" and not main.get("jar_code")):
+        return None
+    others = [
+        dict(it["spec"])
+        for it in row.get("bundle") or []
+        if isinstance(it, Mapping) and isinstance(it.get("spec"), Mapping) and it["spec"] != main and it["spec"].get("kind") in BUNDLE_KINDS
+    ]
+    return AmendedItem(dict(main), others[:MAX_WITH_SCENARIOS])
 
 
 def carry_spec(spec: Mapping[str, Any], app_date: Any) -> dict[str, Any]:
@@ -726,6 +727,8 @@ async def run_what_if(turn: Turn, r: IntentResult, question: str, history: str) 
                 return st
             spec.pop("pay_jar", None)
             spec.update(kind="one_time_purchase", funding_source="jar", jar_code=chosen.code)
+    if turn.amended is not None and turn.amended.spec.get("label"):
+        spec = {**spec, "label": turn.amended.spec["label"]}  # đổi số tiền giữ nhãn đã lưu của khoản, không theo chữ model dựng lại
     st.spec = spec
 
     # 1b) khoản trước cùng hũ trong cuộc trò chuyện: hỏi giữ hay bỏ, giữ thì gộp
@@ -889,7 +892,12 @@ OBLIGATIONS_TOOL = "ledger___get_obligations"
 
 
 async def _list_scenarios(turn: Turn) -> Any:
-    return await turn.call_tool_retry("list_scenarios", {"conversation_id": turn.conversation_id}, target="forecast")
+    """Đọc `list_scenarios` MỘT lần mỗi lượt (lượt có amend đọc trước, mọi bước sau dùng lại kết quả đó, kể cả khi lỗi)."""
+    if turn.scenario_listing is None:
+        turn.scenario_listing = await turn.call_tool_retry(
+            "list_scenarios", {"conversation_id": turn.conversation_id}, target="forecast"
+        )
+    return turn.scenario_listing
 
 
 async def _none() -> None:

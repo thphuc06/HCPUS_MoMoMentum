@@ -317,6 +317,8 @@ class AskedPrompt:
     intent: str | None = None
     implies: Mapping[str, Any] = field(default_factory=dict)
     given: Mapping[str, Any] = field(default_factory=dict)
+    #: loại câu hỏi để chốt không hỏi lại cùng loại trong một chuỗi (`pay` hũ trả, `keep` giữ/bỏ, `funding`, `amount`, `jar`); None: không chốt
+    kind: str | None = None
 
     def chip(self, text: str, jar_names: Iterable[str] = ()) -> dict[str, Any] | None:
         """Tham số chip đặt nếu `text` đúng là một chip của câu hỏi này (người dùng bấm chip), None nếu không phải chip."""
@@ -382,8 +384,8 @@ _ROADMAP_CHOICE = AskedPrompt(
 )
 #: (chuỗi cố định hoặc mẫu, câu hỏi) theo thứ tự xét; chuỗi cố định khớp khi nằm trong tin của Yofina (tin có thể gồm chữ của nhiều khối).
 _PROMPTS: tuple[tuple[str | re.Pattern[str], AskedPrompt], ...] = (
-    (PAY_QUESTION, AskedPrompt(keys=("jar_text", "funding"), chips=_PAY_CHIPS, jar_chips=True, jar_key="jar_text")),
-    (notices.CLARIFY["pay_jar"]["question"], AskedPrompt(keys=("jar_text",), jar_chips=True, jar_key="jar_text")),
+    (PAY_QUESTION, AskedPrompt(keys=("jar_text", "funding"), chips=_PAY_CHIPS, jar_chips=True, jar_key="jar_text", kind="pay")),
+    (notices.CLARIFY["pay_jar"]["question"], AskedPrompt(keys=("jar_text",), jar_chips=True, jar_key="jar_text", kind="pay")),
     (
         notices.CLARIFY["funding_source"]["question"],
         AskedPrompt(
@@ -396,7 +398,9 @@ _PROMPTS: tuple[tuple[str | re.Pattern[str], AskedPrompt], ...] = (
     ),
     (
         notices.CLARIFY["amount"]["question"],
-        AskedPrompt(keys=("amount_vnd",), chips=_chip_map((c["value"], {}) for c in notices.CLARIFY["amount"]["chips"])),
+        AskedPrompt(
+            keys=("amount_vnd",), chips=_chip_map((c["value"], {}) for c in notices.CLARIFY["amount"]["chips"]), kind="amount"
+        ),
     ),
     (notices.CLARIFY["jar"]["question"], AskedPrompt(keys=("from_jar_text", "to_jar_text"), jar_chips=True)),
     (_template(notices.UNKNOWN_JAR_QUESTION), AskedPrompt(keys=("jar_text",), jar_chips=True, jar_key="jar_text")),
@@ -420,6 +424,7 @@ _PROMPTS: tuple[tuple[str | re.Pattern[str], AskedPrompt], ...] = (
                 ((notices.KEEP_PREVIOUS_CHIPS[0]["value"], {"keep_previous": True}), (notices.KEEP_PREVIOUS_CHIPS[1]["value"], {"keep_previous": False}))
             ),
             intent="what_if",
+            kind="keep",
         ),
     ),
     (_template(notices.INFERRED_JAR_MESSAGE), AskedPrompt(keys=("jar_text", "funding"), chips=_notice_chips())),
@@ -438,6 +443,12 @@ _PROMPTS: tuple[tuple[str | re.Pattern[str], AskedPrompt], ...] = (
         for pattern in (_template(notices.CONFIRM_SPENDING_QUESTION), notices.CONFIRM_SPENDING_QUESTION_NO_NAME)
     ),
 )
+
+
+def question_kind(text: str) -> str | None:
+    """Loại câu hỏi mã đặt (`AskedPrompt.kind`) của một câu sắp phát; None nếu không thuộc loại chốt không hỏi lại."""
+    prompt = recognize_prompt(text)
+    return prompt.kind if prompt is not None else None
 
 
 def recognize_prompt(text: str) -> AskedPrompt | None:
