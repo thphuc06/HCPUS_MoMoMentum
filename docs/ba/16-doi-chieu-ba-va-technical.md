@@ -4,6 +4,8 @@
 >
 > **Cách đọc cột "Ai sửa":** **BA** = sửa tài liệu cho khớp code (code đúng); **Tech** = sửa code cho khớp quy tắc; **Chủ dự án** = cần quyết trước, rồi một trong hai bên sửa.
 
+> **30/11:** các mục phía technical (A, D, E và số cần cho C) đã gửi ở [#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67) để technical rà lại và cập nhật HANDOFF. **Nhóm B (NFR) BA đang tự xem lại**, chưa gửi technical.
+
 ## Tóm tắt
 
 | Nhóm | Số mục | Ý nghĩa |
@@ -29,6 +31,8 @@
 | A7 | **BR-79, BR-80, FR14** (đề xuất 27–30/11) | [#53](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/53), [#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65), [#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55) chưa phản hồi | Vừa | Chủ dự án | Quá hạn tính năng hôm nay thì chuyển cả ba sang lộ trình; BA ghi lại ở 12 |
 
 ## B. Chỉ tiêu NFR lệch quyết định của chủ dự án
+
+> **BA đang xem lại** (30/11); chưa đưa vào issue technical.
 
 | # | NFR của BA | Thực tế | Mức | Ai sửa | Đề xuất |
 |---|---|---|---|---|---|
