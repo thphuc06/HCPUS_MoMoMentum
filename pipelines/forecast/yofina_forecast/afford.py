@@ -656,8 +656,8 @@ class AffordabilityEngine:
                 product_label=label,
                 line=line,
                 fee=self.ref.bnpl_monthly_fee(today),
-                late_fee=next((f for f in late if f.amount_vnd is not None and not f.condition_note), None),
-                late_fees=late,
+                late_fee=next((f for f in late if f.amount_vnd is not None), None),
+                late_fees=[f for f in late if f.amount_vnd is None],
             )
         except YofinaError as exc:
             if funding == "credit" or exc.code != ErrorCode.CREDIT_LIMIT_EXCEEDED:

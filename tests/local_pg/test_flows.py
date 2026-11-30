@@ -54,7 +54,7 @@ def fee_from_table(env) -> int:
     with env.master() as c:
         return int(
             c.execute(
-                "select amount_vnd from fee_schedules where product_code='bnpl_sim'"
+                "select amount_vnd from fee_schedules where product_code='bnpl_sim' and fee_type='monthly_service_fee'"
             ).fetchone()[0]
         )
 

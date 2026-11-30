@@ -357,3 +357,15 @@ def test_whatif_hien_phi_tra_cham_tu_bieu_phi(saved):
     c = run(eng, {"kind": "bnpl_purchase", "amount_vnd": 1_200_000, "funding_source": "credit"}, saved)["obligation_impact"]["cost"]
     assert c["late_penalties"] == [{"condition_note": "1–4 ngày", "amount_vnd": 115500},
                                     {"condition_note": "từ 15 ngày", "amount_vnd": 462000}]
+
+
+def test_whatif_phi_tre_co_dinh_co_ghi_chu_van_dung_truong_cu(saved):
+    from dataclasses import replace
+    eng, _ = engine()
+    fee = eng.ref.bnpl_monthly_fee(APP_DATE)
+    fixed = replace(fee, fee_type="late_fixed", amount_vnd=50_000, condition_code="overdue", condition_note="sau hạn")
+    original = eng.ref.active_fees
+    eng.ref.active_fees = lambda product, day: original(product, day) + [fixed]
+    c = run(eng, {"kind": "bnpl_purchase", "amount_vnd": 1_200_000, "funding_source": "credit"}, saved)["obligation_impact"]["cost"]
+    assert c["late_penalty_vnd"] == 50_000
+    assert "late_penalties" not in c
