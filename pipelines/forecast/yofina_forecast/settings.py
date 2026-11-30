@@ -104,6 +104,8 @@ class ForecastSettings:
     affordability_short_p50_floor_vnd: int = 0
     #: sát khi không hụt nhưng số dư P10 (kịch bản xấu) sau khi chi xuống dưới ngưỡng này (VND) trước kỳ lương
     affordability_tight_p10_floor_vnd: int = 0
+    #: C-02: vàng khi số dư trước lương dưới số ngày chi tiêu dự báo này.
+    affordability_tight_days: int = 3
     #: giữ bảng tra (biểu phí) trong bộ nhớ bao lâu (giây)
     reference_cache_seconds: int = 300
     #: điểm chống chịu: kỳ tính (ngày) của chi tiêu mỗi ngày, nghĩa vụ và tỷ lệ trên thu nhập; cũng là cửa sổ lịch sử lấy trung bình chi tiêu
@@ -153,6 +155,7 @@ class ForecastSettings:
             scenario_keep=cfg.get_int("forecast_scenario_keep"),
             affordability_short_p50_floor_vnd=cfg.get_int("affordability_short_p50_floor_vnd"),
             affordability_tight_p10_floor_vnd=cfg.get_int("affordability_tight_p10_floor_vnd"),
+            affordability_tight_days=cfg.get_int("affordability_tight_days", default=3),
             reference_cache_seconds=cfg.get_int("reference_cache_seconds"),
             resilience_window_days=cfg.get_int("resilience_window_days", default=30),
             essential_jar_codes=tuple(

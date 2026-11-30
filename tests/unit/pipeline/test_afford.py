@@ -415,3 +415,122 @@ def test_the_tra_sau_hien_chi_phi_quy_nam_tu_phi_ky_cu():
     assert c["annual_cost"]["percent"] == 18
     assert c["annual_cost"]["period_fee_vnd"] == 33_000
     assert c["annual_cost"]["principal_vnd"] == 2_167_000
+
+
+def test_sat_khi_so_du_truoc_luong_duoi_so_ngay_chi_cau_hinh_va_bien_bang():
+    kw = dict(jar=JAR, balance_now_vnd=500_000, origin=APP_DATE, payday=PAYDAY,
+              runout_before=None, amount_vnd=100_000, pay_date=APP_DATE,
+              short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+              typical_daily_spend_vnd=100_000, tight_days=3)
+    rows = series([400_000] * 12 + [299_999, 1_299_999])
+    assert jar_check(series=rows, **kw)["status"] == "tight"
+    rows[-2] = (PAYDAY - timedelta(days=1), 400_000, 400_000, 400_000)
+    assert jar_check(series=rows, **kw)["status"] == "ok"
+    kw["tight_days"] = 4
+    assert jar_check(series=rows, **kw)["status"] == "tight"
+
+
+def test_hoan_chi_den_ngay_luong_khong_ap_nguong_truoc_luong():
+    kw = dict(jar=JAR, balance_now_vnd=500_000, series=series([400_000] * 13 + [1_300_000]),
+              origin=APP_DATE, payday=PAYDAY, runout_before=None, amount_vnd=100_000, pay_date=PAYDAY,
+              short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+              typical_daily_spend_vnd=100_000, tight_days=3)
+    assert jar_check(**kw)["status"] == "ok"
+
+
+def test_engine_dung_chi_tieu_du_bao_va_nguong_ngay_cau_hinh():
+    from dataclasses import replace
+    eng, _, _ = engine()
+    eng.s = replace(eng.s, affordability_tight_days=3)
+    eng.repo._user["monthly_salary_vnd"] = 0
+    original = eng.repo.forecast_series
+    def rows(user, jar):
+        return [{**r, "spend_p50_vnd": 100_000,
+                 "balance_p10_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p50_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p90_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000} for r in original(user, jar)]
+    eng.repo.forecast_series = rows
+    d = ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")
+    assert d["verdict"] == "tight"
+    eng.s = replace(eng.s, affordability_tight_days=2)
+    assert ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")["verdict"] == "ok"
+
+
+def test_card_ngay_can_dung_nguong_ml_cua_du_bao(monkeypatch):
+    from types import SimpleNamespace
+    import yofina_forecast.afford as afford_mod
+    eng, _, _ = engine()
+    original_series = eng.repo.forecast_series
+    def rows(user, jar):
+        rs = original_series(user, jar)
+        return [{**r, "balance_p10_vnd": 250_000 if i == 0 else 1_000_000,
+                 "balance_p50_vnd": 250_000 if i == 0 else 1_000_000,
+                 "balance_p90_vnd": 250_000 if i == 0 else 1_000_000}
+                for i, r in enumerate(rs)]
+    eng.repo.forecast_series = rows
+    original_summaries = eng.repo.forecast_summaries
+    eng.repo.forecast_summaries = lambda *a, **kw: [{**r, "runout_date_shown": True, "horizon_days": 30, "runout_date": PAYDAY - timedelta(days=1)} for r in original_summaries(*a, **kw)]
+    monkeypatch.setattr(afford_mod, "make_config", lambda *a, **kw: SimpleNamespace(extra={"ml": {"runout_balance_threshold_vnd": 200_000}}))
+    result = ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")
+    card = result["jar_checks"][0]
+    assert card["runout_date_after"] == (APP_DATE + timedelta(days=1)).isoformat()
+    from yofina_forecast.tool import ForecastReader, ReadSettings
+    reader = ForecastReader(eng.repo, ReadSettings(3600, "Asia/Ho_Chi_Minh"), clock=lambda: NOW)
+    timeline = reader.forecast_block(USER, "an_uong", trace_id="test1234", source_tool="forecast___get_forecast")
+    assert str(timeline.data.runout_date) == card["runout_date_before"]
+
+
+def test_so_du_am_truoc_luong_khong_duoc_xep_vang():
+    kw = dict(jar=JAR, balance_now_vnd=500_000, origin=APP_DATE, payday=PAYDAY,
+              runout_before=None, amount_vnd=100_000, pay_date=APP_DATE,
+              short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+              typical_daily_spend_vnd=100_000, tight_days=3)
+    rows = series([400_000] * 12 + [50_000, 1_050_000])
+    c = jar_check(series=rows, **kw)
+    assert c["status"] == "short" and c["shortfall_vnd"] == 50_000
+
+
+def test_thieu_so_chi_du_bao_giu_luat_p10_cu():
+    eng, _, _ = engine()
+    eng.repo._user["monthly_salary_vnd"] = 0
+    original = eng.repo.forecast_series
+    def rows(user, jar):
+        return [{**r, "spend_p50_vnd": None if i == 0 else 100_000,
+                 "balance_p10_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p50_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p90_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000}
+                for i, r in enumerate(original(user, jar))]
+    eng.repo.forecast_series = rows
+    assert ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")["verdict"] == "ok"
+
+
+def test_chi_sau_luong_ngay_luong_khong_bien_vang_thanh_do():
+    rows = series([500_000] * 12 + [300_000, 950_000])
+    c = jar_check(jar=JAR, balance_now_vnd=500_000, series=rows, origin=APP_DATE, payday=PAYDAY,
+                  runout_before=None, amount_vnd=100_000, pay_date=APP_DATE, short_floor_vnd=0,
+                  tight_floor_vnd=0, runout_threshold_vnd=0, typical_daily_spend_vnd=100_000,
+                  tight_days=3)
+    assert c["status"] == "tight"
+
+
+def test_ngay_mai_luong_den_van_co_nguong_vang_tu_du_bao():
+    tomorrow = APP_DATE + timedelta(days=1)
+    c = jar_check(jar=JAR, balance_now_vnd=300_000, series=series([1_200_000, 1_100_000]),
+                  origin=APP_DATE, payday=tomorrow, runout_before=None, amount_vnd=100_000,
+                  pay_date=APP_DATE, short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+                  typical_daily_spend_vnd=100_000, tight_days=3)
+    assert c["status"] == "tight"
+
+
+def test_engine_luong_ngay_mai_lay_chi_tieu_tu_chan_troi_du_bao():
+    eng, _, _ = engine()
+    eng.repo._user["monthly_salary_vnd"] = 0
+    original_summaries = eng.repo.forecast_summaries
+    eng.repo.forecast_summaries = lambda *a, **kw: [{**r, "payday_date": APP_DATE + timedelta(days=1)} for r in original_summaries(*a, **kw)]
+    original = eng.repo.forecast_series
+    def rows(user, jar):
+        return [{**r, "spend_p50_vnd": 100_000, "balance_p10_vnd": 1_000_000,
+                 "balance_p50_vnd": 1_000_000, "balance_p90_vnd": 1_000_000}
+                for r in original(user, jar)]
+    eng.repo.forecast_series = rows
+    assert ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")["verdict"] == "tight"
