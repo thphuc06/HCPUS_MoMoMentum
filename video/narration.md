@@ -1,4 +1,4 @@
-# Lời dẫn video demo (bản 4: sửa 01/12 cho lượt quay lại cả 8 cảnh trên Runtime v41; bản 3 duyệt 27/11, xem `public/rec/REPORT.md`)
+# Lời dẫn video demo (bản 5: lượt quay lại cả 8 cảnh trên Runtime v41 ngày 01/12, cảnh 5–6 quay lại sau bản sửa sinh lại lộ trình; số trên màn ở `public/rec/REPORT.md`)
 
 Giọng: Amazon Polly, engine `generative`, voice `Tiffany` (en-US), Region `ap-southeast-1`. Mỗi câu một tệp âm thanh; độ dài cảnh theo độ dài lời.
 Phụ đề tiếng Anh in vào hình theo từng câu. Sản phẩm trả sau gọi chung là "buy now, pay later" (không dùng tên sản phẩm thật).
@@ -29,6 +29,7 @@ A deterministic engine answers in seconds. His food jar is already [short] befor
 Bigger question. New headphones, [one point two million], on buy now, pay later.
 The agent turns his words into a scenario, and the forecast engine does the math.
 The bill lands on payday, and his obligations jar comes up about [one point one seven million] short.
+It also spells out the yearly cost, and the late fees.
 Yofina lays out options. Its pick: wait. Or top up from the emergency fund, with a reminder to keep it for emergencies.
 He taps one. Nothing moves until he confirms.
 
@@ -38,7 +39,8 @@ His resilience score drops from [twenty-nine] to [twelve]. He could hold out for
 
 ## 5 · Dựng lộ trình từ mục tiêu — F5 (~30 s)
 Minh wants to save [five million] before Tet.
-Yofina checks that he wants a new plan, picks a jar, and builds it in stages.
+> Sửa 02/12 theo lượt quay trên v41: agent hỏi mục tiêu thuộc hũ nào (chip Dự phòng, Du lịch), Minh chọn Du lịch.
+Yofina asks which jar the goal belongs to, then builds a plan in stages.
 Every step has a reason, and a linear optimizer keeps essentials covered.
 Safety rules check each step before he ever sees it.
 He decides whether to adopt it.
