@@ -393,6 +393,24 @@ def test_field_khac_hoac_sai_dang_khong_hoi_hu_tra(bad):
     assert outcome.error_field == ("date" if bad == "date" else None)
 
 
+@pytest.mark.parametrize("value", [0, 3000000, B.MAX_VND, B.MAX_VND + 1, None])
+def test_runtime_doc_dich_dem_tuy_chon(value, validators):
+    payload = _load("optimize_allocation.ok.json")
+    payload["data"]["buffer_target_vnd"] = value
+    assert not _schema_errors(validators["optimize_allocation"], payload)
+    plan = AllocationPlanData.model_validate(payload["data"])
+    assert plan.buffer_target_vnd == value
+
+
+@pytest.mark.parametrize("value", [-1, 1.5, "bad", "1", True])
+def test_runtime_tu_choi_dich_dem_khong_hop_le(value, validators):
+    payload = _load("optimize_allocation.ok.json")
+    payload["data"]["buffer_target_vnd"] = value
+    assert _schema_errors(validators["optimize_allocation"], payload)
+    with pytest.raises(ValueError):
+        AllocationPlanData.model_validate(payload["data"])
+
+
 def test_moi_fixture_loi_cu_doc_duoc_va_khong_hoi_hu_tra():
     """Mọi fixture lỗi không có `field` (dạng Lambda cũ) đọc thành lỗi tool có mã và câu, không hỏi hũ trả."""
     olds = [
@@ -431,21 +449,3 @@ def test_runtime_doc_ket_qua_cu_va_phi_tre_cua_lambda_moi(tool, fixture, key, va
     }
     assert not _schema_errors(validators[tool], new)
     READERS[tool](_outcome(tool, new))
-
-
-@pytest.mark.parametrize("value", [0, 3000000, B.MAX_VND, B.MAX_VND + 1, None])
-def test_runtime_doc_dich_dem_tuy_chon(value, validators):
-    payload = _load("optimize_allocation.ok.json")
-    payload["data"]["buffer_target_vnd"] = value
-    assert not _schema_errors(validators["optimize_allocation"], payload)
-    plan = AllocationPlanData.model_validate(payload["data"])
-    assert plan.buffer_target_vnd == value
-
-
-@pytest.mark.parametrize("value", [-1, 1.5, "bad", "1", True])
-def test_runtime_tu_choi_dich_dem_khong_hop_le(value, validators):
-    payload = _load("optimize_allocation.ok.json")
-    payload["data"]["buffer_target_vnd"] = value
-    assert _schema_errors(validators["optimize_allocation"], payload)
-    with pytest.raises(ValueError):
-        AllocationPlanData.model_validate(payload["data"])
