@@ -134,7 +134,7 @@ export class YofinaGuardrail extends Construct {
       .slice(0, 12);
     const version = new bedrock.CfnGuardrailVersion(this, 'Version', {
       guardrailIdentifier: guardrail.attrGuardrailId,
-      description: `Phiên bản cố định cho agent (Runtime dùng số version, không dùng DRAFT); cấu hình ${configHash}`,
+      description: `Phi?n b?n c? ??nh cho agent (Runtime d?ng s? version, kh?ng d?ng DRAFT); c?u h?nh ${configHash}`, // Khớp mô tả phiên bản đang chạy để tránh CloudFormation thay phiên bản.
     });
 
     this.guardrailId = guardrail.attrGuardrailId;
