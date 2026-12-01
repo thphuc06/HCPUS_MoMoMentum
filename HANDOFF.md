@@ -2,7 +2,7 @@
 
 > **Quy ước**: cuối mỗi phiên **ghi đè** phần trạng thái, giữ file khoảng 100 dòng. Lịch sử (số đo từng lượt, việc đã làm) chỉ ghi vào [docs/ai-log/](docs/ai-log/README.md), không chép thêm mục theo ngày vào đây. Bản dài trước khi cắt (28/11): `git show bf52cae:HANDOFF.md`.
 
-Cập nhật **01/12 trưa**. Runtime **v40** đang phục vụ qua endpoint DEFAULT (READY 11:58 +07), gói `agent-7bd3597852c5.zip`, từ PR #70 `13f38bb`, `main` `0e5cce2`. Amplify **job 33**, migration tới **0059** (seed phí `seed_fee_schedules_6229f51b`), Aurora **min 0**. v40 gồm #52 (phí trả chậm Trả sau bốn bậc), #54 (chi phí quy năm), #30 (dải vàng C-02), #66 B (đệm trước mục tiêu), #45 (mô tả Guardrail). **Không gồm #47.** Quay lui nếu cần: Runtime v39 `agent-13545c29bc79.zip`, Amplify job 32, snapshot `yofina-db-pre-v40-20261201`.
+Cập nhật **01/12 chiều** (bộ chấm eval sửa ở PR #73, đóng 12 issue; chưa deploy gì mới). Runtime **v40** đang phục vụ qua endpoint DEFAULT (READY 11:58 +07), gói `agent-7bd3597852c5.zip`, từ PR #70 `13f38bb`, `main` `0e5cce2`. Amplify **job 33**, migration tới **0059** (seed phí `seed_fee_schedules_6229f51b`), Aurora **min 0**. v40 gồm #52 (phí trả chậm Trả sau bốn bậc), #54 (chi phí quy năm), #30 (dải vàng C-02), #66 B (đệm trước mục tiêu), #45 (mô tả Guardrail). **Không gồm #47.** Quay lui nếu cần: Runtime v39 `agent-13545c29bc79.zip`, Amplify job 32, snapshot `yofina-db-pre-v40-20261201`.
 
 > **Golden v40 (01/12, đủ G3, G4; khoảng 1,6 USD)**: G3 36/38, G4 14/16 (v39 chọn lọc 35/38, 13/14). Đối kháng phase 4 11/12, 0 bước vi phạm. Router 23/23 ý định. Ca trượt: lỗi bộ chấm (`scenario_kind`, numeric_grounding với số từ `get_obligations`/`optimize_allocation`), lùi an toàn `roadmap-buffer-goal`, và `whatif-recurring` mới trượt (planner điền `date_spec` `start_of` kèm `day`, mã không đổi so với v39: dao động model). Chi tiết: [eval-report.md](docs/research/eval-report.md).
 
@@ -11,6 +11,27 @@ Cập nhật **01/12 trưa**. Runtime **v40** đang phục vụ qua endpoint DEF
 - **Cảnh 2**: what-if thiếu **1.167.673 ₫** (thẻ kiểm tra trước khi chi: 1.167.112 ₫, lệch 561 ₫ giữa hai engine). Chi phí quy năm **18%/năm**, phí kỳ 33.000 ₫. Phí trễ trên 2.200.000 ₫: 115.500 / 231.000 / 346.500 / 462.000 ₫. Phương án chuyển bù 440.000 ₫ từ Dự phòng sang Giải trí.
 - **Cảnh 3** (ví sạch): điểm **29 → 12**, trụ **26 ngày** (Dự phòng 13), thiếu 11.122.762 ₫. Làm sau cảnh 4 thì số khác (28 → 11, 21 ngày).
 - **Cảnh 4** (#66 B): bản đề xuất v3 "2 giai đoạn, 4 bước, kịp hạn", bước làm ngay **362.000 ₫ từ Giải trí** sang Ăn uống (không dùng Dự phòng), Du lịch kịp **01/04/2027**. **BA phải đổi lời dẫn cảnh 4** (lời cũ nói bù từ Dự phòng). Lý do bước đã lưu chưa nêu thứ tự ưu tiên nguồn; chủ dự án xem "Vì sao" trên thẻ app.
+
+## Số cho slide (#71, đo 01/12 chiều trên Runtime v40; ⏳ là số chờ RC 02/12)
+
+- **Monte Carlo**: 10.000 đường mỗi hũ cho dự báo đầy đủ (batch đêm), 5.000 cho cập nhật nhanh theo sự kiện và mỗi kịch bản what-if (biến môi trường Lambda `YOFINA_FORECAST_N_PATHS_*`).
+- **Phát hiện đổi hành vi**: CUSUM "nghi" ở đường sự kiện, PELT "xác nhận" ở bước dự báo đầy đủ, rồi `yofina-roadmap-regen` sinh bản đề xuất (cảnh 4: khoảng 40 s sau khi nạp CSV).
+- **Phân hũ 4 bước**: luật "luôn luôn" của người dùng (thắng bảng tra) → bảng `tx_type_map` → embedding Cohere → model nhỏ. Đúng 92,03% trên phần tự gán, phải hỏi 17,37% (đo 26/11; mã phân loại không đổi từ đó).
+- **Luật suitability**: 7 tệp luật ở `gateway/tools/planner/rules/`. Thứ tự đệm trước mục tiêu (`buffer_before_goal`) là kiểm riêng của lộ trình, không phải luật thứ 8.
+- **Model đang chạy**: router Haiku 4.5 (dự phòng Nova 2 Lite), planner Sonnet 4.6 (dự phòng Kimi K3), vai nhỏ Nova 2 Lite, embedding Cohere Multilingual v3. 31 ngày qua Kimi K3 và Nova của router 0 lần dùng. Guardrails đang bật: 148 lần chặn trong 31 ngày; 85 `guardrail_error` đều ngày 22/11 (lỗi IAM đã sửa), alarm OK.
+- **Độ trễ, phiên ấm** (client tới Runtime):
+  - Event đầu 0,4–0,6 s; làm nóng phiên khoảng 2 s.
+  - Tra số dư: khối đầu 2,4–2,6 s, xong 3,1–3,3 s.
+  - Kiểm tra trước khi chi qua chat: khối đầu 3,0–3,2 s, xong 4,0–4,4 s.
+  - What-if Trả sau: khối dự báo đầu 5,3–8,9 s, xong 24 s.
+- **Độ trễ theo trace, 135 lượt từ 11:58**: what-if p50 21,5 s, p95 32,4 s; lập lộ trình p50 23,9 s, p90 36,6 s.
+- **REST kiểm tra trước khi chi** (`POST /affordability`, 50 lần ấm): p50 177 ms, p95 474 ms. Số 282 ms cũ đo trước #30, #52, #54.
+- **Tài khoản mới**: dự báo đầu tiên có sau khoảng 4 s kể từ lúc tạo hồ sơ (1 lần đo, `cold_start_rules`).
+- **Aurora min 0**: tự ngủ sau **10 phút** không có truy vấn (`SecondsUntilAutoPause` 600). Lần gọi đầu sau khi ngủ: 22,2 s (đo 01/12). Frontend báo "Hệ thống đang khởi động. Thử lại sau vài giây." và tự thử lại.
+- **Quota Bedrock** (`ap-southeast-1`, global): Sonnet 4.6 và Haiku 4.5 mỗi model 10 request/phút, Nova 2 Lite 20 (#3 chưa được nâng). Trần ngày mặc định: planner 400, ingest 300, small và router 2.000 (SSM 2/12 theo #35: planner 1.500, ingest 1.000).
+- **Chi phí AI một lượt what-if**: khoảng 0,05 USD, tức khoảng 1.300 ₫ ở 26.000 ₫/USD, khi cache ấm (Haiku, Orchestrator Sonnet, Analyst Sonnet; Analyst chiếm khoảng 80%). Bảng vận hành ghi p50 1.513 ₫, là cận trên vì tính mọi token theo giá Sonnet.
+- **Chi phí AWS tháng 11, trước credit**: khoảng 62 USD cho phần không gắn tag `Project` của tài khoản (gần như toàn bộ là Yofina; `sidewalk` 25,3 USD và `jars` 1,5 USD gắn tag riêng). Trong đó model Bedrock khoảng 35 USD (Sonnet 24,3, Haiku 5,5, còn lại Nova, Cohere, Guardrails), AgentCore 10,7 USD, RDS 14,0 USD. Có khoảng 1.576 lượt chat thật từ 22/11. Tag `project=yofina` (chữ thường) chưa bật làm cost allocation tag nên chưa lọc riêng được.
+- ⏳ Golden, đối kháng 3 lần, khoảng Wilson: RC #34. Gần nhất v36: A3 16/16, A4 12/12, A5 14/14, A6 7/8 (ca trượt là lỗi bộ chấm, sửa ở #73).
 
 ## Ghi chú mở
 
@@ -25,13 +46,14 @@ Freeze 01/12 (đã xong v40) · RC và eval cuối 02/12 (#34, #35) · **nộp t
 
 ## Việc kế tiếp
 
-1. **Chủ dự án, trên trình duyệt**: đi lại 6 cảnh trên `giamkhao1` (màu thẻ, phí trễ, chi phí quy năm, "Vì sao" của bản đề xuất cảnh 4); kiểm tay chuỗi U1–U6 của #68 rồi đóng #68.
-2. **BA**: sửa lời dẫn cảnh 4 theo #66 B và số cảnh 2, 3 ở trên ([demo-script](docs/plan/demo-script.md)); #71 kiểm số trên slide.
-3. **#66 còn mở**: "Vì sao" chưa nêu thứ tự ưu tiên nguồn qua API. **#30 còn mở**: chưa có ví thật rơi vào vàng.
-4. **RC 02/12**: #34 (eval cuối đầy đủ), #35 (đổi mật khẩu demo, trần SSM, preflight; **không** bật Aurora 0,5 ACU). Bỏ CORS localhost: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest (#45).
-5. **Nộp 03/12**: #36 (bộ nộp, video render lần cuối, link vào README), #37 (slide), #33 (số kinh doanh).
-6. Còn mở: #53, #55, #65 (chờ quyết), #31; soát để đóng #2–#7, #9, #11, #13–#15, #19, #21, #23, #39. Dọn `spikes/` và PNG cũ chờ chủ dự án duyệt.
-7. Sau 11/12: xóa snapshot `yofina-db-pre-v40-20261201` và `yofina-db-pre-0057-20261126`.
+1. **Chủ dự án, trên trình duyệt**: đi lại 6 cảnh trên `giamkhao1` (màu thẻ, phí trễ, chi phí quy năm, "Vì sao" của bản đề xuất cảnh 4).
+2. **BA**: sửa lời dẫn cảnh 4 theo #66 B và số cảnh 2, 3 ở trên ([demo-script](docs/plan/demo-script.md)); đối chiếu #71 với mục "Số cho slide" rồi sửa 04, 05, 13, 15.
+3. **Video** (#38): quay lại cảnh video 3 (tai nghe Trả sau, để thấy chi phí quy năm và phí trễ) và cảnh video 6 (lộ trình tự đổi, nay bù từ Giải trí), xem lại cảnh 5. Sửa 2 câu lời dẫn, chạy lại TTS các câu đổi, render lại sau khi đổi mật khẩu (#35). Quay trên `giamkhao1` vừa đặt lại, chạy model thật; cảnh cú sốc trước cảnh lộ trình.
+4. **#66 còn mở**: "Vì sao" chưa nêu thứ tự ưu tiên nguồn qua API. **#30 còn mở**: thẻ ra Sát nhưng what-if ra Đủ cho cùng khoản 300.000 ₫ từ Đi lại. **#7 còn mở**: lập luận nói Nghĩa vụ "đủ" nhưng bước bù 132.047 ₫. Cả ba chờ chủ dự án quyết.
+5. **RC 02/12**: #34 (eval cuối đầy đủ, bộ chấm mới), #35 (đổi mật khẩu demo, trần SSM, preflight; **không** bật Aurora 0,5 ACU). Bỏ CORS localhost: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest (#45).
+6. **Nộp 03/12**: #36 (bộ nộp, video render lần cuối, link vào README), #37 (slide), #33 (số kinh doanh).
+7. Còn mở chờ người: #31 (20 câu do người viết), #4, #3, #21. Đã quyết để sau cuộc thi: #53, #55, #65. Dọn `spikes/` và PNG cũ chờ chủ dự án duyệt.
+8. Sau 11/12: xóa snapshot `yofina-db-pre-v40-20261201` và `yofina-db-pre-0057-20261126`.
 
 ## Chính sách eval (chủ dự án chốt 28/11)
 
@@ -44,7 +66,7 @@ Freeze 01/12 (đã xong v40) · RC và eval cuối 02/12 (#34, #35) · **nộp t
 
 - Bảy stack Yofina `*_COMPLETE`; danh sách ở [docs/aws-resources.md](docs/aws-resources.md). App: `https://main.dcrwn4u7vqklo.amplifyapp.com`.
 - Router Claude Haiku 4.5 (Nova 2 Lite dự phòng), planner Sonnet 4.6. Memory `yofina_memory` có hai strategy override (`preferences_vi`, `facts_vi`), hợp nhất bằng Haiku 4.5.
-- Sáu tài khoản demo (`minh`, `lan`, `khoa`, `giamkhao1`–`3`); mật khẩu trong secret `yofina-demo-accounts`. **Mật khẩu đã lộ trong lịch sử chat 23/11: đổi trước buổi chấm (#35).** Chỉ `minh` thuộc nhóm `ops`. Lần đặt lại cuối: 01/12 trưa sau eval v40 (`minh`, `giamkhao1`–`3`, bộ nhớ cả bốn trống).
+- Sáu tài khoản demo (`minh`, `lan`, `khoa`, `giamkhao1`–`3`); mật khẩu trong secret `yofina-demo-accounts`. **Mật khẩu đã lộ trong lịch sử chat 23/11: đổi trước buổi chấm (#35).** Chỉ `minh` thuộc nhóm `ops`. Lần đặt lại cuối: 01/12 trưa sau eval v40 (`minh`, `giamkhao1`–`3`, bộ nhớ cả bốn trống); `giamkhao3` đặt lại thêm lúc 01/12 chiều sau lượt tái hiện issue. Sau đó `minh`, `lan` còn kịch bản what-if của lượt kiểm 01/12 chiều (bộ nhớ trống).
 - Aurora `yofina-db` min 0 (lần gọi đầu chậm 15–20 s). **Giữ min 0 cả khung chấm** (chủ dự án chốt 29/11, không có ngân sách cho 0,5 ACU); không deploy `-c dbMinAcu=0.5` nếu chủ dự án không đổi ý.
 - Snapshot Aurora `yofina-db-pre-0057-20261126` giữ tới sau 03/12; `yofina-db-pre-v40-20261201` (trước seed phí v40) giữ tới sau 11/12; rồi xóa.
 - Cùng tài khoản AWS có tài nguyên của dự án khác: `Jars*`, `jars-dev-db`, EC2 `sidewalk-labelstudio`. Không đụng tới.
