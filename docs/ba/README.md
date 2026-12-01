@@ -20,6 +20,7 @@ Tài liệu nghiệp vụ của Yofina Foresight, bắt đầu soạn ngày 22/1
 | [14-ke-hoach-hu-ben-vung-loi-dan-slide.md](14-ke-hoach-hu-ben-vung-loi-dan-slide.md) | Kế hoạch hũ bền vững cho demo và slide: câu chuyện của Minh bằng số thật, hai bản lời dẫn cảnh 4 (theo kết quả #66), nội dung trang slide, câu hỏi giám khảo và cách trả lời | — |
 | [15-noi-dung-slide.md](15-noi-dung-slide.md) | Nội dung 10 slide để chọn: thông điệp, nội dung bắt buộc, số và nguồn, hình gợi ý, phương án A/B; slide dự phòng; những điều không được nói; bảng ghi lựa chọn | — |
 | [16-doi-chieu-ba-va-technical.md](16-doi-chieu-ba-va-technical.md) | Đối chiếu quy tắc BA với trạng thái technical (30/11): quy tắc đã chốt mà code chưa có, NFR lệch quyết định chủ dự án, tài liệu BA cũ, hành vi code BA chưa ghi, rủi ro; đề xuất issue | — |
+| [17-yofina-trong-momo.md](17-yofina-trong-momo.md) | Yofina trong MoMo (#33, nháp 01/12): điểm vào trong app, dữ liệu MoMo cấp, thay bằng model và hạ tầng MoMo, ai chịu chi phí từng giai đoạn, các bước tích hợp | — |
 
 **Chuỗi truy vết:** pain point (P) → khoảng trống (G) → FR → BR → AC → tiêu chí trong file phase → test.
 

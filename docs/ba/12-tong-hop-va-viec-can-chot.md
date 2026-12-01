@@ -1,5 +1,7 @@
 # 12. Tổng hợp thảo luận và danh sách việc cần chốt
 
+> **01/12:** đồng bộ theo phản hồi technical tối 30/11 ở [#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67) (mục 2.0, 2.1).
+>
 > Cập nhật 25/11/2026 theo **hạn nộp thật 03/12** và kiểm toán 25/11; phần bộ hũ cập nhật 26/11 (issue #39); mô hình kinh doanh chốt 26/11. File này gom các kết luận của bộ tài liệu BA (01–11) và **mọi câu hỏi đang mở** vào một chỗ, xếp theo thời điểm cần chốt. Mỗi dòng trỏ về file gốc; khi chốt, sửa ở file gốc rồi đánh dấu ở đây.
 
 ## 1. Đã thảo luận và kết luận gì
@@ -52,24 +54,27 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 | BC-12 | Hạn nộp | **03/12** (chủ dự án, theo trang cuộc thi) | 25/11 |
 | — | Có thêm tính năng mới không | Được, tới hết 30/11; chưa xanh thì cắt | 25/11 |
 | C-14 | Persona và tài khoản giám khảo | `minh` 120 ngày; `giamkhao1–3` dùng `minh`, không thuộc `ops` | 25/11 |
-| **I-01** | Mô hình kinh doanh | **M2 (pilot) → M7 (năm đầu) → M4 (bán bản quyền cho MoMo)**; slide mở bằng đích đến M4 ([06 mục 3c](06-mo-hinh-kinh-doanh.md#3c-bảy-mô-hình-kinh-doanh-để-chọn-2511)) | 26/11 |
-| **C-02** | Mức "sát" (vàng) khi kiểm tra trước khi chi | Xanh: trụ tới lương, dư thoải mái. **Vàng: theo P50 vẫn trụ tới lương nhưng số dư ngày lương dưới 3 ngày chi tiêu thường của hũ, hoặc P10 hụt trước lương.** Đỏ: theo P50 cạn trước lương. Đã báo [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) | 27/11 |
-| **C-05** | Ngưỡng "khoản đủ lớn mới hỏi" | **Bỏ.** Thay bằng BR-79: hỏi theo tổng khoản tự xếp chưa xác nhận trong kỳ, vượt 2% lương thì một thẻ xem lại; chờ Phúc ước lượng ở [#53](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/53) | 27/11 |
-| **G-01** | Phạm vi demo cho quy tắc mới | **Làm G1** (chi phí trả sau quy ra năm, BR-75) trước 30/11 ở [#54](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/54); đi cùng phí trả chậm #52. G3 và BR-74 đến 77 để sau hạn nộp | 27/11 |
+| **I-01** | Mô hình kinh doanh | **M2 (pilot) → M7 (năm đầu) → M4 (bán bản quyền cho MoMo)**; slide mở bằng đích đến M4 ([06 mục 3c](06-mo-hinh-kinh-doanh.md#3c-bảy-mô-hình-kinh-doanh-để-chọn-2511)) **Giá (01/12): kết hợp phí nền có sàn ≥ chi phí (pilot 300 ₫, năm đầu 500 ₫) với phần theo kết quả**, không lỗ ở giai đoạn nào ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112); số còn chờ duyệt ở [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33)) | 26/11; giá 01/12 |
+| **C-02** | Mức "sát" (vàng) khi kiểm tra trước khi chi | Xanh: trụ tới lương, dư thoải mái. **Vàng: theo P50 vẫn trụ tới lương nhưng số dư ngày lương dưới 3 ngày chi tiêu thường của hũ, hoặc P10 hụt trước lương.** Đỏ: theo P50 cạn trước lương. Đã báo [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) | 27/11; **technical làm tối 30/11** (nhánh `p6/yellow-band`), chờ gộp v40 ngày 01/12. Không vào v40 thì lộ trình, dải vàng giữ logic cũ |
+| **C-05** | Ngưỡng "khoản đủ lớn mới hỏi" | **Bỏ.** Thay bằng BR-79 (hỏi theo tổng khoản tự xếp chưa xác nhận trong kỳ, vượt 2% lương thì một thẻ xem lại). **BR-79 vào lộ trình** (chủ dự án chốt 30/11, [#53](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/53)) | 27/11 |
+| **G-01** | Phạm vi demo cho quy tắc mới | **Làm G1** (chi phí trả sau quy ra năm, BR-75) trước 30/11 ở [#54](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/54); đi cùng phí trả chậm #52. G3 và BR-74 đến 77 để sau hạn nộp | 27/11; **technical làm tối 30/11**, chờ gộp v40 ngày 01/12 |
 | **J-01** | Số phân hũ trên slide | **Lựa chọn A (MVP):** chỉ dùng 92% đúng, 17,4% phải hỏi **của ví demo nhiều hũ** (giám khảo dùng persona `minh`); không đo ví 3 hũ có model trước hạn nộp | 27/11 |
-| **C-04** | Phí trả chậm trong sản phẩm mô phỏng | **Thêm mức A trước 30/11**: bốn bậc phí 5,25 / 10,5 / 15,75 / 21% theo số ngày trễ, hiện trên thẻ và what-if ([#52](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/52)); sổ cái trừ phí khi quá hạn để sau hạn nộp | 27/11 |
+| **C-04** | Phí trả chậm trong sản phẩm mô phỏng | **Thêm mức A trước 30/11**: bốn bậc phí 5,25 / 10,5 / 15,75 / 21% theo số ngày trễ, hiện trên thẻ và what-if ([#52](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/52)); sổ cái trừ phí khi quá hạn để sau hạn nộp | 27/11; **technical làm tối 30/11**, chờ gộp v40 ngày 01/12 |
 | **C-03** | Ngưỡng nghĩa vụ trên thu nhập | **Giữ 36%** đang có trong code; tách hai mức để sau cuộc thi | 27/11 |
 | **C-01** | Câu "còn N ngày tới lương" | Tách hai câu (ngày cạn; số ngày trống tới lương). **Đã có trong app** | 27/11 |
 | **C-08** | Nhãn "do AI tạo" | Đầu khung chat và cuối mỗi câu trả lời. **Đã có trong app** | 27/11 |
-| **FR14** | Cảnh báo khoản chuyển lệch thói quen | Đã mở [#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55) (`needs-triage`) để **chủ dự án quyết** làm bản nhỏ trước 30/11 hay để lộ trình. BA ưu tiên #52, #54 trước | 27/11 (chờ chủ dự án) |
-| **Định hướng** | Cơ cấu hũ theo kế hoạch bền vững (đệm trước mục tiêu, BR-63 đến 68) | **Giữ làm điểm khác biệt** so với ứng dụng thông thường; demo phải thể hiện đúng tinh thần này. Việc cụ thể ở [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | 30/11 |
+| **FR14** | Cảnh báo khoản chuyển lệch thói quen | **Lộ trình sau hạn nộp** (chủ dự án chốt 30/11, [#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55)) | 30/11 |
+| **Định hướng** | Cơ cấu hũ theo kế hoạch bền vững (đệm trước mục tiêu, BR-63 đến 68) | **Giữ làm điểm khác biệt.** [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) chốt 30/11: **C làm** (lời dẫn ở [14](14-ke-hoach-hu-ben-vung-loi-dan-slide.md) là bản chính); **B đang thử** (lộ trình tuân BR-65), xanh thì gộp v40 rồi đi lại cảnh 4 và BA đổi lời dẫn; **A không làm** (không đổi tỷ lệ ví `minh`) | 30/11 |
+| **BR-80** | Tiền vào khác lương chia sẵn chờ xác nhận (P8) | **Lộ trình sau hạn nộp** (chủ dự án chốt 30/11, [#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65)); slide kể P8 bằng luồng lương đã có (BR-10) | 30/11 |
+| **#47** | Bộ nhớ lưu yêu cầu đã bị luật chặn thành sở thích | **Technical sửa tối 30/11** (nhánh `p6/memory-blocked`), chờ gộp v40; vận hành: xóa bộ nhớ `giamkhao1`–`3` mỗi sáng tới 11/12 | 30/11 |
+| **E1** | QR cuối video tự đăng nhập `giamkhao2` | **Giữ QR** (phương án a): đổi mật khẩu demo rồi render video lần cuối; mỗi sáng đặt lại dữ liệu và xóa bộ nhớ tài khoản giám khảo ([#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67)) | 30/11 |
 
-### 2.1 Gấp: technical đang chờ (chốt trước hạn tính năng 30/11)
+### 2.1 Còn mở (cập nhật 01/12)
+
+> **Chờ v40 (01/12):** #30, #52, #54, #47, #66 B. Technical chưa trả lời A6 (BR-31), D1, số SSM `salary_deviation_ask_percent`, quy tắc `small_one_off_max_vnd` ([#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67)).
 
 | ID | Câu hỏi | Đề xuất | Ai chốt | Gỡ việc gì |
 |---|---|---|---|---|
-| **#66** | Demo theo kế hoạch bền vững: lộ trình cảnh 4 rút Dự phòng 362.000 ₫ trong khi vẫn chia cho Du lịch (ngược BR-65); ví demo đệm 10% (kế hoạch 15%), không có Quỹ dồn | BA ưu tiên **B** (lộ trình tuân BR-65: bớt phần chia mục tiêu trước khi chạm đệm), **C** (lời dẫn, slide) **đã làm 30/11** ở [14](14-ke-hoach-hu-ben-vung-loi-dan-slide.md), **A** (đổi tỷ lệ ví demo) chủ dự án quyết. Mở [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | Kỹ thuật, chủ dự án | Cảnh 4, slide |
-| **BR-80** | Tiền vào khác lương chia sẵn chờ xác nhận (P8) | Hỏi "có phải thu nhập", có thì chia sẵn theo tỷ lệ chờ một chạm. Chờ Phúc ước lượng ở [#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65); không kịp thì lộ trình, slide kể P8 bằng phần lương đã có | Kỹ thuật ước lượng | P8 |
 | NFR-31 | Bật CloudWatch Transaction Search (có phí) | Không bật; màn trace đọc từ `audit_events` đã đủ cho demo | Chủ dự án | Còn treo trong HANDOFF |
 | NFR-34 | Mức ngân sách AWS mỗi tháng | Chốt một con số để đặt cảnh báo | Chủ dự án | — |
 | NFR | Nới NFR-01 (lượt đầu phiên lạnh lên 3 giây); duyệt NFR-18, 23, 24, 28, 30, 37, 41, 43, 44 | Duyệt theo đề xuất trong file 04 | Kỹ thuật | — |

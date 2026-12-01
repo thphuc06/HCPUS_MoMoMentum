@@ -35,7 +35,7 @@ Ký hiệu: ✅ đạt (có bằng chứng) · ◐ chạy được nhưng còn t
 | FR11 | Bảng "Vì sao" | ✅ | Đi cảnh 2: 4 nguồn, 8 luật, `trace_id`; trace người khác bị từ chối | — |
 | FR12 | Suitability, xác nhận | ✅ | 13 ca tấn công token bị chặn; đối kháng 16/16, 12/12, 14/14; **luật thứ bảy `emergency_not_for_discretionary`** đã vá lỗ hổng hũ Dự phòng | Ngưỡng nghĩa vụ trên thu nhập chờ C-03 (T-06) |
 | FR13 | Bản tin chủ động | ◐ | Có thẻ chủ động và bản tin ("Hũ Ăn uống dự kiến cạn ngày 23/11"); trên app 26/11 (v31) thẻ chủ động duy nhất là Ăn uống | Nút "Hỏi vì sao" của bản tin sửa sau v31 (vào v32), chưa kiểm lại trên app |
-| FR14 | Cảnh báo khoản chuyển lệch thói quen | ⏳ | Không có trong code (phase 5 ghi "nếu kịp", nằm trong thứ tự cắt) | Đề xuất ghi là lộ trình sau cuộc thi |
+| FR14 | Cảnh báo khoản chuyển lệch thói quen | ⏳ | Không có trong code (phase 5 ghi "nếu kịp", nằm trong thứ tự cắt) | **Lộ trình sau hạn nộp** (chủ dự án chốt 30/11, [#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55)) |
 | FR15 | Bảng vận hành, trace | ◐ | Trace 18 bước qua REST; tài khoản ngoài nhóm `ops` bị từ chối | Mở từ "Vì sao" đã kiểm trên app 26/11 (v31, v32); Transaction Search chưa bật |
 
 ## 3. Kịch bản demo
@@ -72,6 +72,22 @@ Ký hiệu: ✅ đạt (có bằng chứng) · ◐ chạy được nhưng còn t
 | T-10 (BA ghi 27/11) → [#53](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/53) | **Khoản tự xếp chưa xác nhận cộng dồn.** Khoảng 43,7% giao dịch của ví demo vào "Xem lại"; người dùng không mở thì xếp nhầm cộng dồn, lệch số dư giữa các hũ, dự báo sai | BR-17, BR-79, NFR-14 | Technical ước lượng BR-79; dùng lại `needs_review`, `review_list`, `proactive_card` |
 | T-11 (BA ghi 30/11) → [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | **Demo chưa theo kế hoạch hũ bền vững.** Ví `minh`: đệm 10% (kế hoạch 15%), không có Quỹ dồn, Du lịch 10% (kế hoạch 5%). Cảnh 4 rút 362.000 ₫ từ Dự phòng nhưng vẫn chia 962.000 ₫ cho Du lịch | BR-64, BR-65, BR-66 | B: lộ trình tuân BR-65; C: lời dẫn, slide (**BA đã làm 30/11**, [14](14-ke-hoach-hu-ben-vung-loi-dan-slide.md)); A: đổi tỷ lệ demo (chủ dự án quyết) |
 | T-12 (BA ghi 30/11) → [#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65) | **Tiền vào khác lương chưa được chia sẵn** (P8): người dùng tự gán (BR-13) | BR-13, BR-80 | Technical ước lượng BR-80 |
+
+### 4c. Phản hồi technical tối 30/11 (ở [#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67))
+
+Runtime đang chạy: **v39** (golden G3 35/38, G4 13/14, không ca nào lùi so với v36). Các việc dưới đây làm trên nhánh riêng, chưa deploy; chủ dự án xem diff và quyết gộp vào **v40** trong ngày 01/12, rồi chạy golden và đi lại 6 cảnh. Bản mới không ổn thì giữ v39 và video hiện tại.
+
+| Issue | Việc | Kết quả 30/11 | BA làm gì tiếp |
+|---|---|---|---|
+| [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) | Dải vàng C-02 | Làm (nhánh `p6/yellow-band`), ngưỡng 3 ngày trong cấu hình, có ca golden | Không vào v40 thì ghi dải vàng giữ logic cũ |
+| [#52](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/52) | Phí trả chậm | Làm, ngoại lệ của đợt freeze | Vào v40 mới dùng slide dự phòng D1 |
+| [#54](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/54) | Chi phí trả sau quy ra năm | Làm, cùng chuỗi nhánh với #30 | Như #52 |
+| [#47](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/47) | Bộ nhớ lưu yêu cầu bị chặn | Sửa (nhánh `p6/memory-blocked`); xóa bộ nhớ `giamkhao1`–`3` mỗi sáng tới 11/12 | — |
+| [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) | Đệm trước mục tiêu | C bản chính; B đang thử (nhánh `p6/buffer-before-goal`); A không làm | Giữ lời dẫn C tới khi có kết quả B |
+| [#53](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/53), [#65](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/65), [#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55) | BR-79, BR-80, FR14 | Lộ trình sau hạn nộp | Đã ghi 02, 03, 12 (01/12) |
+| E1 | QR tự đăng nhập | Giữ QR; đổi mật khẩu rồi render video cuối | Đã ghi BR-61, AC-DEMO-04 |
+| — | A6 (BR-31), D1, số SSM, `small_one_off` | Chưa trả lời | Chờ |
+| — | Số cảnh 2, cảnh 3 | Chờ v40, ghi vào HANDOFF cuối ngày 01/12 | Sửa 05, 13 mục 5 |
 
 ### 4a. Chi tiết từng việc (gửi technical, ghi 25/11)
 

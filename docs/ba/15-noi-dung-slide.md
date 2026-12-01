@@ -149,11 +149,12 @@ Slide dự phòng (thay vào nếu cần, hoặc để ở phần hỏi đáp ch
 | D2 | Bảy mô hình kinh doanh đã cân nhắc | Giám khảo hỏi vì sao chọn M2 → M7 → M4 |
 | D3 | Tác động lên 6 bên liên quan | Hỏi về bên cho vay, CSKH, cơ quan quản lý ([10](10-tac-dong-stakeholder.md)) |
 | D4 | Số liệu khu vực (Indonesia, Malaysia) | Hỏi "giảm trễ hạn có làm được không" ([01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511)) |
-| D5 | Giới hạn đã biết | Chủ động nói trước: phí trễ hạn chưa có trong sổ cái, FR14 chưa làm, đọc ảnh thật 9/11, lộ trình chưa luôn giữ "đệm trước mục tiêu" |
+| D5 | Giới hạn đã biết | Chủ động nói trước: phí trễ hạn chưa có trong sổ cái, FR14, BR-79, BR-80 ở lộ trình, đọc ảnh thật 9/11, lộ trình chưa luôn giữ "đệm trước mục tiêu" |
 
-## Không được nói trên slide (tính tới 30/11)
+## Không được nói trên slide (cập nhật 01/12)
 
-- Tính năng đã chạy: **phí trả chậm (#52), chi phí quy năm (#54), chia sẵn tiền vào ngoài lương (#65), lộ trình đệm trước mục tiêu (#66)**. Các issue này chưa có phản hồi lúc viết; chỉ nói nếu đã chạy trước khi khóa slide.
+- Tính năng đã chạy: **phí trả chậm (#52), chi phí quy năm (#54), lộ trình đệm trước mục tiêu (#66 B), dải vàng mới (#30)**. Technical làm tối 30/11, **chỉ nói nếu đã vào Runtime v40** và đi lại cảnh đạt.
+- **Không bao giờ nói đã có** (lộ trình sau hạn nộp, chốt 30/11): chia sẵn tiền vào ngoài lương (BR-80, #65), hỏi theo tổng cộng dồn (BR-79, #53), cảnh báo khoản chuyển lệch thói quen (FR14, #55).
 - "Dự báo đúng 70%", "phân hũ 92% cho mọi tài khoản", "tự động chia tiền" (phải là "chia sẵn, chờ một chạm").
 - Tên và thương hiệu MoMo cho sản phẩm trả sau mô phỏng (BC-02): ghi "Trả sau (mô phỏng)".
 

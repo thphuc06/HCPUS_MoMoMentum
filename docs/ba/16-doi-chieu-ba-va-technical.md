@@ -8,6 +8,8 @@
 
 ## Tóm tắt
 
+> **Technical trả lời 30/11 tối ở [#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67):** A1, A2, A3, A5 làm (chờ gộp v40 ngày 01/12); A4 chọn C, thử B, không làm A; A7 cả ba vào lộ trình; E1 giữ QR. Chưa trả lời: A6, D1, số SSM, `small_one_off`. Chi tiết ở [13 mục 4c](13-tien-do-technical.md#4c-phản-hồi-technical-tối-3011-ở-67).
+
 | Nhóm | Số mục | Ý nghĩa |
 |---|---|---|
 | A. Quy tắc BA đã chốt nhưng code chưa có | 7 | Cần technical xác nhận làm hay cắt **hôm nay** |
@@ -62,6 +64,8 @@
 | D2 | **QR cuối video tự đăng nhập** tài khoản `giamkhao2` (email và mật khẩu mã hóa trong QR) | HANDOFF 29/11, Amplify job 31, 32 | Ghi vào BR-61 (tài khoản demo) và danh sách rủi ro, xem E1 |
 
 ## E. Rủi ro cần chủ dự án quyết
+
+> **E1 đã chốt 30/11: (a) giữ QR**; mỗi sáng tới 11/12 đặt lại dữ liệu và xóa bộ nhớ `giamkhao1`–`3`. Đã ghi BR-61, AC-DEMO-04.
 
 | # | Rủi ro | Liên quan BA | Đề xuất |
 |---|---|---|---|
