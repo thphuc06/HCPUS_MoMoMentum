@@ -19,6 +19,6 @@
 | Bộ hũ mặc định, ví demo, quyết định Q1–Q9 | [plan/default-six-jars-rollout.md](plan/default-six-jars-rollout.md) |
 | Bộ nộp bài: hướng dẫn dùng thử 1 trang A4 (bản nháp) | [submission/huong-dan-a4.md](submission/huong-dan-a4.md) |
 | Cấu hình cho các engineering skill (issue tracker GitHub, nhãn triage, nơi đặt glossary/ADR) | [agents/issue-tracker.md](agents/issue-tracker.md), [agents/triage-labels.md](agents/triage-labels.md), [agents/domain.md](agents/domain.md) |
-| Lịch sử thay đổi của AI | [ai-log/README.md](ai-log/README.md) (log tháng 11: [ai-log/2026-11.md](ai-log/2026-11.md)) |
+| Lịch sử thay đổi của AI | [ai-log/README.md](ai-log/README.md) (log tháng 11: [ai-log/2026-11.md](ai-log/2026-11.md), tháng 12: [ai-log/2026-12.md](ai-log/2026-12.md)) |
 
 Quy ước: tài liệu viết tiếng Việt, thuật ngữ kỹ thuật giữ tiếng Anh; các file dẫn nhau bằng link tương đối. Trạng thái hiện tại của dự án: [../HANDOFF.md](../HANDOFF.md).

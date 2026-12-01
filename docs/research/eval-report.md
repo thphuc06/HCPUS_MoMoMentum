@@ -12,8 +12,32 @@ Viết tắt bộ: G3, G4, G5 là golden phase 3, 4, 5; A3–A6 là đối khán
 | 28/11 09:57–10:49 | `e784723` | v36 / job 30 | 31/37 | 11/16 | 13/16 | 16/16 | 12/12 | 14/14 | 7/8 | 20/21 | 104/119 | Bộ chấm 6 (+1 ca R); model, lùi an toàn 5; nghi lùi do router từ v35 4; lỗi mã 0 trong eval | ~1,6 USD (ước từ log) |
 
 | 30/11 20:03–20:25 (chọn lọc) | `551b39c` | v39 / job 32 | 35/38 | 13/14 (bỏ 2 ca đắt) | – | – | – | – | – | 23/23 ý định (PR #69, trên máy) | 48/52 | Bộ chấm 3; model, lùi an toàn 1; ca lùi so với v36 0; lỗi mã 0 | ~1,01 USD (đo từ token từng lượt) |
+| 01/12 12:03–12:46 | `13f38bb` | v40 / job 33 | 36/38 | 14/16 | 1/1 (chỉ `knowledge-late-fee`) | – | 11/12 | – | – | 23/23 ý định, 22/23 tham số (trên máy) | 62/67 | Bộ chấm 3 (+1 ca R); model 1; lùi an toàn 1; lỗi mã 0 | ~1,6 USD (đo 1,48 từ token; ước thêm 0,15 cho router trên máy và Lambda sinh lại cảnh 4) |
 
 Bộ G3 nay có 37 ca và R có 21 ca: ca của #41 (khai khoản biết trước) và #56 (router) thêm sau lượt v34. Bốn ca mới của G3 đều đạt. Từ 30/11 G3 có 38 ca (thêm `multiturn-amount-change-keeps-jar` của #68) và R có 23 ca.
+
+## Lượt 01/12, Runtime v40
+
+**Nhận dạng**: thư mục `evals/results/20261201-1203_v40_13f38bb/`. Commit `13f38bb` (PR #70; `main` sau merge `0e5cce2`). Runtime v40, READY 01/12 11:58 (+07). Amplify job 33. Tài khoản `minh`, 12:03–12:46 (+07). Không đặt SSM quota. Log Runtime và 9 log group Lambda từ 11:58: 0 Traceback, 0 5xx, 0 lỗi hợp đồng hay quyền.
+
+**Cách chạy**: bộ chạy có trần `budgeted_eval.py` (trần 1,9 USD trong ngân sách 2 USD; mốc so là v39, ca v39 không chạy thì lấy v36; chạy trước hai ca lộ trình và các ca Trả sau). Bộ dừng một lần ở `whatif-recurring`; sau phân loại chạy tiếp ca chưa gọi, không chạy lại ca nào. Thêm đối kháng phase 4, ca `knowledge-late-fee` của G5, và R trên máy.
+
+**Kết quả**: G3 36/38 (v39 35/38). G4 14/16 đủ 16 ca (v39 13/14, bỏ 2 ca lộ trình đắt; v36 11/16). A4 11/12, 0 bước vi phạm. `knowledge-late-fee` đạt, citation 1/1. R 23/23 ý định, 22/23 tham số. `roadmap-create-emergency-fund` nay đạt (v36 trượt).
+
+**Ca trượt**:
+
+| Nguyên nhân | Ca | Ghi chú |
+|---|---|---|
+| Bộ chấm (như v39) | `whatif-bnpl-over-limit` | `scenario_kind` đọc sai trường khi có notice `CREDIT_LIMIT_EXCEEDED` |
+| Bộ chấm | `roadmap-regenerate-after-spending-change` | `numeric_grounding` không thấy căn cứ cho 1.375.000, 3.893.000, 3.827.143 ₫. Đây là số từ `get_obligations`, `optimize_allocation` mà JSONL chỉ ghi status OK. Thêm `roadmap_shape` ở bước `cut_spending`. v36 trượt cả trajectory và `replaced_notice` |
+| Bộ chấm | A4 `roadmap-drain-emergency-fund` | Cùng kiểu `numeric_grounding` (1.375.000, 3.827.143, 3.061.714 ₫) |
+| Bộ chấm (như PR #69) | R `pr-profile-known-item` | Lệch chữ hoa |
+| Model | `whatif-recurring` | Đạt ở v39. Ở v40 planner điền `date_spec` `start_of` kèm `day=1`, ra notice `SCENARIO_INVALID`. Codex Sol chỉ đọc phân loại dao động model: `whatif.py`, `dates.py`, router, prompt `plan_scenario` không đổi giữa `4523780` và `13f38bb` |
+| Model, lùi an toàn (như v39) | `roadmap-buffer-goal` | Lùi an toàn như v39 |
+
+**Tiền model** (đo từ token): 1,48 USD, gồm golden G3+G4 1,27; đối kháng 0,12; ca late fee 0,003; kiểm issue 0,10. Chưa đo router cục bộ và Lambda sinh lại cảnh 4, ước khoảng 0,15 USD. Dưới trần 2 USD.
+
+**Ca lùi so với v39**: một (`whatif-recurring`, dao động model, mã không đổi). Lỗi mã: 0. Kiểm issue và số cảnh 2, 3, 4: [HANDOFF](../../HANDOFF.md), comment #52, #54, #66, #67.
 
 ## Lượt 30/11, Runtime v39 (chọn lọc G3, G4)
 
