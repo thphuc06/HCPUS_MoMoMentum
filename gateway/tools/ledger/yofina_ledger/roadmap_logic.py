@@ -336,9 +336,11 @@ def build_plan(
     alternatives: Sequence[Mapping[str, Any]],
     checked: Mapping[str, Sequence[str]],
     basis: Mapping[str, Any],
+    reasoning: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Cột `plan` (jsonb) của một phiên bản mới: bước ở `pending` (trạng thái thật nằm ở `step_states`), `checked_rules` là luật đã kiểm
-    thật (thay giá trị agent tự khai), horizon là từ ngày bắt đầu sớm nhất tới ngày kết thúc muộn nhất."""
+    thật (thay giá trị agent tự khai), horizon là từ ngày bắt đầu sớm nhất tới ngày kết thúc muộn nhất. `reasoning` (lập luận agent đã
+    kiểm, #66) lưu nguyên khi có."""
     out_phases: list[dict[str, Any]] = []
     for ph in phases:
         steps = []
@@ -352,7 +354,7 @@ def build_plan(
             s["status"] = "pending"
             steps.append(s)
         out_phases.append({**{k: v for k, v in ph.items() if k != "steps"}, "steps": steps})
-    return {
+    out_plan: dict[str, Any] = {
         "headline": plan_headline(feasibility, out_phases, goals),
         "horizon": {
             "start_date": min(p["start_date"] for p in out_phases),
@@ -363,6 +365,9 @@ def build_plan(
         "alternatives": copy.deepcopy(list(alternatives)),
         "basis": dict(basis),
     }
+    if reasoning:
+        out_plan["reasoning"] = copy.deepcopy(dict(reasoning))
+    return out_plan
 
 
 # --- đọc lại: dòng bảng -> RoadmapData ---------------------------------------------------------------------------
@@ -425,6 +430,8 @@ def roadmap_data(row: Mapping[str, Any]) -> dict[str, Any]:
     }
     if row.get("based_on_version") is not None:
         data["based_on_version"] = int(row["based_on_version"])
+    if plan.get("reasoning"):
+        data["reasoning"] = plan["reasoning"]
     return RoadmapData.model_validate(data).model_dump(mode="json", exclude_none=True)
 
 
@@ -491,8 +498,10 @@ def apply_step_edit(
 
     Số tiền (hoặc ngày) cũ trong TIÊU ĐỀ bước được thay bằng số mới (tiêu đề bước hay có chữ như 'Bù 150.000 ₫ mỗi tuần'); `reason`
     không đụng tới vì nó có thể nhắc cùng con số cho việc khác. Hành động gắn vào bước (`action.params.amount_vnd`, `fire_on`) đổi theo
-    để thứ người dùng sẽ xác nhận khớp thứ họ vừa sửa. Bước không có số tiền (hoặc ngày) thì không sửa số tiền (hoặc ngày) được."""
+    để thứ người dùng sẽ xác nhận khớp thứ họ vừa sửa. Bước không có số tiền (hoặc ngày) thì không sửa số tiền (hoặc ngày) được. Lập luận
+    của planner (`reasoning`, #66) bị bỏ: nó nói về số của bản cũ."""
     new_plan = copy.deepcopy(dict(plan))
+    new_plan.pop("reasoning", None)
     target: dict[str, Any] | None = None
     for ph in new_plan["phases"]:
         for st in ph["steps"]:

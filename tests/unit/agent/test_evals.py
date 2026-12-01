@@ -1954,6 +1954,18 @@ def test_so_bia_trong_lap_luan_truot_va_khong_lam_can_cu_cho_cau_tra_loi():
     assert not evals_run.numeric_grounding(echoed, "Mình nên làm gì?")["ok"]
 
 
+def test_lap_luan_luu_trong_khoi_lo_trinh_khong_lam_can_cu_so():
+    """#66: khối `roadmap` mang lập luận của planner (chữ model); phần đó không được thành căn cứ cho chính câu trả lời."""
+    roadmap = fixture_block("roadmap.minh_v3_proposed")
+    roadmap["data"]["reasoning"]["steps"][0]["seen"] = "Bạn nên để dành 9.999.000 ₫ ngay."
+    run = _run("Lộ trình này cần để dành 9.999.000 ₫.", blocks=[roadmap])
+    assert "9.999.000 ₫" in evals_run.numeric_grounding(run, "Lập lộ trình")["ungrounded"]
+    # số do code dựng trong khối lộ trình (bước, mục tiêu) vẫn là căn cứ
+    amount = roadmap["data"]["phases"][0]["steps"][0]["amount_vnd"]
+    shown = f"{amount:,}".replace(",", ".") + " ₫"
+    assert evals_run.numeric_grounding(_run(f"Bước đầu giữ sẵn {shown}.", blocks=[fixture_block("roadmap.minh_v3_proposed")]), "q")["ok"]
+
+
 def test_so_cua_tool_cau_hoi_va_lich_su_la_can_cu():
     run = _run(
         "Hũ Giải trí còn 760.000 ₫, món 1.200.000 ₫ thì hụt; hôm qua bạn nói 300.000 ₫.",

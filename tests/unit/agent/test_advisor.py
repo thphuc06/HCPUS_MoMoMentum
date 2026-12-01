@@ -316,6 +316,16 @@ def test_ten_luat_khop_file_luat():
     assert titles == advisor.RULE_TITLES
 
 
+def test_nhan_luat_frontend_khop_luat_phu_hop():
+    """Bảng `RULE_LABELS` của màn Lộ trình (nhãn "Đã kiểm" của bước, #66) trùng tên luật của agent, tức trùng file luật."""
+    import re
+
+    text = (REPO / "frontend/src/features/roadmap/ruleLabels.ts").read_text(encoding="utf-8")
+    body = text[text.index("RULE_LABELS") : text.index("}", text.index("RULE_LABELS"))]
+    labels = dict(re.findall(r"^\s+([a-z_]+): '([^']+)',$", body, flags=re.M))
+    assert labels == advisor.RULE_TITLES
+
+
 def test_luat_skipped_khong_phai_can_cu():
     v = SuitabilityVerdict.model_validate(fixture("check_suitability.ok.json")["data"])
     rules = advisor.checked_rules([v])
@@ -411,12 +421,10 @@ def roadmap_draft(
     return draft
 
 
-def test_lo_trinh_co_nguoi_tu_van_kiem_lap_luan_va_ket_luan_theo_ban_da_luu():
+def test_lo_trinh_co_nguoi_tu_van_kiem_lap_luan_va_ket_luan_theo_ban_se_luu():
 
     tools = scripted_tools(checks=("ok", "ok", "ok"))
-    result, client, scope = build(
-        tools, roadmap_draft("giu_san_tra_sau", ["behavior"]), advise=True
-    )
+    result, client, scope = build(tools, roadmap_draft("bu_du_phong", ["behavior"]), advise=True)
     assert result.outcome.ok and scope.calls == 1  # một lời gọi planner như cũ
     assert ("get_behavior_profile", {}) in tools.calls
     advice = result.advice
@@ -426,8 +434,10 @@ def test_lo_trinh_co_nguoi_tu_van_kiem_lap_luan_va_ket_luan_theo_ban_da_luu():
         ROADMAP_STEP_BEHAVIOR["seen"],
     ]
     assert [b.ref for b in advice.steps[1].basis] == ["get_behavior_profile"]
-    # kết luận trỏ một bước CỦA BẢN ĐÃ LƯU (fixture save_roadmap.ok có bước giu_san_tra_sau)
-    assert advice.conclusion is not None and advice.conclusion.step_id == "giu_san_tra_sau"
+    # kết luận trỏ một bước CỦA BẢN NHÁP gửi save_roadmap (#66: lập luận lưu kèm bản đó, save_roadmap lưu nguyên các bước)
+    assert advice.conclusion is not None and advice.conclusion.step_id == "bu_du_phong"
+    (saved,) = [a for n, a in tools.calls if n == "save_roadmap"]
+    assert saved["reasoning"]["conclusion"]["step_id"] == "bu_du_phong"
     assert advice.conclusion.personal == ["behavior"]
     call = client.calls[0]
     system = json.dumps(call["system"], ensure_ascii=False)
@@ -442,9 +452,9 @@ def test_lo_trinh_co_nguoi_tu_van_kiem_lap_luan_va_ket_luan_theo_ban_da_luu():
 
 
 def test_lo_trinh_ket_luan_tro_buoc_khong_luu_thi_bo():
-
+    # giu_san_tra_sau chỉ có trong kết quả giả của save_roadmap, không có trong bản nháp: không phải bước sẽ lưu
     result, _, _ = build(
-        scripted_tools(checks=("ok", "ok", "ok")), roadmap_draft("bu_du_phong"), advise=True
+        scripted_tools(checks=("ok", "ok", "ok")), roadmap_draft("giu_san_tra_sau"), advise=True
     )
     assert (
         result.advice is not None
@@ -453,7 +463,7 @@ def test_lo_trinh_ket_luan_tro_buoc_khong_luu_thi_bo():
     )
 
 
-def test_job_sinh_lai_khong_co_nguoi_tu_van():
+def test_khong_xin_nguoi_tu_van_thi_khong_co_lap_luan():
 
     tools = scripted_tools(checks=("ok", "ok", "ok"))
     result, client, _ = build(tools, outline(step(), review()))
@@ -470,7 +480,7 @@ def test_chat_lap_lo_trinh_phat_lap_luan_truoc_the_lo_trinh(monkeypatch):
     llm = make_llm(
         [
             route_response(intent="roadmap", roadmap_action="create"),
-            tool_response("draft_roadmap", roadmap_draft("giu_san_tra_sau")),
+            tool_response("draft_roadmap", roadmap_draft("bu_du_phong")),
         ]
     )
     events, _, _ = run_turn("Lập lộ trình cho mình", llm=llm, tools=tools, monkeypatch=monkeypatch)
@@ -478,5 +488,5 @@ def test_chat_lap_lo_trinh_phat_lap_luan_truoc_the_lo_trinh(monkeypatch):
     kinds = block_types(events)
     assert "roadmap" in kinds and kinds.index("reasoning") < kinds.index("roadmap")
     final = final_reasoning(events)["data"]
-    assert final["context"] == "roadmap" and final["conclusion"]["step_id"] == "giu_san_tra_sau"
+    assert final["context"] == "roadmap" and final["conclusion"]["step_id"] == "bu_du_phong"
     assert "999.999" not in json.dumps(reasoning_blocks(events), ensure_ascii=False)

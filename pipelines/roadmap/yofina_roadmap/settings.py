@@ -10,7 +10,7 @@ from yofina_core.roadmap import JobStage
 STAGES: tuple[JobStage, ...] = ("context", "draft", "allocate", "suitability", "save")
 ALLOWED_TOOLS = {
     "ledger": frozenset({"get_jar_balances", "get_obligations"}),
-    "forecast": frozenset({"get_resilience_score"}),
+    "forecast": frozenset({"get_resilience_score", "get_behavior_profile"}),
     "planner": frozenset(
         {"get_roadmap", "check_suitability", "optimize_allocation", "save_roadmap"}
     ),

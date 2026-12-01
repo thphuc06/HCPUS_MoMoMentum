@@ -1142,13 +1142,17 @@ class RoadmapData(_Strict):
     counts: RoadmapCounts
     rules_version: Annotated[str, Field(min_length=1, max_length=40)]
     basis: ForecastBasis
+    #: lập luận của planner lưu kèm phiên bản (#66): cùng khối `ReasoningData` mà chat phát, đã qua kiểm của agent
+    #: (`advisor`); vắng ở bản người dùng tự sửa, bản seed, và bản lưu khi công tắc người tư vấn tắt
+    reasoning: ReasoningData | None = None
 
     @model_validator(mode="after")
     def _invariants(self) -> RoadmapData:
         """Id duy nhất, số bước đếm đúng, phiên bản gốc cũ hơn, giai đoạn xếp theo thời gian, và nói thẳng khi chưa khả thi:
         `infeasible` kèm đúng hai lựa chọn và ít nhất một mục tiêu không kịp; `on_track` thì mọi mục tiêu kịp; các trường hợp
-        khác không có lựa chọn."""
+        khác không có lựa chọn. Lập luận (nếu có) là của lộ trình, đã xong, kết luận trỏ một bước của chính bản này."""
         steps = [s for p in self.phases for s in p.steps]
+        check_roadmap_reasoning(self.reasoning, {s.step_id for s in steps})
         if len({s.step_id for s in steps}) != len(steps):
             raise ValueError("step_id phải duy nhất trong lộ trình")
         if len({p.phase_id for p in self.phases}) != len(self.phases):
@@ -1546,6 +1550,23 @@ class ReasoningData(_Strict):
 class ReasoningBlock(_BlockBase):
     type: Literal["reasoning"]
     data: ReasoningData
+
+
+def check_roadmap_reasoning(reasoning: ReasoningData | None, step_ids: set[str]) -> None:
+    """Bất biến của lập luận lưu kèm lộ trình (`RoadmapData.reasoning`, `RoadmapDraft.reasoning`): của lộ trình, đã xong, kết luận
+    (nếu có) trỏ một bước có thật của chính bản đó."""
+    if reasoning is None:
+        return
+    if reasoning.context != "roadmap" or not reasoning.complete:
+        raise ValueError("lập luận của lộ trình phải là context roadmap và complete")
+    c = reasoning.conclusion
+    if c is not None and c.step_id is not None and c.step_id not in step_ids:
+        raise ValueError("kết luận của lập luận phải trỏ một bước của lộ trình")
+
+
+# RoadmapData khai trước ReasoningData (thứ tự đọc của file): dựng lại sau khi đủ kiểu.
+RoadmapData.model_rebuild()
+RoadmapBlock.model_rebuild()
 
 
 Block = Annotated[

@@ -19,7 +19,7 @@ export function StressResultView({ block }: BlockViewProps<StressResultBlock>) {
 /** Trong chat (có router): thêm lối sang trang Lộ trình để người dùng thấy các phiên bản khác và so với bản đang dùng. */
 export function RoadmapView({ block }: BlockViewProps<RoadmapBlock>) {
   const inRouter = useInRouterContext()
-  return <Roadmap data={block.data} footer={inRouter ? <RoadmapChatLinks data={block.data} /> : undefined} />
+  return <Roadmap data={block.data} showReasoning={false} footer={inRouter ? <RoadmapChatLinks data={block.data} /> : undefined} />
 }
 
 export function RoadmapDiffView({ block }: BlockViewProps<RoadmapDiffBlock>) {

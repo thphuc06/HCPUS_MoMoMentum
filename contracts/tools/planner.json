@@ -460,6 +460,110 @@
               "summary"
             ]
           }
+        },
+        "reasoning": {
+          "type": "object",
+          "description": "Lập luận của planner cho bản này (khối reasoning, context roadmap, complete true), đã qua kiểm của agent; lưu nguyên vào phiên bản để màn Lộ trình hiện \"Xem cách mình cân nhắc\". Agent điền từ kết quả kiểm, không chép chữ thô của model. Vắng thì phiên bản không có lập luận.",
+          "properties": {
+            "context": {
+              "type": "string",
+              "description": "Luôn là roadmap."
+            },
+            "complete": {
+              "type": "boolean",
+              "description": "Luôn true."
+            },
+            "steps": {
+              "type": "array",
+              "description": "Tối đa 5 bước.",
+              "items": {
+                "type": "object",
+                "description": "Một bước lập luận đã qua kiểm số và căn cứ.",
+                "properties": {
+                  "step_id": {
+                    "type": "string",
+                    "description": "s1, s2... liên tiếp."
+                  },
+                  "seen": {
+                    "type": "string",
+                    "description": "Điều đã thấy, tối đa 160 ký tự."
+                  },
+                  "why": {
+                    "type": "string",
+                    "description": "Vì sao nó quan trọng, tối đa 160 ký tự."
+                  },
+                  "effect": {
+                    "type": "string",
+                    "description": "Nó làm lộ trình ưu tiên việc gì, tối đa 160 ký tự."
+                  },
+                  "basis": {
+                    "type": "array",
+                    "description": "1 đến 4 căn cứ.",
+                    "items": {
+                      "type": "object",
+                      "description": "Một căn cứ: tool đã trả kết quả trong lượt hoặc luật đã kiểm; nhãn do mã dựng.",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "description": "tool hoặc rule."
+                        },
+                        "ref": {
+                          "type": "string",
+                          "description": "Mã tool hoặc mã luật."
+                        },
+                        "label": {
+                          "type": "string",
+                          "description": "Nhãn hiện cho người dùng, tối đa 60 ký tự."
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "ref",
+                        "label"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "step_id",
+                  "seen",
+                  "why",
+                  "effect",
+                  "basis"
+                ]
+              }
+            },
+            "conclusion": {
+              "type": "object",
+              "description": "Câu kết luận: nên bắt đầu từ bước nào và vì sao.",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "description": "Tối đa 240 ký tự."
+                },
+                "step_id": {
+                  "type": "string",
+                  "description": "step_id của một bước trong phases."
+                },
+                "personal": {
+                  "type": "array",
+                  "description": "memory hoặc behavior khi câu dựa vào nguồn đó.",
+                  "items": {
+                    "type": "string",
+                    "description": "memory hoặc behavior."
+                  }
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "required": [
+            "context",
+            "complete",
+            "steps"
+          ]
         }
       },
       "required": [

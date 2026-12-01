@@ -214,6 +214,9 @@ class RoadmapOps:
             alternatives=alternatives,
             checked=checked,
             basis=self._basis(user_id, ctx),
+            reasoning=draft.reasoning.model_dump(mode="json", exclude_none=True)
+            if draft.reasoning
+            else None,
         )
         saved = self.repo.save_roadmap(
             user_id,

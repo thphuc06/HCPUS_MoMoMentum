@@ -256,7 +256,11 @@
           "minLength": 1,
           "maxLength": 40
         },
-        "basis": { "$ref": "forecast_timeline.schema.json#/$defs/ForecastBasis" }
+        "basis": { "$ref": "forecast_timeline.schema.json#/$defs/ForecastBasis" },
+        "reasoning": {
+          "description": "Lập luận của planner lưu kèm phiên bản (#66): cùng khối `ReasoningData` mà chat phát (context `roadmap`, `complete` true), đã qua kiểm của agent (số có căn cứ, căn cứ là tool hoặc luật đã chạy, hũ và luật khớp bản đã lưu). Kết luận trỏ một bước của chính bản này. Vắng ở bản người dùng tự sửa, bản seed, và khi công tắc người tư vấn tắt.",
+          "$ref": "reasoning.schema.json#/$defs/ReasoningData"
+        }
       }
     }
   }

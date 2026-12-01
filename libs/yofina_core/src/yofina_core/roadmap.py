@@ -27,6 +27,7 @@ from yofina_core.blocks import (
     IsoDate,
     IsoDateTime,
     JarCode,
+    ReasoningData,
     RoadmapAlternative,
     RoadmapCounts,
     RoadmapData,
@@ -43,6 +44,7 @@ from yofina_core.blocks import (
     Uuid,
     Vnd,
     VndPositive,
+    check_roadmap_reasoning,
 )
 from yofina_core.wallet import ROADMAP_ACTIVE_REASONS
 
@@ -212,10 +214,13 @@ class RoadmapDraft(_Model):
     goals: Annotated[list[GoalProjection], Field(max_length=8)]
     phases: Annotated[list[RoadmapDraftPhase], Field(min_length=1, max_length=5)]
     alternatives: Annotated[list[RoadmapAlternative], Field(max_length=2)]
+    #: lập luận của planner đã qua kiểm của agent (#66); Lambda lưu nguyên vào phiên bản, vắng thì phiên bản không có lập luận
+    reasoning: ReasoningData | None = None
 
     @model_validator(mode="after")
     def _invariants(self) -> RoadmapDraft:
         steps = [s for p in self.phases for s in p.steps]
+        check_roadmap_reasoning(self.reasoning, {s.step_id for s in steps})
         if len({s.step_id for s in steps}) != len(steps):
             raise ValueError("step_id phải duy nhất trong lộ trình")
         if len({p.phase_id for p in self.phases}) != len(self.phases):

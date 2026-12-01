@@ -8,7 +8,7 @@ import logging
 import re
 import time
 from collections import Counter
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from datetime import date, timedelta
 from inspect import isawaitable
@@ -1245,6 +1245,9 @@ def _buffer_issue(
 
 
 _BUFFER_PRIORITY_RULE = "buffer_before_goal"
+#: Nhãn căn cứ của kiểm "đệm trước mục tiêu" (BR-65): kiểm do mã chạy cho từng bước chuyển tiền khi quỹ đệm còn dưới đích, nên model
+#: được trích nó làm căn cứ `rule:` trong lập luận đúng lúc mã đã xét (`_buffer_rule`), như luật suitability đã kiểm.
+_BUFFER_RULE_TITLE = "Giữ quỹ đệm trước mục tiêu"
 _BUFFER_SOURCE_LABELS = {
     "non_essential_spending": "chi không thiết yếu",
     "long_term": "tích lũy dài hạn",
@@ -1293,6 +1296,14 @@ class _BufferPriority:
             source for source in self.sources
             if source.code != target and source.code not in protected and source.available_vnd >= amount
         )
+
+
+def _buffer_rule(priority: _BufferPriority | None) -> dict[str, str]:
+    """Luật `buffer_before_goal` khi mã thật sự xét nó cho các bước của lượt (quỹ đệm còn dưới đích), dạng `rule_id -> nhãn` như
+    `advisor.checked_rules`; không thì rỗng (model không được trích luật chưa chạy)."""
+    if priority is None or priority.balance_vnd >= priority.target_vnd:
+        return {}
+    return {_BUFFER_PRIORITY_RULE: _BUFFER_RULE_TITLE}
 
 
 def _buffer_priority(
@@ -2051,7 +2062,9 @@ async def build_roadmap(
     )  # fmt: skip
     basis_tools = [name for name, o in context_reads if o is not None and o.kind is ToolKind.OK]
     if advise:
-        model_context["can_cu"] = advisor.basis_catalog(basis_tools)
+        model_context["can_cu"] = advisor.basis_catalog(basis_tools) + [
+            {"ma": f"rule:{rule}", "ten": title} for rule, title in _buffer_rule(priority).items()
+        ]
     if regeneration is not None:
         preferences: dict[str, Any] = {}
         if regeneration.alternative_id is not None:
@@ -2167,6 +2180,8 @@ async def build_roadmap(
     retries = 0
     conflict_retried = False
     saving = False
+    #: lập luận đã kiểm của bản nháp vừa gửi save_roadmap (lượt có người tư vấn)
+    pending_advice: advisor.Advice | None = None
     outline: RoadmapOutline = sketch
     checked_proposals: dict[str, asyncio.Task[SuitabilityVerdict | None]] = {}
     nudge_dates: dict[str, asyncio.Task[ToolOutcome]] = {}
@@ -2202,8 +2217,9 @@ async def build_roadmap(
         return revised.value
 
     async def save(phases: list[RoadmapDraftPhase]) -> tuple[ToolOutcome, bool]:
-        """Trả bản lưu/đọc được và cờ cho biết có lưu bản nháp của lượt này."""
-        nonlocal conflict_retried, version
+        """Trả bản lưu/đọc được và cờ cho biết có lưu bản nháp của lượt này. Lượt có người tư vấn: lập luận được kiểm trên CHÍNH bản
+        nháp sắp lưu (save_roadmap lưu nguyên các bước, vi phạm thì từ chối cả bản) rồi gửi kèm để phiên bản mang lập luận (#66)."""
+        nonlocal conflict_retried, version, pending_advice
         try:
             draft = RoadmapDraft(
                 reason_code=reason_code,
@@ -2222,6 +2238,14 @@ async def build_roadmap(
         allocation_data = _data(optimized)
         assert allocation_data is not None
         args.update(goals=allocation_data["goals"], alternatives=allocation_data["alternatives"])
+        pending_advice = None
+        if advise:
+            pending_advice = _roadmap_advice(
+                advice_src, compact, basis_tools, judged, draft, behavior is not None, settings,
+                extra_rules=_buffer_rule(priority),
+            )
+            if pending_advice is not None:
+                args["reasoning"] = _advice_data(pending_advice)
         result = await tools("save_roadmap", args, "planner")
         if (
             result.code == ErrorCode.ROADMAP_VERSION_CONFLICT.value
@@ -2331,10 +2355,7 @@ async def build_roadmap(
         advice = None
         # Khi lượt khác đã lưu trước, chỉ hiện bản đọc lại. Dữ kiện lượt này thuộc bản nháp khác.
         if advise and saved_here:
-            advice = _roadmap_advice(
-                advice_src, compact, basis_tools, judged, result, behavior is not None, settings
-            )
-            advice = _buffer_funding_advice(advice, result, priority, plan, today, protected)
+            advice = pending_advice
         return finish(
             RoadmapResult(outcome=result, model_error=model_error, suitability=tuple(verdicts), advice=advice)
         )
@@ -2345,30 +2366,33 @@ def _roadmap_advice(
     compact: dict[str, Any],
     tools_ok: list[str],
     judged: list[tuple[str | None, SuitabilityVerdict]],
-    saved: ToolOutcome,
+    draft: RoadmapDraft,
     has_behavior: bool,
     settings: AgentSettings,
+    *,
+    extra_rules: Mapping[str, str] | None = None,
 ) -> advisor.Advice | None:
     """Lập luận của planner sau khi mã kiểm (xem `advisor`): số theo bộ kiểm chặt của bước lộ trình (`_grounding` của bản gọn cuối),
-    căn cứ là tool ngữ cảnh đã trả OK hoặc luật đã kiểm cho các bước, kết luận trỏ một bước của bản ĐÃ LƯU; rồi kiểm nhất quán với
-    bản đã lưu (`_roadmap_saved`, #7): bước hay kết luận nhắc hũ ngoài bản đã lưu, hoặc trích luật đã loại hũ nó nhắc, bị bỏ."""
-    roadmap = _parse(saved, Roadmap)
-    if src is None or roadmap is None:
+    căn cứ là tool ngữ cảnh đã trả OK hoặc luật đã kiểm cho các bước (luật suitability, cộng `extra_rules`: kiểm của mã như
+    `buffer_before_goal` khi nó đã chạy), kết luận trỏ một bước của bản nháp SẮP LƯU; rồi kiểm nhất quán với bản đó (`_roadmap_saved`,
+    #7): bước hay kết luận nhắc hũ ngoài bản nháp, hoặc trích luật đã loại hũ nó nhắc, bị bỏ. save_roadmap lưu nguyên các bước của bản
+    nháp (vi phạm thì từ chối cả bản), nên kiểm trên bản nháp là kiểm trên bản sẽ lưu."""
+    if src is None:
         return None
     reasoning = list(getattr(src, "reasoning", None) or [])
     c = getattr(src, "conclusion", None)
     if not reasoning and c is None:
         return None
     grounded = _grounding(compact)
-    result = _roadmap_saved(roadmap, compact, judged)
+    result = _roadmap_saved(draft, compact, judged)
     steps, dropped = advisor.verify_steps(
         reasoning,
         grounded=grounded,
         tools=tools_ok,
-        rules=advisor.checked_rules(v for _, v in judged),
+        rules={**advisor.checked_rules(v for _, v in judged), **(extra_rules or {})},
         saved=result,
     )
-    step_ids = {step.step_id for phase in roadmap.phases for step in phase.steps}
+    step_ids = {step.step_id for phase in draft.phases for step in phase.steps}
     conclusion, why = advisor.verify_conclusion(
         _clean_text(c.text) if c is not None else None,
         c.personal if c is not None else (),
@@ -2396,72 +2420,17 @@ def _roadmap_advice(
     return None if advice.empty else advice
 
 
-def _buffer_funding_advice(
-    advice: advisor.Advice | None,
-    saved: ToolOutcome,
-    priority: _BufferPriority | None,
-    plan: AllocationPlanData,
-    today: date,
-    protected: frozenset[str],
-) -> advisor.Advice | None:
-    """Lý do dùng nguồn thay thế ở bước đã lưu, lấy từ cùng dữ kiện với vòng sửa, không thêm lượt model."""
-    if (
-        priority is None
-        or priority.balance_vnd >= priority.target_vnd
-        or (roadmap := _parse(saved, Roadmap)) is None
-    ):
-        return advice
-    lines = {line.jar.code: line for line in plan.lines}
-    for phase in roadmap.phases:
-        if phase.start_date > today.isoformat():
-            break
-        for step in phase.steps:
-            target, amount = step.to_jar_code, step.amount_vnd
-            if (
-                step.kind not in _MONEY_MOVING_KINDS
-                or target is None
-                or amount is None
-                or not _essential_destination(lines.get(target))
-            ):
-                continue
-            source = next(
-                (
-                    candidate for candidate in priority.alternatives(target, amount, protected)
-                    if candidate.code == step.jar_code
-                ),
-                None,
-            )
-            if source is None:
-                continue
-            funding = B.ReasoningStep(
-                step_id="s1",
-                seen=(
-                    f"Hũ đệm chính có {format_vnd(priority.balance_vnd)} so với đích "
-                    f"{format_vnd(priority.target_vnd)}."
-                ),
-                why="Ưu tiên giữ quỹ đệm. Xét nguồn chi không thiết yếu, tích lũy dài hạn rồi hũ mục tiêu.",
-                effect=(
-                    f"Hũ {source.name} có {format_vnd(source.available_vnd)} khả dụng "
-                    f"để bù {format_vnd(amount)}."
-                ),
-                basis=[
-                    B.ReasoningBasis(kind="tool", ref=name, label=advisor.TOOL_BASIS_LABELS[name])
-                    for name in ("get_jar_balances", "optimize_allocation")
-                ],
-            )
-            others = advice.steps[: B.REASONING_MAX_STEPS - 1] if advice is not None else ()
-            return advisor.Advice(
-                context="roadmap",
-                steps=(funding, *(s.model_copy(update={"step_id": f"s{i}"}) for i, s in enumerate(others, 2))),
-                conclusion=advice.conclusion if advice is not None else None,
-            )
-    return advice
+def _advice_data(advice: advisor.Advice) -> dict[str, Any]:
+    """Lập luận đã kiểm dưới dạng `ReasoningData` (context roadmap, đã xong) để save_roadmap lưu kèm phiên bản: cùng dữ liệu với
+    bản cuối của khối `reasoning` phát trong chat (`advisor.emit`)."""
+    data = B.ReasoningData(context="roadmap", complete=True, steps=list(advice.steps), conclusion=advice.conclusion)
+    return data.model_dump(mode="json", exclude_none=True)
 
 
 def _roadmap_saved(
-    roadmap: Roadmap, compact: dict[str, Any], judged: list[tuple[str | None, SuitabilityVerdict]]
+    roadmap: RoadmapDraft, compact: dict[str, Any], judged: list[tuple[str | None, SuitabilityVerdict]]
 ) -> advisor.SavedResult:
-    """Bản lộ trình ĐÃ LƯU mà lập luận phải khớp, dựng từ dữ liệu có cấu trúc: hũ của các bước (hũ nguồn, hũ nhận, hũ trong tham số
+    """Bản lộ trình SẼ LƯU (bản nháp gửi save_roadmap) mà lập luận phải khớp, dựng từ dữ liệu có cấu trúc: hũ của các bước (hũ nguồn, hũ nhận, hũ trong tham số
     hành động) và hũ của mục tiêu; tên hũ theo bản gọn model đã thấy; luật đã loại hũ nào theo phán quyết của mọi vòng kiểm bước (hũ
     nguồn của đề xuất). Bước và kết luận cùng dùng tập hũ này."""
     names = {

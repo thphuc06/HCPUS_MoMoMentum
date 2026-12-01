@@ -402,19 +402,6 @@ def test_whatif_ket_luan_nhac_hu_ngoai_moi_phuong_an_van_bo_ca_khoi(monkeypatch,
 
 
 # --- lộ trình trong chat, planner giả trả lập luận nói hũ nguồn khác bản đã lưu ----------------------------------------------
-def saved_from(old: str, new: str) -> dict[str, Any]:
-    """`save_roadmap.ok` với hũ nguồn `old` của mọi bước đổi thành `new` (bản đã lưu chuyển tiền từ hũ khác)."""
-    payload = fixture("save_roadmap.ok.json")
-    for phase in payload["data"]["phases"]:
-        for s in phase["steps"]:
-            if s.get("jar_code") == old:
-                s["jar_code"] = new
-            params = (s.get("action") or {}).get("params") or {}
-            if params.get("from_jar") == old:
-                params["from_jar"] = new
-    return payload
-
-
 ROADMAP_WRONG = {
     "seen": "Hũ Ăn uống sắp cạn trước kỳ lương.",
     "why": "Thiếu tiền ăn thì khó giữ lộ trình.",
@@ -423,17 +410,17 @@ ROADMAP_WRONG = {
 }
 
 
-def test_lo_trinh_planner_noi_hu_nguon_khac_ban_da_luu_thi_bo_buoc(caplog):
+def test_lo_trinh_planner_noi_hu_nguon_khac_ban_se_luu_thi_bo_buoc(caplog):
     caplog.set_level(logging.INFO, logger="yofina.agent.advisor")
     draft = outline(step(jar_code="di_lai"), review())
     draft["reasoning"] = [ROADMAP_WRONG, ROADMAP_STEP_OBLIGATION, ROADMAP_STEP_BEHAVIOR]
     draft["conclusion"] = {
         "text": "Bạn nên bắt đầu bằng việc giữ sẵn tiền cho khoản đến hạn 05/12.",
-        "step_id": "giu_san_tra_sau",
+        "step_id": "bu_du_phong",
         "personal": [],
     }
-    # bản đã lưu chuyển tiền từ hũ Đi lại (không bước nào lấy từ hũ Giải trí)
-    tools = scripted_tools(checks=("ok", "ok", "ok"), saves=(saved_from("giai_tri", "di_lai"),))
+    # bản nháp sẽ lưu (#66: lập luận kiểm trên chính bản này) chuyển tiền từ hũ Đi lại, không bước nào lấy từ hũ Giải trí
+    tools = scripted_tools(checks=("ok", "ok", "ok"))
     result, _, _ = build(tools, draft, advise=True)
     assert result.outcome.ok and result.advice is not None
     assert [s.seen for s in result.advice.steps] == [
@@ -447,17 +434,7 @@ def test_lo_trinh_planner_noi_hu_nguon_khac_ban_da_luu_thi_bo_buoc(caplog):
     assert logged["block"] == "kept"
 
 
-def saved_without_action(step_id: str) -> dict[str, Any]:
-    """`save_roadmap.ok` với bước `step_id` không gắn hành động: hũ nhận chỉ còn ở `to_jar_code` của bước."""
-    payload = fixture("save_roadmap.ok.json")
-    for phase in payload["data"]["phases"]:
-        for s in phase["steps"]:
-            if s["step_id"] == step_id:
-                s.pop("action", None)
-    return payload
-
-
-def test_lo_trinh_hu_nhan_chi_o_to_jar_code_van_tinh_la_hu_cua_ban_da_luu(caplog):
+def test_lo_trinh_hu_nhan_chi_o_to_jar_code_van_tinh_la_hu_cua_ban_se_luu(caplog):
     caplog.set_level(logging.INFO, logger="yofina.agent.advisor")
     bu_an_uong = {
         "seen": "Hũ Ăn uống sắp cạn trước kỳ lương.",
@@ -465,15 +442,23 @@ def test_lo_trinh_hu_nhan_chi_o_to_jar_code_van_tinh_la_hu_cua_ban_da_luu(caplog
         "effect": "Giai đoạn đầu bù hũ Ăn uống.",
         "basis": ["tool:get_jar_balances"],
     }
-    draft = outline(step(jar_code="di_lai"), review())
+    # bước bu_an_uong của bản nháp (set_aside, giai_tri -> an_uong) không gắn hành động: hũ nhận chỉ ở to_jar_code
+    move = step(
+        "bu_an_uong",
+        title="Bù hũ Ăn uống",
+        jar_code="giai_tri",
+        to_jar_code="an_uong",
+        amount_ref={"jar_code": "giai_tri", "field": "proposed_decrease"},
+    )
+    move.pop("action")
+    draft = outline(move, review())
     draft["reasoning"] = [bu_an_uong, ROADMAP_STEP_OBLIGATION]
     draft["conclusion"] = {
         "text": "Bạn nên bắt đầu bằng bước bù hũ Ăn uống trước kỳ lương.",
         "step_id": "bu_an_uong",
         "personal": [],
     }
-    # bước bu_an_uong của bản đã lưu (set_aside, giai_tri -> an_uong) không có hành động move_between_jars
-    tools = scripted_tools(checks=("ok", "ok", "ok"), saves=(saved_without_action("bu_an_uong"),))
+    tools = scripted_tools(checks=("ok", "ok", "ok"))
     result, _, _ = build(tools, draft, advise=True)
     assert result.outcome.ok and result.advice is not None
     assert [s.seen for s in result.advice.steps] == [

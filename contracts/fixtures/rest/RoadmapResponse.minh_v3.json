@@ -212,6 +212,70 @@
       "is_initial_estimate": false,
       "history_days": 47,
       "coverage": 0.62
+    },
+    "reasoning": {
+      "context": "roadmap",
+      "complete": true,
+      "steps": [
+        {
+          "step_id": "s1",
+          "seen": "Chi Ăn uống mỗi tuần tăng từ 520.000 ₫ lên 810.000 ₫ và đã giữ mức đó 2 tuần.",
+          "why": "Mức chi mới không còn là một lần lỡ tay, hũ Ăn uống sẽ cạn trước kỳ lương nếu giữ phần chia cũ.",
+          "effect": "Bước đầu tiên bù cho Ăn uống mỗi tuần, lấy từ Giải trí là khoản chi có thể bớt.",
+          "basis": [
+            {
+              "kind": "tool",
+              "ref": "get_jar_balances",
+              "label": "Số dư các hũ"
+            },
+            {
+              "kind": "tool",
+              "ref": "optimize_allocation",
+              "label": "Phương án phân bổ"
+            }
+          ]
+        },
+        {
+          "step_id": "s2",
+          "seen": "Khoản Trả sau 1.000.000 ₫ đến hạn 05/12, trùng kỳ lương.",
+          "why": "Nghĩa vụ đến hạn phải được giữ trước mọi khoản chi khác.",
+          "effect": "Giữ sẵn tiền cho hũ Nghĩa vụ ngay trong giai đoạn đầu.",
+          "basis": [
+            {
+              "kind": "tool",
+              "ref": "get_obligations",
+              "label": "Các khoản đến hạn"
+            },
+            {
+              "kind": "rule",
+              "ref": "obligations_first",
+              "label": "Nghĩa vụ trước"
+            }
+          ]
+        },
+        {
+          "step_id": "s3",
+          "seen": "Hũ Dự phòng chỉ đủ sống 9 ngày.",
+          "why": "Quỹ đệm mỏng thì một khoản bất ngờ cũng làm bạn phải vay.",
+          "effect": "Không rút Dự phòng để bù Ăn uống, và dành thêm cho Dự phòng trước mục tiêu Du lịch.",
+          "basis": [
+            {
+              "kind": "tool",
+              "ref": "get_resilience_score",
+              "label": "Điểm chống chịu"
+            },
+            {
+              "kind": "rule",
+              "ref": "emergency_before_investing",
+              "label": "Dự phòng trước đầu tư"
+            }
+          ]
+        }
+      ],
+      "conclusion": {
+        "text": "Bắt đầu từ bước bù Ăn uống bằng tiền hũ Giải trí: hũ này đang cạn nhanh nhất mà không phải đụng tới quỹ dự phòng.",
+        "step_id": "bu_an_uong"
+      }
     }
   }
 }

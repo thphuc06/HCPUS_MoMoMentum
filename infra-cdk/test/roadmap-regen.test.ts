@@ -245,6 +245,9 @@ describe('RoadmapRegen', () => {
     assert.match(JSON.stringify(count.Resource), /table\/yofina-usage/);
     const cfg = statements.find((s) => s.Sid === 'ReadConfig');
     assert.ok(asList(cfg.Action).includes('ssm:GetParameter'));
+    // công tắc người tư vấn (#7, #66): đúng một khóa, không mở cả nhánh agent/
+    assert.match(JSON.stringify(cfg.Resource), /:parameter\/yofina\/agent\/reasoning_enabled"/);
+    assert.doesNotMatch(JSON.stringify(cfg.Resource), /:parameter\/yofina\/agent\/\*/);
     assert.ok(!statements.some((s) => asList(s.Action).includes('events:PutEvents')));
   });
 

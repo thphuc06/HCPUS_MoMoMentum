@@ -1216,7 +1216,11 @@ def _allowed(run: dict[str, Any], inputs: Iterable[str]):
                 a.add_payload(without_untrusted_text(json.loads(t["result"])))
     for b in run["blocks"]:
         if b.get("type") not in MODEL_WRITTEN_BLOCKS:
-            a.add_payload(without_untrusted_text(b.get("data")))
+            data = b.get("data")
+            # khối do code dựng có thể mang lập luận của model (khối `roadmap`, #66): phần đó là chữ của model, không phải căn cứ
+            if isinstance(data, Mapping) and "reasoning" in data:
+                data = {k: v for k, v in data.items() if k != "reasoning"}
+            a.add_payload(without_untrusted_text(data))
     for x in inputs:
         a.add_text(x)
     return a

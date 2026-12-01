@@ -9,6 +9,7 @@ import { usePhoneFrame } from '@/layout/FrameContext'
 import { cn } from '@/lib/cn'
 import { formatDayMonth } from '@/lib/dates'
 import { formatVnd } from '@/lib/format'
+import { checkedRuleLabels } from './ruleLabels'
 
 // "Chờ" là thông tin, không phải mức "sát": dùng chip xanh thông tin để màu vàng chỉ còn nghĩa "sát" (ui-design-review.md §5, cảnh 4).
 export const STEP_STATUS = {
@@ -139,6 +140,7 @@ export function RoadmapStep({ step, index, last = false, jarNames, onAccept, onR
         : null
   const entries: MenuEntry[] = []
   const why = useDisclosure()
+  const checked = checkedRuleLabels(step.checked_rules)
   if (onEdit) entries.push({ key: 'edit', label: 'Sửa', onSelect: () => onEdit(step) })
   if (onReject && step.status !== 'rejected') entries.push({ key: 'reject', label: 'Từ chối', onSelect: () => onReject(step) })
 
@@ -179,6 +181,12 @@ export function RoadmapStep({ step, index, last = false, jarNames, onAccept, onR
         </div>
         <DisclosurePanel state={why} className="pb-1 text-small text-ink-2">
           <p>{step.reason}</p>
+          {/* Luật phù hợp server đã kiểm lại cho bước khi lưu (#66): do hệ thống ghi, không phải chữ của model. */}
+          {checked.length > 0 && (
+            <p className="mt-1 text-note text-ink-2" data-testid="step-checked-rules">
+              Đã kiểm: {checked.join(' · ')}
+            </p>
+          )}
         </DisclosurePanel>
       </div>
     </li>

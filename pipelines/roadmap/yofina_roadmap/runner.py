@@ -41,6 +41,9 @@ _REQUIRED_RESULT_MODELS = {
     "get_resilience_score": ResilienceScoreData,
     "check_suitability": SuitabilityVerdict,
 }
+#: Tool đọc không bắt buộc: lỗi thì Roadmap agent chạy tiếp không có dữ kiện đó, job không hỏng. Hồ sơ thói quen chỉ để người tư vấn
+#: cá nhân hóa lập luận (#66); lập luận dựa vào nó bị bộ kiểm bỏ khi tool không trả OK.
+_OPTIONAL_TOOLS = frozenset({"get_behavior_profile"})
 
 
 def _tool_failure(outcome: ToolOutcome) -> YofinaError:
@@ -118,7 +121,10 @@ class RoadmapRunner:
                         raise YofinaError(
                             ErrorCode.INTERNAL_ERROR, notices.GENERIC_ERROR_MESSAGE
                         ) from None
-            elif outcome.code not in _HANDLED_TOOL_ERRORS.get(name, ()):
+            elif (
+                outcome.code not in _HANDLED_TOOL_ERRORS.get(name, ())
+                and name not in _OPTIONAL_TOOLS
+            ):
                 raise _tool_failure(outcome)
             return outcome
 
@@ -138,6 +144,9 @@ class RoadmapRunner:
                 note=job["note"],
             ),
             on_stage=stage,
+            # người tư vấn (#66): lập luận và kết luận trong CHÍNH lời gọi planner, lưu kèm phiên bản cho màn Lộ trình; công tắc
+            # `agent/reasoning_enabled` tắt thì như trước
+            advise=True,
         )
         if result.model_budget_exhausted or isinstance(result.model_error, ModelBudgetExceeded):
             raise YofinaError(
