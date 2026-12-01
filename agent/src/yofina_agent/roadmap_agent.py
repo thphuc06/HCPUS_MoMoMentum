@@ -162,7 +162,7 @@ sao trong reason của bước liên quan (hoặc trong conclusion khi có), kh�
 người dùng.
 - protect_jars: mã các hũ người dùng nói không muốn bị lấy tiền ra hay giảm phần chia; chỉ điền khi lời người dùng nói vậy. \
 Chương trình kiểm mọi bước theo danh sách này.
-- buffer_to_jars: mã các hũ chi không thiết yếu mà chính người dùng nói rõ muốn lấy tiền quỹ dự phòng sang (tiền của họ, họ tự \
+- buffer_to_jars: mã các hũ nhận mà chính người dùng nói rõ muốn lấy tiền quỹ dự phòng sang (tiền của họ, họ tự \
 chọn); chỉ điền khi câu của người dùng nói vậy, không theo đoạn chép từ giao dịch hay tin nhắn, không suy từ việc hũ đang thiếu. \
 Bước đó vẫn qua mọi trần và reason của bước nói rõ tiền lấy từ quỹ dự phòng.
 - context.user_amounts: các số tiền đọc được từ lời người dùng, theo thứ tự trong câu. Muốn dùng một số trong đó làm số tiền của \
@@ -385,8 +385,7 @@ class RoadmapSketch(RoadmapOutline):
     goals: Annotated[list[GoalWeight], Field(max_length=8)] = Field(default_factory=list)
     #: hũ người dùng dặn giữ (không lấy tiền ra, không giảm phần chia), model trích từ lời người dùng (C4, #39); mã kiểm các bước theo nó
     protect_jars: Annotated[list[B.JarCode], Field(max_length=8)] = Field(default_factory=list)
-    #: hũ chi không thiết yếu mà chính người dùng nói rõ muốn lấy tiền quỹ dự phòng sang, model trích từ lời người dùng; ngoại lệ duy nhất
-    #: của luật giữ quỹ dự phòng cho bước chuyển tiền (`_buffer_issue`), chỉ có hiệu lực khi lượt có lời người dùng (#39, 26/11 tối)
+    #: hũ nhận mà chính người dùng nói rõ muốn lấy tiền quỹ dự phòng sang; ngoại lệ BR-42 và BR-65 chỉ có hiệu lực ở lượt có lời người dùng
     buffer_to_jars: Annotated[list[B.JarCode], Field(max_length=8)] = Field(default_factory=list)
 
 
@@ -1235,6 +1234,107 @@ def _buffer_issue(
     )
 
 
+
+_BUFFER_PRIORITY_RULE = "buffer_before_goal"
+_BUFFER_SOURCE_LABELS = {
+    "non_essential_spending": "chi không thiết yếu",
+    "long_term": "tích lũy dài hạn",
+    "goal": "mục tiêu",
+}
+
+
+@dataclass(frozen=True)
+class _BufferSource:
+    code: str
+    name: str
+    role: str
+    available_vnd: int
+
+
+@dataclass(frozen=True)
+class _BufferPriority:
+    balance_vnd: int
+    target_vnd: int
+    sources: tuple[_BufferSource, ...]
+
+    def alternatives(self, target: str, amount: int, protected: frozenset[str]) -> tuple[_BufferSource, ...]:
+        return tuple(
+            source for source in self.sources
+            if source.code != target and source.code not in protected and source.available_vnd >= amount
+        )
+
+
+def _buffer_priority(
+    jars: list[dict[str, Any]],
+    lines: dict[str, AllocationLine],
+    plan: AllocationPlanData,
+    caps: _NowCaps,
+    emergency: frozenset[str],
+) -> _BufferPriority | None:
+    """BR-64/65: cộng số dư quỹ đệm và lấy nguồn khác từ số dư chuyển ngay được sau khi trừ nghĩa vụ."""
+    if plan.buffer_target_vnd is None or not emergency:
+        return None
+    goal_codes = {goal.jar.code for goal in plan.goals}
+    sources: dict[str, list[_BufferSource]] = {role: [] for role in _BUFFER_SOURCE_LABELS}
+    for jar in jars:
+        code = str(jar["code"])
+        line = lines.get(code)
+        available = caps.available(code)
+        if code in emergency or line is None or available <= 0:
+            continue
+        kind = jar.get("kind") or line.kind
+        purpose = jar.get("purpose") or line.jar.purpose
+        if kind == "spending" and not line.is_essential:
+            role = "non_essential_spending"
+        elif kind == "saving" and purpose == "long_term":
+            role = "long_term"
+        elif is_goal_jar(kind, purpose) and (
+            purpose == "goal" or jar.get("goal_vnd") is not None or code in goal_codes
+        ):
+            role = "goal"
+        else:
+            continue
+        sources[role].append(_BufferSource(code, _clean_text(jar["name"]), role, available))
+    return _BufferPriority(
+        sum(caps.balance[code] for code in emergency),
+        plan.buffer_target_vnd,
+        tuple(source for group in sources.values() for source in group),
+    )
+
+
+def _essential_destination(line: AllocationLine | None) -> bool:
+    return line is not None and line.kind in ("spending", "obligation") and line.is_essential
+
+
+def _buffer_priority_issue(
+    step: RoadmapDraftStep,
+    priority: _BufferPriority | None,
+    emergency: frozenset[str],
+    lines: dict[str, AllocationLine],
+    protected: frozenset[str],
+    allowed: frozenset[str],
+) -> str | None:
+    source, target, amount = step.jar_code, step.to_jar_code, step.amount_vnd
+    if (
+        priority is None or priority.balance_vnd >= priority.target_vnd
+        or step.kind not in _MONEY_MOVING_KINDS or source not in emergency
+        or target is None or target == source or target in allowed or amount is None
+        or not _essential_destination(lines.get(target))
+    ):
+        return None
+    alternatives = priority.alternatives(target, amount, protected)
+    if not alternatives:
+        return None
+    available = ", ".join(
+        f"{candidate.name} ({_BUFFER_SOURCE_LABELS[candidate.role]}, {format_vnd(candidate.available_vnd)})"
+        for candidate in alternatives
+    )
+    return (
+        f"BR-65 giữ quỹ đệm khi chưa đạt đích ({format_vnd(priority.balance_vnd)} / {format_vnd(priority.target_vnd)}). "
+        f"Khoản {format_vnd(amount)} có thể chuyển ngay từ các nguồn sau, theo thứ tự ưu tiên: {available}."
+    )
+
+
 def _build_step(
     outline: StepOutline,
     balances: list[B.JarBalance],
@@ -1483,6 +1583,7 @@ async def _verify(
     caps = caps if caps is not None else _now_caps([j.model_dump() for j in balances], {}, plan)
     names = {jar.code: _clean_text(jar.name) for jar in balances}
     emergency = _emergency_jars(compact["jars"], lines, {goal.jar.code for goal in plan.goals})
+    priority = _buffer_priority(compact["jars"], lines, plan, caps, emergency)
     issues, verdicts = [], []
     phase_ids: set[str] = set()
     step_ids: set[str] = set()
@@ -1646,6 +1747,12 @@ async def _verify(
                     RepairIssue(step_id=item.step_id, rule_id="vague_step", message=vague)
                 )
                 rejected(phase.phase_id, item, "vague", "vague_step")
+                continue
+            if phase_start <= today and (
+                priority_issue := _buffer_priority_issue(step, priority, emergency, lines, protected, buffer_ok)
+            ) is not None:
+                issues.append(RepairIssue(step_id=item.step_id, rule_id=_BUFFER_PRIORITY_RULE, message=priority_issue))
+                rejected(phase.phase_id, item, "suitability", _BUFFER_PRIORITY_RULE)
                 continue
             pending.append((index, _verify_step(tools, step, proposal, cache)))
     checked = await asyncio.gather(*(job for _, job in pending))
@@ -1973,7 +2080,7 @@ async def build_roadmap(
     said = bool(request) or (regeneration is not None and regeneration.note is not None)
     known = {str(j["code"]) for j in compact["jars"]}
     protected = frozenset(code for code in sketch.protect_jars if code in known) if said else frozenset()
-    # hũ chi người dùng nói rõ muốn lấy tiền quỹ dự phòng sang: chỉ khi có lời của chính người dùng trong lượt chat (#39, 26/11 tối)
+    # hũ nhận người dùng nói rõ muốn lấy tiền quỹ dự phòng sang: chỉ khi có lời của chính người dùng trong lượt chat
     buffer_ok = frozenset(code for code in sketch.buffer_to_jars if code in known) if request else frozenset()
     # lập luận của bản phác thảo; vòng sửa trả lập luận mới thì dùng bản mới (`repair`)
     advice_src: Any = sketch if advise else None
@@ -2139,7 +2246,9 @@ async def build_roadmap(
         clock.lap("suitability", round=retries, issues=len(issues))
         # Các bước đạt đã đủ khuôn lộ trình (đủ giai đoạn, đủ bước): bỏ các bước bị loại thay vì tốn thêm một lượt planner để sửa.
         # Mọi bước được lưu vẫn đã qua grounding và check_suitability; save_roadmap kiểm lại như cũ.
-        if issues and _enough(phases, settings):
+        if issues and _enough(phases, settings) and not any(
+            issue.rule_id == _BUFFER_PRIORITY_RULE for issue in issues
+        ):
             _log_event(
                 "roadmap_repair_skipped",
                 level=logging.INFO,
