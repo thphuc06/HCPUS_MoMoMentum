@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import sys
 import time
 from collections.abc import Awaitable, Callable, Iterable, Mapping
@@ -34,13 +35,38 @@ def load(path: Path = CASES) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def _text_copy_fields() -> frozenset[str]:
+    """Trường chép chữ của router, đọc từ mô tả `params` mà model thấy (docstring `schemas.IntentParams`: "Trường chép chữ (...)"):
+    một nguồn với lời nhắc, không liệt kê lại ở đây."""
+    from yofina_agent.schemas import IntentParams
+
+    m = re.search(r"Trường chép chữ \(([^)]*)\)", IntentParams.__doc__ or "")
+    names = frozenset(x.strip() for x in m.group(1).split(",")) if m else frozenset()
+    if not names or not names <= IntentParams.model_fields.keys():
+        raise RuntimeError("không đọc được danh sách trường chép chữ trong docstring IntentParams")
+    return names
+
+
+#: So sau khi bỏ dấu, chữ thường, gộp khoảng trắng: router có thể trả "Phí cấp bằng" cho câu gõ không dấu "phi cap bang" (cùng chữ). Mã đọc
+#: các trường này bằng so khớp đã bỏ dấu hoặc chỉ hiển thị; trường mã (hũ, loại, cờ) vẫn so đúng từng ký tự.
+TEXT_COPY_FIELDS = _text_copy_fields()
+
+
+def _same(field: str, expect: Any, got: Any) -> bool:
+    if field in TEXT_COPY_FIELDS and isinstance(expect, str) and isinstance(got, str):
+        from yofina_core.params import fold_text
+
+        return fold_text(expect) == fold_text(got)
+    return got == expect
+
+
 def score(case: Mapping[str, Any], result: Any | None, error: str | None = None) -> dict[str, Any]:
     """Chấm một câu. `result` là `IntentResult` của router (None khi router lỗi)."""
     out: dict[str, Any] = {"id": case["id"], "expect_intent": case["intent"]}
     if result is None:
         return out | {"ok": False, "intent_ok": False, "params_ok": False, "error": error or "no_result"}
     got = result.params.model_dump()
-    wrong = {k: {"expect": v, "got": got.get(k)} for k, v in (case.get("params") or {}).items() if got.get(k) != v}
+    wrong = {k: {"expect": v, "got": got.get(k)} for k, v in (case.get("params") or {}).items() if not _same(k, v, got.get(k))}
     intent_ok = result.intent == case["intent"]
     return out | {
         "ok": intent_ok and not wrong,

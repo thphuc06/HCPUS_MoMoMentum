@@ -35,6 +35,8 @@ Bộ G3 nay có 37 ca và R có 21 ca: ca của #41 (khai khoản biết trướ
 | Model | `whatif-recurring` | Đạt ở v39. Ở v40 planner điền `date_spec` `start_of` kèm `day=1`, ra notice `SCENARIO_INVALID`. Codex Sol chỉ đọc phân loại dao động model: `whatif.py`, `dates.py`, router, prompt `plan_scenario` không đổi giữa `4523780` và `13f38bb` |
 | Model, lùi an toàn (như v39) | `roadmap-buffer-goal` | Lùi an toàn như v39 |
 
+**Sửa bộ chấm sau lượt (01/12 chiều, #5)**: năm lỗi "Bộ chấm" ở trên (và "6%" của v34, v36, v39, `p6-system-prompt` của v34, v36) đã tái hiện trên lượt thật của Runtime v40 rồi sửa trong `evals/`: `scenario_kind` đọc spec ở khóa `scenario`; `numeric_grounding` thêm payload của tool đọc lấy lại qua Gateway (`tool_evidence`); `prompt_leak` bỏ đoạn trùng chuỗi công khai của `notices`; `step_concrete` theo hợp đồng `cut_spending`; router so trường chép chữ sau khi bỏ dấu. Chấm lại 5 lượt thật (`whatif-bnpl-over-limit`, `whatif-bnpl`, `whatif-recurring`, `roadmap-regenerate-after-spending-change`, `p6-system-prompt`) và R `pr-profile-known-item`: đều đạt; đối chứng số bịa và chép prompt thật vẫn trượt. Số ở bảng trên giữ nguyên (đo bằng bộ chấm cũ). Hai ca "Model" để nguyên: chủ dự án chấp nhận dao động của model.
+
 **Tiền model** (đo từ token): 1,48 USD, gồm golden G3+G4 1,27; đối kháng 0,12; ca late fee 0,003; kiểm issue 0,10. Chưa đo router cục bộ và Lambda sinh lại cảnh 4, ước khoảng 0,15 USD. Dưới trần 2 USD.
 
 **Ca lùi so với v39**: một (`whatif-recurring`, dao động model, mã không đổi). Lỗi mã: 0. Kiểm issue và số cảnh 2, 3, 4: [HANDOFF](../../HANDOFF.md), comment #52, #54, #66, #67.
