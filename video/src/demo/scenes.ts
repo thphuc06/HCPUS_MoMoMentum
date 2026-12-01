@@ -298,7 +298,7 @@ export const SCENES: SceneData[] = [
       ],
       spotlights: [
         { from: 12.17, to: 13.95, box: { x: 16, y: 367, w: 358, h: 200 } },
-        { from: 58.8, to: 60.3, box: { x: 16, y: 160, w: 358, h: 120 } },
+        { from: 58.8, to: 60.3, box: { x: 16, y: 193, w: 358, h: 84 } },
         { from: 61.4, to: 65.9, box: { x: 16, y: 280, w: 358, h: 410 } },
         { from: 68.7, to: 70.3, box: { x: 12, y: 186, w: 366, h: 74 } },
         { from: 93.9, box: { x: 12, y: 84, w: 366, h: 100 } },
