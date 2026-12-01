@@ -74,6 +74,7 @@ from yofina_agent.compact import (
     compact_obligations,
     compact_resilience,
     compact_roadmap,
+    compact_roadmap_funding,
     compact_roadmap_steps,
     compact_stress,
     compact_transactions,
@@ -1495,6 +1496,9 @@ class Turn:
             return
         assert res.compact is not None
         compact = res.compact
+        names = {str(j["code"]): str(j["name"]) for j in self._jar_rows}
+        if funding := compact_roadmap_funding(res.outcome.payload or {}, names):
+            compact = {**compact, "funding_transfers": funding}
         resolved: ResolvedDate | None = None
         if states_goal:
             # câu XEM có nêu số tiền hoặc hạn ("bản đang dùng có kịp ... không"): dữ kiện cho writer, không lập, không lưu gì

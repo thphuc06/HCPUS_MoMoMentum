@@ -80,7 +80,9 @@ TASKS: dict[str, str] = {
         "runway_days_emergency là số ngày riêng hũ Dự phòng trụ được, null thì không nhắc; shortfall_text là khoản thiếu."
     ),
     "roadmap": (
-        "Thẻ lộ trình đã hiện các giai đoạn và bước. version là phiên bản, reason là lý do có phiên bản này. goals là các mục tiêu "
+        "Thẻ lộ trình đã hiện các giai đoạn và bước. version là phiên bản, reason là lý do có phiên bản này. funding_transfers "
+        "là số tiền và lý do chọn nguồn ghi trong từng bước đã lưu; from_jar và to_jar là tên hũ, các khóa đuôi _code là mã nội bộ. "
+        "goals là các mục tiêu "
         "của bản này (đích, hạn, kịp hay không); goals rỗng nghĩa là bản không có mục tiêu nào, nên không nói về kịp hạn. Mục tiêu có "
         "no_deadline là chưa có hạn: nói rõ chưa có hạn, không nói kịp hay trễ, có thể hỏi người dùng hạn. feasibility on_track là "
         "phương án không phải nới gì; relaxed là phương án đã phải nới một lần: mục tiêu nào có on_track false phải lùi hạn, còn khi "

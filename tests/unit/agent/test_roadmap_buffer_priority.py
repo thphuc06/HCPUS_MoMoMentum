@@ -114,16 +114,30 @@ def test_dem_chua_dat_dich_khong_co_mot_nguon_du_tien_thi_cho_qua():
     assert saved_move(tools)["jar_code"] == "du_phong"
 
 
-def test_dem_dat_dich_theo_tong_so_du_cac_hu_dem_thi_cho_qua():
-    second = saving("quy_gap", "Quỹ gấp", "buffer", 1_300_000)
+def test_dem_dat_dich_thi_cho_qua():
     tools = scripted_tools(
-        allocation=allocation(4_000_000),
-        get_jar_balances=balances_result(extras=(second,), explicit_buffer=True),
+        allocation=allocation(2_700_000),
+        get_jar_balances=balances_result(explicit_buffer=True),
     )
     result, _, scope = build(tools, outline(from_buffer("an_uong")))
 
     assert result.outcome.ok and scope.calls == 1
     assert saved_move(tools)["jar_code"] == "du_phong"
+
+
+def test_dich_br64_la_cua_hu_dem_dau_tien():
+    second = saving("quy_gap", "Quỹ gấp", "buffer", 1_300_000)
+    tools = scripted_tools(
+        allocation=allocation(4_000_000),
+        get_jar_balances=balances_result(extras=(second,), explicit_buffer=True),
+    )
+    result, client, _ = build(tools, outline(from_buffer("an_uong")), outline(review()))
+
+    assert result.outcome.ok
+    (feedback,) = prompt(client, 1)["feedback"]
+    assert feedback["rule_id"] == "buffer_before_goal"
+    assert "2.700.000 ₫ / 4.000.000 ₫" in feedback["message"]
+    assert "Quỹ gấp" not in feedback["message"]
 
 
 def test_nguoi_dung_noi_ro_lay_du_phong_sang_hu_thiet_yeu_thi_cho_qua():

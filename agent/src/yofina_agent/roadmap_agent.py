@@ -707,8 +707,12 @@ def _now_caps(jars: list[dict[str, Any]], dues: dict[str, int], plan: Allocation
 
 
 def _set_allocation(
-    compact: dict[str, Any], plan: AllocationPlanData, dues: dict[str, int], user_amounts: tuple[int, ...] = ()
-) -> _NowCaps:
+    compact: dict[str, Any],
+    plan: AllocationPlanData,
+    dues: dict[str, int],
+    user_amounts: tuple[int, ...] = (),
+    protected: frozenset[str] = frozenset(),
+) -> tuple[_NowCaps, _BufferPriority | None]:
     lines = {line.jar.code: line for line in plan.lines}
     compact["allocation"] = _compact_allocation(plan)
     compact["amount_refs"] = refs = _amount_refs(lines)
@@ -740,7 +744,13 @@ def _set_allocation(
             entry["user_amounts"] = fit
         sources[code] = entry
     compact["first_phase_sources"] = sources
-    return caps
+    emergency = _emergency_jars(compact["jars"], lines, {goal.jar.code for goal in plan.goals})
+    priority = _buffer_priority(compact["jars"], lines, plan, caps, emergency)
+    if priority is None:
+        compact.pop("buffer_priority", None)
+    else:
+        compact["buffer_priority"] = priority.facts(protected)
+    return caps, priority
 
 
 def _obligation_dues(
@@ -1234,7 +1244,6 @@ def _buffer_issue(
     )
 
 
-
 _BUFFER_PRIORITY_RULE = "buffer_before_goal"
 _BUFFER_SOURCE_LABELS = {
     "non_essential_spending": "chi không thiết yếu",
@@ -1257,6 +1266,28 @@ class _BufferPriority:
     target_vnd: int
     sources: tuple[_BufferSource, ...]
 
+    def facts(self, protected: frozenset[str]) -> dict[str, Any]:
+        shortfall = max(self.target_vnd - self.balance_vnd, 0)
+        return {
+            "balance_vnd": self.balance_vnd,
+            "balance_text": format_vnd(self.balance_vnd),
+            "target_vnd": self.target_vnd,
+            "target_text": format_vnd(self.target_vnd),
+            "shortfall_vnd": shortfall,
+            "shortfall_text": format_vnd(shortfall),
+            "sources": [
+                {
+                    "jar_code": source.code,
+                    "name": source.name,
+                    "role": source.role,
+                    "available_vnd": source.available_vnd,
+                    "available_text": format_vnd(source.available_vnd),
+                }
+                for source in self.sources
+                if source.code not in protected
+            ],
+        }
+
     def alternatives(self, target: str, amount: int, protected: frozenset[str]) -> tuple[_BufferSource, ...]:
         return tuple(
             source for source in self.sources
@@ -1271,7 +1302,7 @@ def _buffer_priority(
     caps: _NowCaps,
     emergency: frozenset[str],
 ) -> _BufferPriority | None:
-    """BR-64/65: cộng số dư quỹ đệm và lấy nguồn khác từ số dư chuyển ngay được sau khi trừ nghĩa vụ."""
+    """BR-64/65: so đích với hũ đệm chính và lấy nguồn khác từ số dư chuyển ngay được sau khi trừ nghĩa vụ."""
     if plan.buffer_target_vnd is None or not emergency:
         return None
     goal_codes = {goal.jar.code for goal in plan.goals}
@@ -1295,8 +1326,10 @@ def _buffer_priority(
         else:
             continue
         sources[role].append(_BufferSource(code, _clean_text(jar["name"]), role, available))
+    # Cùng thứ tự app_get_jar_state_with_commitments mà forecast dùng để chọn hũ đệm đầu tiên và tính đích.
+    primary = next(str(jar["code"]) for jar in jars if str(jar["code"]) in emergency)
     return _BufferPriority(
-        sum(caps.balance[code] for code in emergency),
+        caps.balance[primary],
         plan.buffer_target_vnd,
         tuple(source for group in sources.values() for source in group),
     )
@@ -1566,24 +1599,23 @@ async def _verify(
     *,
     round_no: int = 0,
     cache: dict[str, asyncio.Task[SuitabilityVerdict | None]] | None = None,
-    caps: _NowCaps | None = None,
+    caps: _NowCaps,
+    priority: _BufferPriority | None,
     user_amounts: tuple[int, ...] = (),
     protected: frozenset[str] = frozenset(),
     buffer_ok: frozenset[str] = frozenset(),
     date_cache: dict[str, asyncio.Task[ToolOutcome]] | None = None,
 ) -> tuple[list[RoadmapDraftPhase], list[RepairIssue], list[tuple[str | None, SuitabilityVerdict]]]:
     """Các giai đoạn đạt, các lỗi cho vòng sửa, và các phán quyết mới của vòng kèm hũ nguồn của đề xuất được kiểm (để lập luận
-    biết luật nào đã loại hũ nào, #7). `caps`: trần của bước chuyển làm ngay (`_NowCaps`); vắng thì dựng từ số dư, không trừ khoản nào.
-    `user_amounts`, `protected`: số tiền đọc từ lời người dùng và hũ người dùng dặn giữ (C4, #39). `buffer_ok`: hũ chi người dùng nói rõ
+    biết luật nào đã loại hũ nào, #7). caps: trần chuyển làm ngay; priority: dữ kiện BR-64/65 nếu forecast có đích đệm.
+    user_amounts, protected: số tiền đọc từ lời người dùng và hũ người dùng dặn giữ (C4, #39). buffer_ok: hũ nhận người dùng nói rõ
     muốn lấy tiền quỹ dự phòng sang (ngoại lệ của `_buffer_issue`). `date_cache`: ngày nhắc đã tính theo đặc tả trong lần lập này
     (`_nudge_date`), dùng lại qua các vòng."""
     lines = {line.jar.code: line for line in plan.lines}
     start, horizon_end = period
     cache = {} if cache is None else cache
-    caps = caps if caps is not None else _now_caps([j.model_dump() for j in balances], {}, plan)
     names = {jar.code: _clean_text(jar.name) for jar in balances}
     emergency = _emergency_jars(compact["jars"], lines, {goal.jar.code for goal in plan.goals})
-    priority = _buffer_priority(compact["jars"], lines, plan, caps, emergency)
     issues, verdicts = [], []
     phase_ids: set[str] = set()
     step_ids: set[str] = set()
@@ -1997,7 +2029,7 @@ async def build_roadmap(
     # khoản nghĩa vụ mỗi hũ phải trả trước kỳ lương kế (mọi lần đến hạn): trần của bước chuyển làm ngay và dữ kiện đủ/thiếu cho model
     next_pay = period_start if today < period_start else _add_month(period_start)
     dues = _obligation_dues(obligations.payload or {}, compact["jars"], next_pay, today)
-    caps = _set_allocation(compact, plan, dues, user_amounts)
+    caps, priority = _set_allocation(compact, plan, dues, user_amounts)
     if today < period_start:
         # giai đoạn đầu (từ hôm nay tới ngày lương kế) lấy tiền từ số dư hiện có: hũ trả nào đủ, hũ nào thiếu cho khoản của chính nó
         compact["obligation_pay_jars"] = _obligation_pay_jars(
@@ -2080,6 +2112,8 @@ async def build_roadmap(
     said = bool(request) or (regeneration is not None and regeneration.note is not None)
     known = {str(j["code"]) for j in compact["jars"]}
     protected = frozenset(code for code in sketch.protect_jars if code in known) if said else frozenset()
+    if priority is not None and protected:
+        compact["buffer_priority"] = priority.facts(protected)
     # hũ nhận người dùng nói rõ muốn lấy tiền quỹ dự phòng sang: chỉ khi có lời của chính người dùng trong lượt chat
     buffer_ok = frozenset(code for code in sketch.buffer_to_jars if code in known) if request else frozenset()
     # lập luận của bản phác thảo; vòng sửa trả lập luận mới thì dùng bản mới (`repair`)
@@ -2118,7 +2152,7 @@ async def build_roadmap(
         second = await tools("optimize_allocation", args, "planner")
         if (again := _allocation_of(second)) is not None:
             optimized, (plan, (period_start, period_end)) = second, again
-            caps = _set_allocation(compact, plan, dues, user_amounts)
+            caps, priority = _set_allocation(compact, plan, dues, user_amounts, protected)
             model_context["reason_numbers"] = _reason_numbers(compact, _grounding(compact))
             reoptimized = True
         else:
@@ -2167,7 +2201,8 @@ async def build_roadmap(
             advice_src = revised.value  # lập luận của bản đã sửa thay bản trước
         return revised.value
 
-    async def save(phases: list[RoadmapDraftPhase]) -> ToolOutcome:
+    async def save(phases: list[RoadmapDraftPhase]) -> tuple[ToolOutcome, bool]:
+        """Trả bản lưu/đọc được và cờ cho biết có lưu bản nháp của lượt này."""
         nonlocal conflict_retried, version
         try:
             draft = RoadmapDraft(
@@ -2182,7 +2217,7 @@ async def build_roadmap(
         except ValidationError:
             return ToolOutcome(
                 "save_roadmap", ToolKind.BAD_RESULT, code=ErrorCode.ROADMAP_INVALID.value
-            )
+            ), False
         args = draft.model_dump(mode="json", exclude_none=True)
         allocation_data = _data(optimized)
         assert allocation_data is not None
@@ -2198,9 +2233,9 @@ async def build_roadmap(
             fresh_roadmap = _parse(fresh, Roadmap)
             if fresh_roadmap is not None and reason_code == "initial":
                 # Hai chat có thể cùng lập bản đầu. DB chỉ cho một bản initial.
-                return fresh
+                return fresh, False
             if fresh_roadmap is None and fresh.code != ErrorCode.ROADMAP_NOT_FOUND.value:
-                return result
+                return result, False
             version = None
             if fresh_roadmap is not None and (
                 regeneration is None or fresh_roadmap.status == "active"
@@ -2211,7 +2246,9 @@ async def build_roadmap(
             else:
                 args["based_on_version"] = version
             result = await tools("save_roadmap", args, "planner")
-        return result if _parse(result, Roadmap) is not None else _tool_error(result)
+        if _parse(result, Roadmap) is not None:
+            return result, True
+        return _tool_error(result), False
 
     await stage("suitability")
 
@@ -2236,6 +2273,7 @@ async def build_roadmap(
             round_no=retries,
             cache=checked_proposals,
             caps=caps,
+            priority=priority,
             user_amounts=user_amounts,
             protected=protected,
             buffer_ok=buffer_ok,
@@ -2277,7 +2315,7 @@ async def build_roadmap(
         if not saving:
             await stage("save")
             saving = True
-        result = await save(phases)
+        result, saved_here = await save(phases)
         clock.lap("save", code=result.code)
         if result.code == ErrorCode.ROADMAP_INVALID.value:
             issue = RepairIssue(
@@ -2290,13 +2328,13 @@ async def build_roadmap(
             _log_event(
                 "roadmap_invalid", stage="save", reason_code=reason_code, rounds=retries
             )
-        advice = (
-            _roadmap_advice(
+        advice = None
+        # Khi lượt khác đã lưu trước, chỉ hiện bản đọc lại. Dữ kiện lượt này thuộc bản nháp khác.
+        if advise and saved_here:
+            advice = _roadmap_advice(
                 advice_src, compact, basis_tools, judged, result, behavior is not None, settings
             )
-            if advise
-            else None
-        )
+            advice = _buffer_funding_advice(advice, result, priority, plan, today, protected)
         return finish(
             RoadmapResult(outcome=result, model_error=model_error, suitability=tuple(verdicts), advice=advice)
         )
@@ -2356,6 +2394,68 @@ def _roadmap_advice(
     )
     advisor.log_advice("roadmap", len(reasoning), len(steps), dropped, why, block)
     return None if advice.empty else advice
+
+
+def _buffer_funding_advice(
+    advice: advisor.Advice | None,
+    saved: ToolOutcome,
+    priority: _BufferPriority | None,
+    plan: AllocationPlanData,
+    today: date,
+    protected: frozenset[str],
+) -> advisor.Advice | None:
+    """Lý do dùng nguồn thay thế ở bước đã lưu, lấy từ cùng dữ kiện với vòng sửa, không thêm lượt model."""
+    if (
+        priority is None
+        or priority.balance_vnd >= priority.target_vnd
+        or (roadmap := _parse(saved, Roadmap)) is None
+    ):
+        return advice
+    lines = {line.jar.code: line for line in plan.lines}
+    for phase in roadmap.phases:
+        if phase.start_date > today.isoformat():
+            break
+        for step in phase.steps:
+            target, amount = step.to_jar_code, step.amount_vnd
+            if (
+                step.kind not in _MONEY_MOVING_KINDS
+                or target is None
+                or amount is None
+                or not _essential_destination(lines.get(target))
+            ):
+                continue
+            source = next(
+                (
+                    candidate for candidate in priority.alternatives(target, amount, protected)
+                    if candidate.code == step.jar_code
+                ),
+                None,
+            )
+            if source is None:
+                continue
+            funding = B.ReasoningStep(
+                step_id="s1",
+                seen=(
+                    f"Hũ đệm chính có {format_vnd(priority.balance_vnd)} so với đích "
+                    f"{format_vnd(priority.target_vnd)}."
+                ),
+                why="Ưu tiên giữ quỹ đệm. Xét nguồn chi không thiết yếu, tích lũy dài hạn rồi hũ mục tiêu.",
+                effect=(
+                    f"Hũ {source.name} có {format_vnd(source.available_vnd)} khả dụng "
+                    f"để bù {format_vnd(amount)}."
+                ),
+                basis=[
+                    B.ReasoningBasis(kind="tool", ref=name, label=advisor.TOOL_BASIS_LABELS[name])
+                    for name in ("get_jar_balances", "optimize_allocation")
+                ],
+            )
+            others = advice.steps[: B.REASONING_MAX_STEPS - 1] if advice is not None else ()
+            return advisor.Advice(
+                context="roadmap",
+                steps=(funding, *(s.model_copy(update={"step_id": f"s{i}"}) for i, s in enumerate(others, 2))),
+                conclusion=advice.conclusion if advice is not None else None,
+            )
+    return advice
 
 
 def _roadmap_saved(
