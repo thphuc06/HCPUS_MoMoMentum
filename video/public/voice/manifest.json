@@ -7,12 +7,12 @@
     "sampleRate": 24000
   },
   "polly": {
-    "lastRunCalls": 4,
-    "lastRunCharactersSent": 293,
-    "totalCharactersSent": 3363,
+    "lastRunCalls": 1,
+    "lastRunCharactersSent": 64,
+    "totalCharactersSent": 3427,
     "usdPerMillionCharacters": 30
   },
-  "speechMs": 169800,
+  "speechMs": 167328,
   "items": [
     {
       "id": "s0-00",
@@ -328,11 +328,11 @@
       "id": "s6-04",
       "scene": "6",
       "index": 4,
-      "text": "He compares it with the old one, and sees how Yofina weighed it, backed by his own numbers and the rules it checked.",
-      "ssml": "<speak><s>He compares it with the old one, and sees how Yofina weighed it, backed by his own numbers and the rules it checked.</s></speak>",
+      "text": "He compares it with the old one, and sees what changed, and why.",
+      "ssml": "<speak><s>He compares it with the old one, and sees what changed, and why.</s></speak>",
       "file": "voice/s6-04.mp3",
-      "hash": "69cec37beb826c40",
-      "ms": 6888
+      "hash": "db140b6dd4b3434d",
+      "ms": 4416
     },
     {
       "id": "s6-05",

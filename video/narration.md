@@ -50,7 +50,8 @@ Then, two weeks of eating out. Minh uploads his bank statement.
 [Thirty-two] transactions land in the food jar, confirmed in one tap.
 Yofina detects a real change in his spending, and proposes a new version of his plan on its own.
 > Sửa 01/12 (#66 C1): màn So với bản cũ có câu kết luận và "Xem cách mình cân nhắc" của bản mới; quay mở mục này 3–4 s. Hũ nguồn của bước bù khác nhau giữa các lần chạy (v40: Giải trí, v41: Đi lại): lời dẫn không nêu tên hũ nguồn.
-He compares it with the old one, and sees how Yofina weighed it, backed by his own numbers and the rules it checked.
+> Sửa 02/12: phần "Xem cách mình cân nhắc" chuyển sang cảnh 5 (lúc lập lộ trình); cảnh 6 chỉ giữ câu kết luận và danh sách đổi.
+He compares it with the old one, and sees what changed, and why.
 Ask it which stock to buy, and it politely says no. That's outside its lane.
 
 ## 7 · Ảnh chứng từ và che thông tin cá nhân — F6 (~15 s)

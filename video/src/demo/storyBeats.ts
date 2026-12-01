@@ -37,19 +37,20 @@ export const beats: Record<string, Beat[]> = {
     { at: 12.25, eyebrow: "THE RESULT", hero: "{n} days", count: { from: 0, to: 26 }, fly: true, detail: "Estimated runway. Resilience falls from 29 to 12.", tone: "#ff9eb8" },
   ],
   "5": [
-    { at: 5.6, eyebrow: "ONE GOAL", hero: "5 million before Tet", detail: "Turn an intention into a plan." },
-    { at: 61.2, eyebrow: "A PATH FORWARD", hero: "2 stages. 2 steps.", detail: "Each step has a reason. Essentials stay in view." },
-    { at: 73.66, eyebrow: "HIS CHOICE", hero: "Ready to adopt", detail: "Yofina proposes the plan. Minh chooses to use it.", tone: "#9be7c2" },
+    { at: 8.4, eyebrow: "ONE GOAL", hero: "5 million before Tet", detail: "Turn an intention into a plan." },
+    { at: 58.8, eyebrow: "WHY EACH STEP", hero: "Every step, with its basis", detail: "Yofina shows how it weighed his jars, dues and goal." },
+    { at: 68.7, eyebrow: "A PATH FORWARD", hero: "3 stages. 4 steps.", detail: "A linear optimizer keeps essentials covered." },
+    { at: 89.78, eyebrow: "HIS CHOICE", hero: "Ready to adopt", detail: "Yofina proposes the plan. Minh chooses to use it.", tone: "#9be7c2" },
   ],
   "6": [
     { at: 12.0, eyebrow: "THEN LIFE CHANGES", hero: "More meals out", detail: "Two weeks of spending outside the wallet." },
-    { at: 31.8, eyebrow: "NEW EVIDENCE", hero: "{n} transactions", count: { from: 0, to: 32 }, fly: true, detail: "Minh reviews the statement before adding it." },
-    { at: 91.73, eyebrow: "A NEW PROPOSAL", hero: "The plan changes too", detail: "Compare the new version and see why it changed.", tone: "#9be7c2" },
-    { at: 99.83, eyebrow: "HOW IT WEIGHED IT", hero: "Advice, with its basis", detail: "Food jar first. The Tet goal stays, now running late." },
-    { at: 124.3, eyebrow: "A CLEAR BOUNDARY", hero: "Spending guidance", detail: "Stock-picking advice stays outside its scope." },
+    { at: 31.58, eyebrow: "NEW EVIDENCE", hero: "{n} transactions", count: { from: 0, to: 32 }, fly: true, detail: "Minh reviews the statement before adding it." },
+    { at: 88.56, eyebrow: "A NEW PROPOSAL", hero: "The plan changes too", detail: "Compare the new version and see why it changed.", tone: "#9be7c2" },
+    { at: 96.55, eyebrow: "WHAT CHANGED", hero: "Food jar first", detail: "The Tet goal stays, now running late." },
+    { at: 115.9, eyebrow: "A CLEAR BOUNDARY", hero: "Spending guidance", detail: "Stock-picking advice stays outside its scope." },
   ],
   "7": [
-    { at: 5.4, eyebrow: "ONE MORE WAY IN", hero: "A receipt is enough", detail: "Bring outside spending into the picture." },
+    { at: 5.5, eyebrow: "ONE MORE WAY IN", hero: "A receipt is enough", detail: "Bring outside spending into the picture." },
     { at: 20.1, eyebrow: "PRIVACY FIRST", hero: "Names masked", detail: "Personal details are masked before saving.", tone: "#9be7c2" },
   ],
 };
