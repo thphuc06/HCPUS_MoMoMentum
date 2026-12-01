@@ -126,6 +126,7 @@ class AllocationPlanData(_Model):
     period_start: IsoDate
     income_monthly_vnd: Vnd
     obligations_monthly_vnd: Vnd
+    buffer_target_vnd: Vnd | None = None
     lines: Annotated[list[AllocationLine], Field(min_length=1, max_length=20)]
     unallocated_vnd: Vnd
     goals: Annotated[list[GoalProjection], Field(max_length=8)]

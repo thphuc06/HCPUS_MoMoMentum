@@ -1137,3 +1137,8 @@ def test_engine_muc_tieu_nguoi_dung_noi_khong_co_han_thi_bao_chua_co_han():
     # mục tiêu đã khai có hạn thì vẫn theo hạn đó như trước
     dated, _ = run({"goals": [{"jar": "du_lich", "target_vnd": 9_000_000}]})
     assert dated["data"]["goals"][0]["target_date"] == "2027-04-01" and dated["data"]["goals"][0]["monthly_needed_vnd"] > 0
+
+
+def test_optimize_tra_dich_dem_da_dung():
+    result = AllocationEngine(pipe(purposed())).optimize(USER, {"goals": [buffer_goal()]})
+    assert result["data"]["buffer_target_vnd"] == 3_000_000
