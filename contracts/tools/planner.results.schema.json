@@ -164,7 +164,7 @@
         "period_start": { "$ref": "../blocks/envelope.schema.json#/$defs/IsoDate" },
         "income_monthly_vnd": { "$ref": "../blocks/envelope.schema.json#/$defs/Vnd" },
         "obligations_monthly_vnd": { "$ref": "../blocks/envelope.schema.json#/$defs/Vnd" },
-        "buffer_target_vnd": { "type": ["integer", "null"], "minimum": 0 },
+        "buffer_target_vnd": { "description": "Đích tổng hợp từ nhiều khoản và nhiều tháng, không áp trần của một khoản VND.", "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
         "lines": {
           "type": "array",
           "minItems": 1,
