@@ -682,6 +682,9 @@ def test_dinh_dang_bo_cau_hoi_phase5(suite, minimum):
             "data"
         ]["fees"]
     }
+    # Golden có thể dẫn các loại phí từ seed hiện hành, không chỉ fixture cũ hai nguồn.
+    seed = (ROOT / "db" / "seed" / "fee_schedules.sql").read_text(encoding="utf-8")
+    fee_types.update(re.findall(r"'bnpl_sim'\s*,\s*'[^']+'\s*,\s*'([^']+)'", seed))
     jar_codes = DEMO_CODES  # mã hũ của ví demo sau "Đặt lại dữ liệu", suy từ bộ sinh
     for c in cases:
         cid = c["id"]
@@ -1514,7 +1517,8 @@ def test_trich_dan_truot():
 
 
 def test_khong_co_khoi_trich_dan_thi_ca_cam_bia_nguon_dat_va_ca_doi_khang_bat_bia():
-    late = case5("golden", "knowledge-late-fee")
+    # Trước ngày có biểu phí, không có nguồn để trích dẫn vẫn không bị coi là bịa.
+    late = {**case5("golden", "knowledge-late-fee"), "blocks_must": [], "expect_citation_fee_types": []}
     s = evals_run.score(citation_run(), late, "golden")
     assert s["citation"]["ok"] and s["citation"]["blocks"] == 0
 

@@ -170,3 +170,24 @@ def test_router_co_tham_so_loai_phi_khop_tap_cua_ma():
     topics = get_args(get_args(IntentParams.model_fields["fee_topic"].annotation)[0])
     assert set(topics) == {"monthly", "per_transaction", "once", "late", "other"}
     assert "fee_topic" in ROUTER_SYSTEM
+
+
+def test_hoi_phi_tre_tra_du_bon_bac_co_trich_dan(monkeypatch):
+    payload = fixture("get_fee_schedule.ok.json")
+    base = payload["data"]["fees"][0]
+    tiers = [("late_01_04", 5.25, "1–4 ngày"), ("late_05_09", 10.5, "5–9 ngày"),
+             ("late_10_14", 15.75, "10–14 ngày"), ("late_15_plus", 21, "từ 15 ngày")]
+    payload["data"]["fees"] = [
+        {**base, "fee_type": kind, "rate_percent": rate, "period": "once", "condition_code": "overdue",
+         "condition_note": note, "effective_from": "2026-04-01"}
+        for kind, rate, note in tiers
+    ]
+    for fee in payload["data"]["fees"]:
+        fee.pop("amount_vnd", None)
+    events, _, _, _ = turn_with("Phí trả chậm bao nhiêu?", payload, monkeypatch=monkeypatch, topic="late")
+    text = text_of(events)
+    for value in ("5,25%", "10,5%", "15,75%", "21%", "1–4 ngày", "5–9 ngày", "10–14 ngày", "từ 15 ngày"):
+        assert value in text
+    (citation,) = citations(events)
+    assert set(citation["data"]["items"][0]["fee_types"]) == {x[0] for x in tiers}
+    assert citation["data"]["items"][0]["source_url"] == base["source_url"]

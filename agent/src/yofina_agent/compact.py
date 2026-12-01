@@ -591,6 +591,32 @@ def compact_roadmap(payload: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def compact_roadmap_funding(
+    payload: Mapping[str, Any], jar_names: Mapping[str, str]
+) -> list[dict[str, str]]:
+    """Nguồn, đích, số tiền và lý do đến writer từ các bước chuyển trong bản đang xem."""
+    data = payload["data"]
+    return [
+        {
+            "title": step["title"],
+            "reason": step["reason"],
+            "amount_text": format_vnd(step["amount_vnd"]),
+            "from_jar_code": step["jar_code"],
+            "to_jar_code": step["to_jar_code"],
+            **({"from_jar": name} if (name := jar_names.get(step["jar_code"])) else {}),
+            **({"to_jar": name} if (name := jar_names.get(step["to_jar_code"])) else {}),
+        }
+        for phase in data["phases"]
+        for step in phase["steps"]
+        if step["kind"] in ("set_aside", "pay_obligation")
+        and step["status"] != "rejected"
+        and step.get("amount_vnd")
+        and step.get("jar_code")
+        and step.get("to_jar_code")
+        and step["jar_code"] != step["to_jar_code"]
+    ]
+
+
 def _dmy(value: str) -> str:
     d = date.fromisoformat(value)
     return f"{d.day:02d}/{d.month:02d}/{d.year}"

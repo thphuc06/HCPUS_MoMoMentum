@@ -341,3 +341,42 @@ def test_recurring_without_shared_jar_names_jar_code_not_pay_jar(saved):
     assert error.value.code == ErrorCode.PARAMS_INVALID and error.value.field is None
     data = run(eng, {**spec, "jar_code": "an_uong"}, saved)
     assert data["spec"]["jar_code"] == "an_uong"
+
+
+def test_whatif_hien_phi_tra_cham_tu_bieu_phi(saved):
+    from dataclasses import replace
+    from decimal import Decimal
+
+    eng, _ = engine()
+    fee = eng.ref.bnpl_monthly_fee(APP_DATE)
+    tiers = [replace(fee, fee_type=f"late_{i}", amount_vnd=None, rate_percent=Decimal(rate),
+                     condition_code="overdue", condition_note=note)
+             for i, (rate, note) in enumerate([("5.25", "1–4 ngày"), ("21", "từ 15 ngày")])]
+    original = eng.ref.active_fees
+    eng.ref.active_fees = lambda product, day: original(product, day) + tiers
+    c = run(eng, {"kind": "bnpl_purchase", "amount_vnd": 1_200_000, "funding_source": "credit"}, saved)["obligation_impact"]["cost"]
+    assert c["late_penalties"] == [{"condition_note": "1–4 ngày", "amount_vnd": 115500},
+                                    {"condition_note": "từ 15 ngày", "amount_vnd": 462000}]
+
+
+def test_whatif_phi_tre_co_dinh_co_ghi_chu_van_dung_truong_cu(saved):
+    from dataclasses import replace
+    eng, _ = engine()
+    fee = eng.ref.bnpl_monthly_fee(APP_DATE)
+    fixed = replace(fee, fee_type="late_fixed", amount_vnd=50_000, condition_code="overdue", condition_note="sau hạn")
+    zero = replace(fixed, fee_type="late_zero", amount_vnd=0)
+    original = eng.ref.active_fees
+    eng.ref.active_fees = lambda product, day: original(product, day) + [zero, fixed]
+    c = run(eng, {"kind": "bnpl_purchase", "amount_vnd": 1_200_000, "funding_source": "credit"}, saved)["obligation_impact"]["cost"]
+    assert c["late_penalty_vnd"] == 50_000
+    assert "late_penalties" not in c
+
+
+def test_whatif_tra_sau_hien_chi_phi_quy_nam_tu_phi_ky_cu(saved):
+    eng, _ = engine()
+    existing = next(o for o in eng.repo._obligations if o["kind"] == "bnpl")
+    existing["fee_vnd"] = 33_000
+    c = run(eng, {"kind": "bnpl_purchase", "amount_vnd": 1_200_000, "funding_source": "credit"}, saved)["obligation_impact"]["cost"]
+    assert c["annual_cost"]["percent"] == 18
+    assert c["annual_cost"]["period_fee_vnd"] == 33_000
+    assert c["annual_cost"]["principal_vnd"] == 2_167_000

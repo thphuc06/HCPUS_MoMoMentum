@@ -73,6 +73,15 @@ export function ObligationImpactBody({ data, showBasis = true, appDate }: { data
         )}
       </dl>
 
+      {c.annual_cost && (
+        <div className="mt-2 text-small text-ink-2">
+          <p>Chi phí kỳ này quy ra năm khoảng {c.annual_cost.percent}% trên tổng dư nợ.</p>
+          <p>Để so sánh, không phải lãi suất theo hợp đồng.</p>
+        </div>
+      )}
+
+      {c.late_penalties?.map((tier) => <p key={tier.condition_note}>Nếu trễ {tier.condition_note}: thêm {formatVnd(tier.amount_vnd)}.</p>)}
+
       {(c.fee || (c.late_penalty_vnd !== undefined && c.late_penalty_vnd > 0)) && (
         <Disclosure label="Phí và nguồn" className="mt-1" panelClassName="space-y-1 pb-1 text-note text-ink-2">
           {c.fee && (

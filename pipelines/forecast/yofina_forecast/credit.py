@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 
 from yofina_core.errors import ErrorCode, YofinaError
@@ -30,15 +31,26 @@ def available_credit(line: Mapping[str, Any] | None) -> tuple[int, int] | None:
     return limit, limit - int(line["outstanding_vnd"])
 
 
+def overdue_fee_rows(fees: Sequence[Any]) -> list[Any]:
+    """Biểu phí mới nhất cho mỗi loại đang hiệu lực, cùng quy tắc knowledge."""
+    rows: dict[str, Any] = {}
+    for fee in fees:
+        if fee.condition_code == "overdue":
+            rows.setdefault(fee.fee_type, fee)
+    return list(rows.values())
+
+
 def compute_credit_cost(
     *,
     principal_vnd: int,
     due_date: date,
     existing_due_vnd: int | None,
+    existing_fee_vnd: int | None = None,
     product_label: str,
     line: Mapping[str, Any] | None,
     fee: Any | None,
     late_fee: Any | None = None,
+    late_fees: Sequence[Any] = (),
 ) -> dict[str, Any]:
     """`CreditCost` của một món `principal_vnd` đến hạn `due_date`.
 
@@ -80,8 +92,36 @@ def compute_credit_cost(
             "source_name": fee.source_name[:200],
             "effective_from": fee.effective_from.isoformat(),
         }
-    if late_fee is not None and late_fee.amount_vnd is not None:
-        cost["late_penalty_vnd"] = int(late_fee.amount_vnd)
+    period_fee = fee_added if existing == 0 else existing_fee_vnd
+    if period_fee is not None and 0 < period_fee <= cost["total_due_vnd"]:
+        debt = cost["total_due_vnd"] - period_fee
+        if debt > 0:
+            annual = (Decimal(period_fee) * 1200 / Decimal(debt)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+            cost["annual_cost"] = {"percent": int(annual), "period_fee_vnd": period_fee, "principal_vnd": debt}
+            if fee is not None:
+                cost["annual_cost"]["reference_source_name"] = fee.source_name[:200]
+                if getattr(fee, "source_url", None):
+                    cost["annual_cost"]["reference_source_url"] = fee.source_url
+    if late_fee is not None:
+        if late_fee.amount_vnd is not None:
+            cost["late_penalty_vnd"] = int(late_fee.amount_vnd)
+        elif late_fee.rate_percent is not None:
+            amount = Decimal(cost["total_due_vnd"]) * Decimal(str(late_fee.rate_percent)) / 100
+            cost["late_penalty_vnd"] = int(amount.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    penalties = []
+    for tier in late_fees:
+        if not tier.condition_note:
+            continue
+        if tier.amount_vnd is not None:
+            amount = int(tier.amount_vnd)
+        elif tier.rate_percent is not None:
+            raw = Decimal(cost["total_due_vnd"]) * Decimal(str(tier.rate_percent)) / 100
+            amount = int(raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+        else:
+            continue
+        penalties.append({"condition_note": tier.condition_note, "amount_vnd": amount})
+    if penalties:
+        cost["late_penalties"] = penalties
     return cost
 
 

@@ -9,8 +9,8 @@ phối; trừ một khoản tất định `a` khỏi mọi đường từ ngày 
 - **hụt**: số dư P50 sau khi chi xuống dưới ngưỡng `affordability_short_p50_floor_vnd` ở một ngày nào trước kỳ lương (hoặc số
   dư hôm nay không đủ chi); `shortfall_vnd` là số đồng thiếu (M đồng trước kỳ lương). Hũ trả một khoản đến hạn ĐÚNG ngày lương thì
   ngày lương cũng được xét, bằng số dư trước khi lương về (chốt 26/11, BR-22);
-- **sát**: không hụt nhưng số dư P10 (kịch bản xấu) xuống dưới `affordability_tight_p10_floor_vnd` trước kỳ lương; `days_earlier` là
-  số ngày hũ cạn sớm hơn so với dự báo hiện tại khi có ngày cạn;
+- **sát**: không hụt nhưng P10 xuống dưới `affordability_tight_p10_floor_vnd`, hoặc P50 trước lương dưới
+  `affordability_tight_days` ngày chi P50 dự báo trung bình; thiếu dữ kiện thì giữ cách xét P10 cũ. Lương ngày mai dùng cả chân trời.
 - **đủ**: còn lại.
 
 Nguồn Trả sau (mô phỏng): chi phí của món (gốc + phí PHÁT SINH THÊM) tách khỏi tổng phải trả ngày đến hạn (`credit.py`); hũ trả nghĩa
@@ -26,6 +26,7 @@ import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
+from fractions import Fraction
 from typing import Any
 
 from yofina_core.blocks import (
@@ -52,9 +53,11 @@ from yofina_forecast.common import (
 )
 from yofina_forecast.credit import (
     compute_credit_cost,
+    overdue_fee_rows,
     jar_at_due,
     obligation_impact,
 )
+from yofina_forecast.inputs import make_config
 from yofina_forecast.runner import Pipeline
 from yofina_forecast.settings import ForecastSettings
 from yofina_ml.params import MLParams
@@ -98,6 +101,8 @@ def jar_check(
     runout_threshold_vnd: int,
     runout_date_shown: bool = True,
     payday_salary_vnd: int | None = None,
+    typical_daily_spend_vnd: Fraction | int | None = None,
+    tight_days: int = 0,
 ) -> dict[str, Any]:
     """`JarCheck` của một hũ nếu chi `amount_vnd` ngày `pay_date` bằng tiền hũ này (xem docstring module cho luật trạng thái).
 
@@ -132,10 +137,27 @@ def jar_check(
             window += [(d, p10 - s, p50 - s, p90 - s) for d, p10, p50, p90 in after if d == payday]
     min_p50 = min((x[2] for x in window), default=None)
     min_p10 = min((x[1] for x in window), default=None)
-    lows = [v for v in (min_p50, after_balance) if v is not None]
-    if after_balance < short_floor_vnd or (min_p50 is not None and min_p50 < short_floor_vnd):
+    # Hũ thường: số dư cuối ngày trước lương, tránh trừ cả chi phát sinh sau khi lương về.
+    # BR-22: nghĩa vụ đúng ngày lương phải tính số dư ngày đó trước khi cộng lương.
+    pre_salary_p50 = None
+    if not after_payday:
+        if payday_salary_vnd is not None:
+            payday_p50 = next((p50 for day, _p10, p50, _p90 in after if day == payday), None)
+            if payday_p50 is not None:
+                pre_salary_p50 = payday_p50 - payday_salary_vnd
+        else:
+            prior_day = payday - timedelta(days=1)
+            pre_salary_p50 = next((p50 for day, _p10, p50, _p90 in after if day == prior_day), None)
+            if prior_day == origin:
+                pre_salary_p50 = after_balance
+    lows = [v for v in (min_p50, after_balance, pre_salary_p50) if v is not None]
+    if any(v < short_floor_vnd for v in lows):
         status = "short"
-    elif min_p10 is not None and min_p10 < tight_floor_vnd:
+    elif (min_p10 is not None and min_p10 < tight_floor_vnd) or (
+        pre_salary_p50 is not None
+        and typical_daily_spend_vnd is not None
+        and pre_salary_p50 < tight_days * typical_daily_spend_vnd
+    ):
         status = "tight"
     else:
         status = "ok"
@@ -388,7 +410,20 @@ class AffordabilityEngine:
         by_summary = {r["jar_code"]: r for r in summaries}
         with ThreadPoolExecutor(max_workers=6) as pool:
             futures = {c: pool.submit(self.repo.forecast_series, user_id, c) for c in needed}
-            series = {c: self._series(f.result()) for c, f in futures.items()}
+            raw_series = {c: f.result() for c, f in futures.items()}
+            series = {c: self._series(rows) for c, rows in raw_series.items()}
+        # C-02: trung bình P50 chi tiêu ngày của dự báo tới trước lương, chỉ dùng khi đủ cả cửa sổ.
+        typical_spend = {}
+        for c, rows in raw_series.items():
+            summ = by_summary[c]
+            first = to_date(summ["run_app_date"]) + timedelta(days=1)
+            payday_day = to_date(summ["payday_date"])
+            days = {to_date(r["day"]): r.get("spend_p50_vnd") for r in rows if first <= to_date(r["day"]) < payday_day}
+            expected = (payday_day - first).days
+            if expected == 0:  # lương ngày mai: dùng chi tiêu P50 của toàn chân trời dự báo
+                days = {to_date(r["day"]): r.get("spend_p50_vnd") for r in rows if to_date(r["day"]) >= first}
+                expected = int(summ.get("horizon_days", self.s.horizon_days))
+            typical_spend[c] = Fraction(sum(int_of(v) for v in days.values()), expected) if expected > 0 and len(days) == expected and all(v is not None for v in days.values()) else None
         stale = any(self._is_stale(by_summary[c], today, now) for c in needed if c in by_summary)
         salary_on = _salary_lookup(user, user_jars, by_summary)
         payday_salary = {
@@ -398,7 +433,7 @@ class AffordabilityEngine:
 
         short_floor = self.s.affordability_short_p50_floor_vnd
         tight_floor = self.s.affordability_tight_p10_floor_vnd
-        runout_thr = MLParams().runout_balance_threshold_vnd
+        runout_thr = MLParams.from_extra(make_config(self.s, user_id, n_paths=self.s.n_paths_full).extra).runout_balance_threshold_vnd
         checks: list[dict[str, Any]] = []
         for j in candidates:
             code = j["code"]
@@ -423,6 +458,8 @@ class AffordabilityEngine:
                     runout_threshold_vnd=runout_thr,
                     runout_date_shown=summ.get("runout_date_shown") is not False,
                     payday_salary_vnd=payday_salary.get(code),
+                    typical_daily_spend_vnd=typical_spend.get(code),
+                    tight_days=self.s.affordability_tight_days,
                 )
             )
 
@@ -497,6 +534,7 @@ class AffordabilityEngine:
             thresholds=(short_floor, tight_floor, runout_thr),
             origin=today,
             payday_salary=payday_salary,
+            typical_spend=typical_spend,
         )
 
         card: dict[str, Any] = {
@@ -644,7 +682,7 @@ class AffordabilityEngine:
             else None
         )
         fees = self.ref.active_fees(product, today)
-        late = next((f for f in fees if f.condition_code == "overdue" and f.amount_vnd), None)
+        late = overdue_fee_rows(fees)
         try:
             if due is None:
                 raise YofinaError(ErrorCode.CREDIT_LIMIT_EXCEEDED, f"Bạn chưa có hạn mức {label}.")
@@ -652,10 +690,12 @@ class AffordabilityEngine:
                 principal_vnd=amount,
                 due_date=due,
                 existing_due_vnd=int_of(existing["amount_vnd"]) if existing else None,
+            existing_fee_vnd=int_of(existing["fee_vnd"]) if existing and existing.get("fee_vnd") is not None else None,
                 product_label=label,
                 line=line,
                 fee=self.ref.bnpl_monthly_fee(today),
-                late_fee=late,
+                late_fee=next((f for f in late if f.amount_vnd is not None and f.amount_vnd > 0), None),
+                late_fees=[f for f in late if f.amount_vnd is None],
             )
         except YofinaError as exc:
             if funding == "credit" or exc.code != ErrorCode.CREDIT_LIMIT_EXCEEDED:
@@ -761,6 +801,7 @@ class AffordabilityEngine:
         thresholds: tuple[int, int, int],
         origin: date,
         payday_salary: Mapping[str, int] | None = None,
+        typical_spend: Mapping[str, Fraction | None] | None = None,
     ) -> list[dict[str, Any]]:
         """Phương án tất định. Chỉ khi chưa "đủ" mới đưa phương án; mỗi phương án đã qua bộ luật, bị block thì loại."""
         if verdict == "ok":
@@ -863,6 +904,8 @@ class AffordabilityEngine:
                 runout_threshold_vnd=runout_thr,
                 runout_date_shown=summ.get("runout_date_shown") is not False,
                 payday_salary_vnd=(payday_salary or {}).get(base_jar),
+                typical_daily_spend_vnd=(typical_spend or {}).get(base_jar),
+                tight_days=self.s.affordability_tight_days,
             )
             deferred = jar_check(amount_vnd=amount, pay_date=payday, **common)  # type: ignore[arg-type]
             out.append(

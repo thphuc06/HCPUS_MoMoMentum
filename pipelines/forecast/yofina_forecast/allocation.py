@@ -642,6 +642,7 @@ class AllocationEngine:
             period_start=self._period_start(g).isoformat(),
             income_monthly_vnd=income,
             obligations_monthly_vnd=b.obligations_monthly_vnd,
+            buffer_target_vnd=b.buffer_target_vnd,
             lines=[AllocationLine.model_validate(x) for x in lines],
             unallocated_vnd=sol.unallocated_vnd,
             goals=[GoalProjection.model_validate(x) for x in goals],

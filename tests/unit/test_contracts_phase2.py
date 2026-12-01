@@ -164,6 +164,10 @@ MONEY_REFS = ("Vnd", "VndPositive", "VndSigned")
 def test_moi_truong_vnd_la_so_nguyen(path):
     for where, node in walk_properties(load_json(path)):
         node = node.get("items", node)  # mảng số tiền (ví dụ daily_spend_vnd): kiểm kiểu phần tử
+        if "anyOf" in node:
+            variants = [v for v in node["anyOf"] if v.get("type") != "null"]
+            assert len(variants) == 1 and len(node["anyOf"]) == 2
+            node = variants[0]
         ref = node.get("$ref", "")
         assert ref.rsplit("/", 1)[-1] in MONEY_REFS or node.get("type") == "integer", (
             f"{path.name}{where}"

@@ -343,3 +343,194 @@ def test_khong_ghi_gi_va_khong_dung_model():
     ok(eng, amount_vnd=250_000)
     assert mem.saves == saves  # dự báo còn tươi: chỉ đọc
     assert NOW.tzinfo is UTC and isinstance(NOW, datetime)
+
+
+def test_phi_tra_cham_tu_bieu_phi_hien_tren_the():
+    from dataclasses import replace
+    from decimal import Decimal
+
+    eng, _, _ = engine()
+    fee = eng.ref.bnpl_monthly_fee(APP_DATE)
+    tiers = [replace(fee, fee_type=f"late_{i}", amount_vnd=None, rate_percent=Decimal(rate),
+                     condition_code="overdue", condition_note=note)
+             for i, (rate, note) in enumerate([("5.25", "1–4 ngày"), ("21", "từ 15 ngày")])]
+    original = eng.ref.active_fees
+    eng.ref.active_fees = lambda product, day: original(product, day) + tiers
+    c = ok(eng, amount_vnd=250_000, funding_source="credit")["credit"]["cost"]
+    assert c["late_penalties"] == [{"condition_note": "1–4 ngày", "amount_vnd": 65625},
+                                    {"condition_note": "từ 15 ngày", "amount_vnd": 262500}]
+
+
+def test_phi_tre_co_dinh_co_ghi_chu_van_dung_truong_cu():
+    from dataclasses import replace
+    eng, _, _ = engine()
+    fee = eng.ref.bnpl_monthly_fee(APP_DATE)
+    fixed = replace(fee, fee_type="late_fixed", amount_vnd=50_000, condition_code="overdue", condition_note="sau hạn")
+    zero = replace(fixed, fee_type="late_zero", amount_vnd=0)
+    original = eng.ref.active_fees
+    eng.ref.active_fees = lambda product, day: original(product, day) + [zero, fixed]
+    c = ok(eng, amount_vnd=250_000, funding_source="credit")["credit"]["cost"]
+    assert c["late_penalty_vnd"] == 50_000
+    assert "late_penalties" not in c
+
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+
+import pytest
+
+from yofina_forecast.credit import compute_credit_cost
+
+
+@pytest.mark.parametrize(("rate", "expected"), [("5.25", 47250), ("10.5", 94500), ("15.75", 141750), ("21", 189000)])
+def test_credit_cost_applies_sourced_late_rate_to_due_amount(rate, expected):
+    result = compute_credit_cost(
+        principal_vnd=900_000, due_date=date(2026, 12, 5), existing_due_vnd=0,
+        product_label="Trả sau (mô phỏng)", line={"status": "active", "limit_vnd": 2_000_000, "outstanding_vnd": 0},
+        fee=None, late_fee=SimpleNamespace(amount_vnd=None, rate_percent=Decimal(rate)),
+    )
+    assert result["late_penalty_vnd"] == expected
+
+
+def test_credit_cost_returns_each_overdue_tier_for_card():
+    tiers = [SimpleNamespace(amount_vnd=None, rate_percent=Decimal(rate), condition_note=note)
+             for rate, note in [("5.25", "1–4 ngày"), ("21", "từ 15 ngày")]]
+    result = compute_credit_cost(
+        principal_vnd=900_000, due_date=date(2026, 12, 5), existing_due_vnd=0,
+        product_label="Trả sau (mô phỏng)", line={"status": "active", "limit_vnd": 2_000_000, "outstanding_vnd": 0},
+        fee=None, late_fees=tiers,
+    )
+    assert result["late_penalties"] == [
+        {"condition_note": "1–4 ngày", "amount_vnd": 47250},
+        {"condition_note": "từ 15 ngày", "amount_vnd": 189000},
+    ]
+
+
+def test_the_tra_sau_hien_chi_phi_quy_nam_tu_phi_ky_cu():
+    eng, _, _ = engine()
+    existing = next(o for o in eng.repo._obligations if o["kind"] == "bnpl")
+    existing["fee_vnd"] = 33_000
+    c = ok(eng, amount_vnd=1_200_000, funding_source="credit")["credit"]["cost"]
+    assert c["annual_cost"]["percent"] == 18
+    assert c["annual_cost"]["period_fee_vnd"] == 33_000
+    assert c["annual_cost"]["principal_vnd"] == 2_167_000
+
+
+def test_sat_khi_so_du_truoc_luong_duoi_so_ngay_chi_cau_hinh_va_bien_bang():
+    kw = dict(jar=JAR, balance_now_vnd=500_000, origin=APP_DATE, payday=PAYDAY,
+              runout_before=None, amount_vnd=100_000, pay_date=APP_DATE,
+              short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+              typical_daily_spend_vnd=100_000, tight_days=3)
+    rows = series([400_000] * 12 + [299_999, 1_299_999])
+    assert jar_check(series=rows, **kw)["status"] == "tight"
+    rows[-2] = (PAYDAY - timedelta(days=1), 400_000, 400_000, 400_000)
+    assert jar_check(series=rows, **kw)["status"] == "ok"
+    kw["tight_days"] = 4
+    assert jar_check(series=rows, **kw)["status"] == "tight"
+
+
+def test_hoan_chi_den_ngay_luong_khong_ap_nguong_truoc_luong():
+    kw = dict(jar=JAR, balance_now_vnd=500_000, series=series([400_000] * 13 + [1_300_000]),
+              origin=APP_DATE, payday=PAYDAY, runout_before=None, amount_vnd=100_000, pay_date=PAYDAY,
+              short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+              typical_daily_spend_vnd=100_000, tight_days=3)
+    assert jar_check(**kw)["status"] == "ok"
+
+
+def test_engine_dung_chi_tieu_du_bao_va_nguong_ngay_cau_hinh():
+    from dataclasses import replace
+    eng, _, _ = engine()
+    eng.s = replace(eng.s, affordability_tight_days=3)
+    eng.repo._user["monthly_salary_vnd"] = 0
+    original = eng.repo.forecast_series
+    def rows(user, jar):
+        return [{**r, "spend_p50_vnd": 100_000,
+                 "balance_p10_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p50_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p90_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000} for r in original(user, jar)]
+    eng.repo.forecast_series = rows
+    d = ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")
+    assert d["verdict"] == "tight"
+    eng.s = replace(eng.s, affordability_tight_days=2)
+    assert ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")["verdict"] == "ok"
+
+
+def test_card_ngay_can_dung_nguong_ml_cua_du_bao(monkeypatch):
+    from types import SimpleNamespace
+    import yofina_forecast.afford as afford_mod
+    eng, _, _ = engine()
+    original_series = eng.repo.forecast_series
+    def rows(user, jar):
+        rs = original_series(user, jar)
+        return [{**r, "balance_p10_vnd": 250_000 if i == 0 else 1_000_000,
+                 "balance_p50_vnd": 250_000 if i == 0 else 1_000_000,
+                 "balance_p90_vnd": 250_000 if i == 0 else 1_000_000}
+                for i, r in enumerate(rs)]
+    eng.repo.forecast_series = rows
+    original_summaries = eng.repo.forecast_summaries
+    eng.repo.forecast_summaries = lambda *a, **kw: [{**r, "runout_date_shown": True, "horizon_days": 30, "runout_date": PAYDAY - timedelta(days=1)} for r in original_summaries(*a, **kw)]
+    monkeypatch.setattr(afford_mod, "make_config", lambda *a, **kw: SimpleNamespace(extra={"ml": {"runout_balance_threshold_vnd": 200_000}}))
+    result = ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")
+    card = result["jar_checks"][0]
+    assert card["runout_date_after"] == (APP_DATE + timedelta(days=1)).isoformat()
+    from yofina_forecast.tool import ForecastReader, ReadSettings
+    reader = ForecastReader(eng.repo, ReadSettings(3600, "Asia/Ho_Chi_Minh"), clock=lambda: NOW)
+    timeline = reader.forecast_block(USER, "an_uong", trace_id="test1234", source_tool="forecast___get_forecast")
+    assert str(timeline.data.runout_date) == card["runout_date_before"]
+
+
+def test_so_du_am_truoc_luong_khong_duoc_xep_vang():
+    kw = dict(jar=JAR, balance_now_vnd=500_000, origin=APP_DATE, payday=PAYDAY,
+              runout_before=None, amount_vnd=100_000, pay_date=APP_DATE,
+              short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+              typical_daily_spend_vnd=100_000, tight_days=3)
+    rows = series([400_000] * 12 + [50_000, 1_050_000])
+    c = jar_check(series=rows, **kw)
+    assert c["status"] == "short" and c["shortfall_vnd"] == 50_000
+
+
+def test_thieu_so_chi_du_bao_giu_luat_p10_cu():
+    eng, _, _ = engine()
+    eng.repo._user["monthly_salary_vnd"] = 0
+    original = eng.repo.forecast_series
+    def rows(user, jar):
+        return [{**r, "spend_p50_vnd": None if i == 0 else 100_000,
+                 "balance_p10_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p50_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000,
+                 "balance_p90_vnd": 300_000 if r["day"] == PAYDAY - timedelta(days=1) else 1_000_000}
+                for i, r in enumerate(original(user, jar))]
+    eng.repo.forecast_series = rows
+    assert ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")["verdict"] == "ok"
+
+
+def test_chi_sau_luong_ngay_luong_khong_bien_vang_thanh_do():
+    rows = series([500_000] * 12 + [300_000, 950_000])
+    c = jar_check(jar=JAR, balance_now_vnd=500_000, series=rows, origin=APP_DATE, payday=PAYDAY,
+                  runout_before=None, amount_vnd=100_000, pay_date=APP_DATE, short_floor_vnd=0,
+                  tight_floor_vnd=0, runout_threshold_vnd=0, typical_daily_spend_vnd=100_000,
+                  tight_days=3)
+    assert c["status"] == "tight"
+
+
+def test_ngay_mai_luong_den_van_co_nguong_vang_tu_du_bao():
+    tomorrow = APP_DATE + timedelta(days=1)
+    c = jar_check(jar=JAR, balance_now_vnd=300_000, series=series([1_200_000, 1_100_000]),
+                  origin=APP_DATE, payday=tomorrow, runout_before=None, amount_vnd=100_000,
+                  pay_date=APP_DATE, short_floor_vnd=0, tight_floor_vnd=0, runout_threshold_vnd=0,
+                  typical_daily_spend_vnd=100_000, tight_days=3)
+    assert c["status"] == "tight"
+
+
+def test_engine_luong_ngay_mai_lay_chi_tieu_tu_chan_troi_du_bao():
+    eng, _, _ = engine()
+    eng.repo._user["monthly_salary_vnd"] = 0
+    original_summaries = eng.repo.forecast_summaries
+    eng.repo.forecast_summaries = lambda *a, **kw: [{**r, "payday_date": APP_DATE + timedelta(days=1)} for r in original_summaries(*a, **kw)]
+    original = eng.repo.forecast_series
+    def rows(user, jar):
+        return [{**r, "spend_p50_vnd": 100_000, "balance_p10_vnd": 1_000_000,
+                 "balance_p50_vnd": 1_000_000, "balance_p90_vnd": 1_000_000}
+                for r in original(user, jar)]
+    eng.repo.forecast_series = rows
+    assert ok(eng, amount_vnd=100_000, funding_source="jar", jar="an_uong")["verdict"] == "tight"

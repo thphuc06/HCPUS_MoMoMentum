@@ -139,7 +139,13 @@ def test_phase4_success(monkeypatch, intent, tool, target, block_fixture, llm_do
         else:
             assert "TEXT_MESSAGE_START" not in types(events)
     else:
-        assert [(call["task"], call["compact"]) for call in writer.calls] == [(intent, compact)]
+        (call,) = writer.calls
+        writer_compact = dict(call["compact"])
+        if intent == "roadmap":
+            # Lý do chọn nguồn chỉ được gửi writer, không lặp lại trong TOOL_CALL_RESULT của UI.
+            assert writer_compact.pop("funding_transfers")
+            assert "funding_transfers" not in compact
+        assert (call["task"], writer_compact) == (intent, compact)
         assert types(events).index("TOOL_CALL_RESULT") < types(events).index("TEXT_MESSAGE_START")
         prompt = build_writer_prompt(intent, writer.calls[0]["question"], compact)
         # "không khuyên đầu tư hay vay" nói một lần ở lời nhắc hệ thống của writer, áp cho mọi việc

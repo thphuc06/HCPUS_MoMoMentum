@@ -29,6 +29,8 @@ import sys
 from datetime import date
 from typing import Any
 
+import pytest
+
 from conftest import ANCHOR, REPO
 from ledger_fakes import gateway_context, http_event
 from pipeline_helpers import make_settings
@@ -89,12 +91,15 @@ class LocalLambda:
 class LocalAllocation:
     """`ForecastClient` của ledger: op `optimize_allocation` của Lambda forecast chạy trong tiến trình (LP thật). Giữ kết quả cuối."""
 
-    def __init__(self, pipeline: Pipeline) -> None:
+    def __init__(self, pipeline: Pipeline, *, legacy: bool = False) -> None:
         self.pipeline = pipeline
+        self.legacy = legacy
         self.last: dict[str, Any] | None = None
 
     def optimize_allocation(self, user_id: str, args: dict[str, Any]) -> dict[str, Any]:
         self.last = AllocationEngine(self.pipeline).optimize(user_id, dict(args))
+        if self.legacy and self.last["status"] == "OK":
+            return {**self.last, "data": {k: v for k, v in self.last["data"].items() if k != "buffer_target_vnd"}}
         return self.last
 
 
@@ -181,6 +186,35 @@ class Planner:
         }
 
 
+class BufferPriorityPlanner(Planner):
+    """Model giả chủ động thử nguồn dự phòng; chỉ đổi nguồn khi nhận phản hồi BR-65."""
+
+    @staticmethod
+    def outline(model_context: dict[str, Any]) -> dict[str, Any]:
+        draft = Planner.outline(model_context)
+        move = draft["phases"][0]["steps"][0]
+        source, target = "du_phong", "an_uong"
+        ref, field = "an_uong.proposed_increase", "proposed_increase"
+        context = model_context["context"]
+        reason = "Bù khoản chi thiết yếu trước kỳ lương."
+        feedback = model_context.get("feedback", [])
+        if any(issue["rule_id"] == "buffer_before_goal" for issue in feedback):
+            candidate = next(
+                row for row in context["buffer_priority"]["sources"]
+                if ref in context["first_phase_sources"][row["jar_code"]]["refs"]
+            )
+            source = candidate["jar_code"]
+            reason = (
+                f"Hũ {candidate['name']} còn {candidate['available_text']} khả dụng. "
+                "Ưu tiên giữ đệm trước mục tiêu."
+            )
+        move.update(
+            jar_code=source, to_jar_code=target, reason=reason,
+            amount_ref={"jar_code": target, "field": field},
+        )
+        return draft
+
+
 def _llm(planner: Planner) -> LlmGateway:
     class Usage:
         def consume(self, **_: Any) -> int:
@@ -190,33 +224,36 @@ def _llm(planner: Planner) -> LlmGateway:
     return LlmGateway(settings, config=Config({"YOFINA_REGION": "ap-southeast-1"}), client=planner, usage=Usage())
 
 
-def _tool(env, name: str, **args: Any) -> dict[str, Any]:
-    out = ledger_gateway({"user_id": USER, **args}, gateway_context(name), env.svc)
+def _tool(env, name: str, *, user: str = USER, **args: Any) -> dict[str, Any]:
+    out = ledger_gateway({"user_id": user, **args}, gateway_context(name), env.svc)
     assert out["status"] == "OK", out
     return out
 
 
-def _run_scene4(env) -> dict[str, Any]:
+def _run_scene4(
+    env, *, user: str = USER, planner: Planner | None = None, legacy: bool = False
+) -> dict[str, Any]:
     """Đặt lại ví demo, dự báo, nạp tệp cảnh 4, PELT xác nhận, rồi chạy job sinh lại từ sự kiện `behavior.changed`."""
     pipeline = Pipeline(ForecastRepo(env.db), make_settings(n_paths_full=600, n_paths_fast=400), None, clock=env.clock)
-    r = handle_http(http_event("POST", "/demo/reset", sub=USER, groups="persona-minh"), env.svc)
+    r = handle_http(http_event("POST", "/demo/reset", sub=user, groups="persona-minh"), env.svc)
     assert r["statusCode"] == 200, r
-    assert pipeline.run_user(USER, trigger="reset").status == "ok"
-    upload_scene4(env, USER)
+    assert pipeline.run_user(user, trigger="reset").status == "ok"
+    upload_scene4(env, user)
     events = FakeEvents()
     detector = Pipeline(
         ForecastRepo(env.db), make_settings(n_paths_full=600, n_paths_fast=400),
         ForecastEventPublisher("bus", events), clock=env.clock,
     )  # fmt: skip
-    assert change.detect_and_store(detector, USER, env.clock.now).confirmed == ["an_uong"]
-    assert pipeline.run_user(USER, trigger="event").status == "ok"
+    assert change.detect_and_store(detector, user, env.clock.now).confirmed == ["an_uong"]
+    assert pipeline.run_user(user, trigger="event").status == "ok"
     (entry,) = events.entries
     event = parse_event(
         {"detail-type": entry["DetailType"], "source": entry["Source"], "detail": json.loads(entry["Detail"])}
     )
-    balances = _tool(env, "ledger___get_jar_balances")["data"]["jars"]
-    obligations = _tool(env, "ledger___get_obligations")["data"]["obligations"]
-    allocation, planner = LocalAllocation(pipeline), Planner()
+    balances = _tool(env, "ledger___get_jar_balances", user=user)["data"]["jars"]
+    obligations = _tool(env, "ledger___get_obligations", user=user)["data"]["obligations"]
+    allocation = LocalAllocation(pipeline, legacy=legacy)
+    planner = planner or Planner()
     env.svc.forecast = allocation
     runner = RoadmapRunner(
         RoadmapRepo(env.db, 360),
@@ -229,7 +266,7 @@ def _run_scene4(env) -> dict[str, Any]:
         assert runner.process(event) == "done"
     finally:
         env.svc.forecast = None
-    roadmap = _tool(env, "planner___get_roadmap", which="latest")["data"]
+    roadmap = _tool(env, "planner___get_roadmap", which="latest", user=user)["data"]
     assert allocation.last is not None
     return {
         "roadmap": roadmap,
@@ -390,3 +427,54 @@ def test_canh_4_lo_trinh_sinh_lai_dung_nhan_ngay_va_so_tien(env, caplog):
     seen_an = seen["an_uong"]
     assert seen_an["recent_spend_unusually_high"] and seen_an["behavior_change_confirmed"]
     assert {"baseline_spend_text", "recent_spend_text", "high_since_text", "runout_date_text"} <= set(seen_an)
+
+
+@pytest.mark.parametrize("legacy", [True, False], ids=["forecast-cu", "forecast-co-dich-br64"])
+def test_canh_4_golden_giu_dem_truoc_muc_tieu(env, caplog, legacy):
+    """Cùng dữ liệu thật; đối chiếu đường tương thích với đường mới bằng một planner giả tất định."""
+    golden = REPO / "evals/golden/roadmap-buffer-priority-offline.jsonl"
+    oracle = json.loads(golden.read_text(encoding="utf-8"))
+    outcome = oracle["forecast_legacy" if legacy else "forecast_current"]
+    transfer, funding, expected_goal = (
+        oracle["expected_transfer"], oracle["expected_funding"], oracle["expected_goal"],
+    )
+    caplog.set_level("INFO", logger="yofina.agent.roadmap")
+    planner = BufferPriorityPlanner()
+    result = _run_scene4(env, user=f"sub-golden-buffer-{int(legacy)}", planner=planner, legacy=legacy)
+    roadmap, plan = result["roadmap"], result["plan"]
+    (move,) = [
+        step
+        for step in roadmap["phases"][0]["steps"]
+        if step["kind"] == "set_aside" and step.get("to_jar_code") == transfer["to_jar"]
+    ]
+    assert (move["jar_code"], move["amount_vnd"]) == (outcome["from_jar"], transfer["amount_vnd"])
+    (goal,) = [g for g in roadmap["goals"] if g["jar"].get("purpose") == expected_goal["purpose"]]
+    assert goal["target_date"] == expected_goal["target_date"] and goal["on_track"] is expected_goal["on_track"]
+    assert result["balances"]["du_phong"]["balance_vnd"] == funding["buffer_balance_vnd"]
+    assert plan["buffer_target_vnd"] == funding["buffer_target_vnd"]
+    assert len(planner.contexts) == outcome["repair_rounds"] + 1
+    draft, repair = planner.contexts
+    first_sources = draft["context"]["first_phase_sources"]
+    assert first_sources["giai_tri"]["max_text"] == funding["discretionary_available_text"]
+    assert first_sources[goal["jar"]["code"]]["max_text"] == funding["goal_available_text"]
+    rules = {item["rule_id"] for item in repair["feedback"]}
+    if legacy:
+        assert "buffer_priority" not in draft["context"]
+        assert oracle["forecast_current"]["repair_rule"] not in rules
+    else:
+        assert draft["context"]["buffer_priority"]["shortfall_vnd"] == funding["shortfall_vnd"]
+        assert outcome["repair_rule"] in rules
+        assert all(text in move["reason"] for text in outcome["reason_contains"])
+
+    totals = [
+        json.loads(record.getMessage())
+        for record in caplog.records
+        if record.name == "yofina.agent.roadmap" and '"roadmap_stage"' in record.getMessage()
+    ]
+    (total,) = [stage for stage in totals if stage["stage"] == "total"]
+    assert total["rounds"] == outcome["repair_rounds"]
+    print(
+        f"Cảnh 4 local_pg | planner giả | forecast_cu={legacy} | nguồn={move['jar_code']} "
+        f"| bù={move['amount_vnd']} | hạn Du lịch={goal['target_date']} kịp={goal['on_track']} "
+        f"| vòng sửa={total['rounds']} | tổng={total['ms']} ms"
+    )
