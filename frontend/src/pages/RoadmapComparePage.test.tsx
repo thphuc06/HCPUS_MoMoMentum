@@ -15,6 +15,30 @@ const path = `/roadmap/versions/${diff.data.to_version}/decision`
 describe('so với bản cũ', () => {
   afterEach(() => vi.unstubAllGlobals())
 
+  it('hiện lập luận của bản mới (to_version) ngay trên màn so sánh, mở được "Xem cách mình cân nhắc"', async () => {
+    const user = userEvent.setup()
+    const reasoning = proposed.data.reasoning!
+    const { calls } = mountApp(backend({ 'GET /roadmap/diff': diff, 'GET /roadmap': proposed }), '/roadmap/compare')
+    expect(await screen.findByTestId('reasoning-conclusion')).toHaveTextContent(reasoning.conclusion!.text)
+    await user.click(screen.getByRole('button', { name: 'Xem cách mình cân nhắc' }))
+    for (const step of reasoning.steps) expect(screen.getByText(step.seen)).toBeVisible()
+    expect(callsTo(calls, 'GET', '/roadmap').map(({ url }) => new URL(url).search)).toEqual([`?version=${diff.data.to_version}`])
+    // nút quyết định vẫn như cũ
+    expect(screen.getByRole('button', { name: 'Dùng bản mới' })).toBeEnabled()
+  })
+
+  it.each([
+    ['bản mới không có lập luận', () => { const b = structuredClone(proposed); delete b.data.reasoning; return b }],
+    ['đọc bản mới lỗi', () => json(500, { error: { code: 'INTERNAL' } })],
+  ])('%s: màn so sánh vẫn đủ, không có khối lời khuyên', async (_case, reply) => {
+    mountApp(backend({ 'GET /roadmap/diff': diff, 'GET /roadmap': reply() }), '/roadmap/compare')
+    expect(await screen.findByRole('heading', { name: 'So sánh lộ trình · Bản 2 → 3' })).toBeVisible()
+    expect(await screen.findByRole('button', { name: 'Dùng bản mới' })).toBeEnabled()
+    await new Promise((r) => setTimeout(r, 50))
+    expect(screen.queryByTestId('reasoning-conclusion')).toBeNull()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
   it('gửi adopt và hiển thị khối server trả về', async () => {
     const user = userEvent.setup()
     const block = { ...proposed, data: { ...proposed.data, status: 'active' as const } }

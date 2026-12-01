@@ -4,6 +4,7 @@ import { useApi } from '@/api/ApiProvider'
 import { useApiResource } from '@/api/resource'
 import type { RoadmapResponse, RoadmapVersionDecisionRequest } from '@/api/roadmapSchemas'
 import { ScreenHeader } from '@/components/ScreenHeader'
+import { ReasoningSettled } from '@/chat/ReasoningView'
 import { EmptyState, ErrorState, ListSkeleton } from '@/components/StateViews'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Roadmap } from '@/features/roadmap/Roadmap'
@@ -33,6 +34,12 @@ export function RoadmapComparePage() {
   })
   const missing = diff.error?.code === 'ROADMAP_NOT_FOUND'
   const data = missing ? null : diff.data?.data
+  // Lập luận của bản mới (#66): đọc đúng `to_version` của so sánh. Lỗi hoặc bản không có lập luận thì màn so sánh vẫn đủ, chỉ không
+  // có khối lời khuyên (không báo lỗi riêng: so sánh và nút quyết định mới là việc chính của màn).
+  const toVersion = data?.to_version
+  // chỉ gọi khi đã có so sánh (`enabled`), nên `toVersion` có giá trị
+  const target = useApiResource((api) => api.getRoadmap({ version: toVersion! }), [toVersion], toVersion !== undefined)
+  const reasoning = target.data?.data.reasoning
   const enabled = !!data?.can_adopt && diff.status === 'ready' && !diff.refreshing && !mutation.working
 
   const decide = (decision: RoadmapVersionDecisionRequest['decision'], reason?: string) => {
@@ -65,6 +72,7 @@ export function RoadmapComparePage() {
             {mutation.error && !asking && <ErrorState error={mutation.error} title="Chưa lưu được lựa chọn" />}
             {data && (
               <>
+                {reasoning && <ReasoningSettled data={reasoning} />}
                 <RoadmapDiff data={data} />
                 <div className="flex flex-wrap gap-2">
                   <Button type="button" size="sm" disabled={!enabled} onClick={() => decide('adopt')}>Dùng bản mới</Button>
