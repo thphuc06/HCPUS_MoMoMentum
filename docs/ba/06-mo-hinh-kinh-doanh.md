@@ -182,7 +182,7 @@ Cách đọc ví dụ này:
 2. **Năm đầu: M7.** Ví trả phí nền thấp (500 ₫), bên cho vay trả theo tài khoản trả sau (1.000 ₫), gói nâng cao tính theo chi phí cộng biên. Đạt K7 khi Analyst dùng model rẻ hơn.
 3. **Khi MoMo muốn sở hữu: M4.** Chuyển sang bản quyền năm, MoMo tự chạy với model của MoMo.
 
-**Câu cho slide:** "Mỗi bên trả theo phần lợi mình nhận: bên cho vay trả vì giảm nợ quá hạn, ví trả vì người dùng ở lại, người dùng chỉ trả khi muốn hỏi đáp chuyên sâu. Pilot bắt đầu bằng chia lợi ích: không có kết quả thì không thu."
+**Câu cho slide:** "Mỗi bên trả theo phần lợi mình nhận: bên cho vay trả vì giảm nợ quá hạn, ví trả vì người dùng ở lại, người dùng chỉ trả khi muốn hỏi đáp chuyên sâu. Pilot bắt đầu bằng chia lợi ích: không có kết quả thì không thu." **Đã thay 01/12:** pilot thu phí sàn 300 ₫/người cộng phần theo kết quả, câu slide mới ở [mục 3d](#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112).
 
 ### Đã chốt 26/11: lộ trình M2 → M7 → M4
 

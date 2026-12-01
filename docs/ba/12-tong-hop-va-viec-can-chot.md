@@ -71,6 +71,8 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 
 ### 2.1 Còn mở (cập nhật 01/12)
 
+> **Số công nghệ cho slide:** technical kiểm và ghi vào HANDOFF ở [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) (01/12).
+
 > **Chờ v40 (01/12):** #30, #52, #54, #47, #66 B. Technical chưa trả lời A6 (BR-31), D1, số SSM `salary_deviation_ask_percent`, quy tắc `small_one_off_max_vnd` ([#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67)).
 
 | ID | Câu hỏi | Đề xuất | Ai chốt | Gỡ việc gì |
