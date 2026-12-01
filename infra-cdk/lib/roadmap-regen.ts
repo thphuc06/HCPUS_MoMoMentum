@@ -285,7 +285,13 @@ export class RoadmapRegen extends Construct {
       new iam.PolicyStatement({
         sid: 'ReadConfig',
         actions: ['ssm:GetParameter', 'ssm:GetParametersByPath'],
-        resources: [ssmArn(`${p}/llm`), ssmArn(`${p}/llm/*`), ssmArn(`${p}/db_*`)],
+        resources: [
+          ssmArn(`${p}/llm`),
+          ssmArn(`${p}/llm/*`),
+          ssmArn(`${p}/db_*`),
+          // công tắc người tư vấn (#7): bản sinh lại xin lập luận như chat (#66), tắt cùng một khóa
+          ssmArn(`${p}/agent/reasoning_enabled`),
+        ],
       }),
     );
 

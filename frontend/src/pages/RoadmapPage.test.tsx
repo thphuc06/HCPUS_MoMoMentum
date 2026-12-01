@@ -72,6 +72,47 @@ describe('lộ trình thích ứng', () => {
     expect(step.getByText(executable.reason)).toBeVisible()
   })
 
+  it('hiện lập luận lưu kèm phiên bản: kết luận, bước cân nhắc mở ra được, căn cứ là luật', async () => {
+    const user = userEvent.setup()
+    const reasoning = v3.data.reasoning!
+    mountApp(backend({ 'GET /roadmap': v3, 'GET /roadmap/versions': versions }), '/roadmap')
+    const shown = within((await screen.findByRole('heading', { name: 'Lộ trình · Phiên bản 3' })).closest('[data-block="roadmap"]') as HTMLElement)
+    expect(shown.getByTestId('reasoning-conclusion')).toHaveTextContent(reasoning.conclusion!.text)
+    const panel = () => shown.getByText(reasoning.steps[0]!.seen).closest('[data-disclosure-panel]')
+    expect(panel()).toHaveAttribute('data-disclosure-panel', 'closed')
+    await user.click(shown.getByText('Xem cách mình cân nhắc'))
+    expect(panel()).toHaveAttribute('data-disclosure-panel', 'open')
+    for (const step of reasoning.steps) expect(shown.getByText(step.seen)).toBeVisible()
+    expect(shown.getAllByTestId('reasoning-basis')[1]).toHaveTextContent('Căn cứ: Các khoản đến hạn · Nghĩa vụ trước')
+  })
+
+  it('phiên bản không có lập luận (bản cũ) thì không hiện khối lời khuyên', async () => {
+    const block = structuredClone(v3)
+    delete block.data.reasoning
+    mountApp(backend({ 'GET /roadmap': block, 'GET /roadmap/versions': versions }), '/roadmap')
+    const shown = within((await screen.findByRole('heading', { name: 'Lộ trình · Phiên bản 3' })).closest('[data-block="roadmap"]') as HTMLElement)
+    expect(shown.queryByTestId('reasoning-conclusion')).toBeNull()
+    expect(shown.queryByText('Xem cách mình cân nhắc')).toBeNull()
+  })
+
+  it('"Vì sao" của bước ghi các luật server đã kiểm, bằng tên chứ không bằng mã', async () => {
+    const user = userEvent.setup()
+    const target = v3.data.phases.flatMap((phase) => phase.steps).find((step) => step.step_id === 'bu_an_uong')!
+    expect(target.checked_rules).toEqual(['obligations_first', 'no_borrow_to_spend'])
+    mountApp(backend({ 'GET /roadmap': v3, 'GET /roadmap/versions': versions }), '/roadmap')
+    const card = await stepCard(target.title)
+    await user.click(card.getByText('Vì sao'))
+    expect(card.getByTestId('step-checked-rules')).toHaveTextContent('Đã kiểm: Nghĩa vụ trước · Không khuyên vay để tiêu')
+    expect(card.queryByText(/obligations_first|no_borrow_to_spend/)).toBeNull()
+  })
+
+  it('khối lộ trình trong chat không lặp lại lập luận (lượt chat đã có khối reasoning riêng)', async () => {
+    render(<Providers api={fakeApi()}><BlockRenderer raw={v3} blockId={v3.id} /></Providers>)
+    expect(await screen.findByRole('heading', { name: 'Lộ trình · Phiên bản 3' })).toBeVisible()
+    expect(screen.queryByTestId('reasoning-conclusion')).toBeNull()
+    expect(screen.queryByText('Xem cách mình cân nhắc')).toBeNull()
+  })
+
   it.each([
     ['2026-12-09T17:30:00Z', '21/11'], // 00:30 ngày 10/12 giờ Việt Nam
     ['2026-12-09T16:59:00Z', '20/11'], // 23:59 ngày 09/12 giờ Việt Nam

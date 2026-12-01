@@ -175,6 +175,8 @@ class FakeBedrock:
         self.bad_kind_first = False
         self.only_ungrounded = False
         self.nudge_spec = None
+        #: lập luận model trả kèm bản phác thảo khi lượt xin người tư vấn (`reasoning`, `conclusion` của AdvisedSketch)
+        self.advice = None
 
     def converse(self, **kwargs):
         self.prompts.append(json.loads(kwargs["messages"][0]["content"][0]["text"]))
@@ -219,6 +221,7 @@ class FakeBedrock:
                                     "phases": [
                                         {"phase_id": "on_dinh", "title": "Ổn định", "steps": steps}
                                     ],
+                                    **(self.advice or {}),
                                 },
                             },
                         }
@@ -312,6 +315,55 @@ def test_requested_job_runs_and_finishes_with_saved_version(pipeline):
         "alternative_id": "lui_han",
         "note": "Ưu tiên quỹ dự phòng",
     }
+
+
+_REGEN_ADVICE = {
+    "reasoning": [
+        {
+            "seen": "Hũ Giải trí còn dư so với mức chi gần đây.",
+            "why": "Chi tùy ý là khoản bớt được trước tiên.",
+            "effect": "Bước đầu lấy từ Giải trí để bù quỹ dự phòng.",
+            "basis": ["tool:get_jar_balances"],
+        },
+        {
+            "seen": "Bạn hay chi dồn trong tuần đầu sau ngày lương.",
+            "why": "Tiền để dành dễ bị tiêu trước khi kịp chuyển.",
+            "effect": "Bước để dành đặt ngay sau kỳ lương.",
+            "basis": ["tool:get_behavior_profile"],
+        },
+    ],
+    "conclusion": {"text": "Bắt đầu từ bước bù quỹ dự phòng.", "step_id": "bu_du_phong", "personal": ["behavior"]},
+}
+
+
+def test_job_sinh_lai_xin_lap_luan_va_luu_kem_ban_nhap(pipeline):
+    """#66 C1: bản sinh lại (cảnh 4) có người tư vấn như lượt chat: đọc hồ sơ thói quen, xin lập luận trong CHÍNH lời gọi planner,
+    lập luận đã kiểm đi kèm bản nháp vào save_roadmap. Một lời gọi planner, không thêm lượt."""
+    handle, _, tools, model, event = pipeline
+    model.advice = _REGEN_ADVICE
+    envelope = event("behavior.changed", "confirmed")
+    assert handle(envelope, None) == {"status": "done"}
+
+    assert len(model.prompts) == 1 and "can_cu" in model.prompts[0]
+    assert tools.arguments("forecast", "get_behavior_profile")
+    (draft,) = tools.arguments("planner", "save_roadmap")
+    reasoning = draft["reasoning"]
+    assert reasoning["context"] == "roadmap" and reasoning["complete"] is True
+    assert [s["seen"] for s in reasoning["steps"]] == [s["seen"] for s in _REGEN_ADVICE["reasoning"]]
+    assert reasoning["conclusion"] == {"text": "Bắt đầu từ bước bù quỹ dự phòng.", "step_id": "bu_du_phong", "personal": ["behavior"]}
+
+
+def test_doc_ho_so_thoi_quen_loi_thi_job_van_xong_khong_co_buoc_dua_vao_no(pipeline):
+    """Hồ sơ thói quen chỉ để cá nhân hóa lập luận: lỗi thì job vẫn xong như cũ, bước và kết luận dựa vào thói quen bị bỏ."""
+    handle, _, tools, model, event = pipeline
+    model.advice = _REGEN_ADVICE
+    tools.overrides["get_behavior_profile"] = "error"
+    assert handle(event("behavior.changed", "confirmed"), None) == {"status": "done"}
+
+    (draft,) = tools.arguments("planner", "save_roadmap")
+    steps = draft.get("reasoning", {}).get("steps", [])
+    assert [s["basis"][0]["ref"] for s in steps] == ["get_jar_balances"]
+    assert "conclusion" not in draft.get("reasoning", {})
 
 
 def test_explicit_base_version_reads_exact_version(pipeline):

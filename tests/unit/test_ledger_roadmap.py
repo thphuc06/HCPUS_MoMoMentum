@@ -1187,6 +1187,49 @@ def test_save_roadmap_ban_dau_tien_active_va_dien_cac_truong_he_thong(ops):
     )
 
 
+def _reasoning(step_id: str) -> dict[str, Any]:
+    return {
+        "context": "roadmap",
+        "complete": True,
+        "steps": [
+            {
+                "step_id": "s1",
+                "seen": "Khoản Trả sau đến hạn trùng kỳ lương.",
+                "why": "Nghĩa vụ đến hạn phải giữ trước.",
+                "effect": "Giữ sẵn tiền cho hũ Nghĩa vụ ở giai đoạn đầu.",
+                "basis": [{"kind": "tool", "ref": "get_obligations", "label": "Các khoản đến hạn"}],
+            }
+        ],
+        "conclusion": {"text": "Bắt đầu từ bước giữ sẵn tiền nghĩa vụ.", "step_id": step_id},
+    }
+
+
+def test_save_roadmap_luu_lap_luan_kem_phien_ban_va_doc_lai_dung_nguyen(ops):
+    """Lập luận agent đã kiểm (#66) lưu trong cột plan và trả lại nguyên ở cả save_roadmap lẫn get_roadmap; vắng thì không có."""
+    seed(ops)
+    first = ok_args()["phases"][0]["steps"][0]["step_id"]
+    out = ops.save_roadmap_result(U, trace_id="t" * 8, **ok_args(reasoning=_reasoning(first)))
+    assert out["data"]["reasoning"] == _reasoning(first)
+    assert ops.repo.rows[-1]["plan"]["reasoning"] == _reasoning(first)
+    again = ops.get_roadmap_result(U, version=out["data"]["version"])
+    assert again["data"]["reasoning"] == _reasoning(first)
+    plain = ops.save_roadmap_result(U, trace_id="t" * 8, **ok_args(based_on_version=2, reasoning=None))
+    assert "reasoning" not in plain["data"]
+    with pytest.raises(YofinaError) as e:  # kết luận trỏ bước không có trong bản nháp
+        ops.save_roadmap_result(U, trace_id="t" * 8, **ok_args(reasoning=_reasoning("khong_co_buoc_nay")))
+    assert e.value.code == ErrorCode.ROADMAP_INVALID
+
+
+def test_sua_buoc_bo_lap_luan_cu_vi_so_da_doi(ops):
+    """Người dùng tự sửa một bước: số trong lập luận cũ không còn đúng với bản mới, nên bản `step_edited` không mang lập luận."""
+    repo = seed(ops)
+    repo.rows[-1]["plan"]["reasoning"] = _reasoning("bu_an_uong")
+    block = ops.edit_step_response(
+        U, step_id="bu_an_uong", version=2, amount_vnd=120_000, due_date=None, trace_id="t" * 8
+    )
+    assert "reasoning" not in block["data"] and "reasoning" not in repo.rows[-1]["plan"]
+
+
 def test_save_roadmap_ban_sau_la_cho_chon_va_cac_tu_choi(ops):
     repo = seed(ops)
     out = ops.save_roadmap_result(U, trace_id="t" * 8, **ok_args())

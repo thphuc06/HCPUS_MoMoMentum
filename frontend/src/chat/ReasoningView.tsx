@@ -75,32 +75,49 @@ export function ReasoningView({ block, blockId }: BlockViewProps<ReasoningBlock>
   const animate = useEntranceMotion(`reasoning:${blockId}`)
   const { shown, settled } = useReveal(d.steps.length, d.complete, animate)
   const done = d.complete && settled
-  const conclusion = d.conclusion
-  const personal = (conclusion?.personal ?? []).map((p) => PERSONAL_TEXT[p])
 
   return (
-    <div aria-live="polite" data-block="reasoning" data-context={d.context} data-state={done ? (conclusion ? 'concluded' : 'done') : 'thinking'}>
-      {done && conclusion ? (
-        <section aria-label="Lời khuyên của Yofina" className="rounded-card bg-tint p-4">
-          <p className="flex gap-2.5 text-body font-semibold text-ink" data-testid="reasoning-conclusion">
-            <Lightbulb aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-text" />
-            <span>{conclusion.text}</span>
-          </p>
-          {personal.length > 0 && <p className="mt-1 pl-7.5 text-note text-ink-2">Có tính tới {personal.join(' và ')}.</p>}
-          {d.steps.length > 0 && (
-            <Disclosure label="Xem cách mình cân nhắc" className="mt-1 pl-6" panelClassName="pt-2 pb-1">
-              <StepList steps={d.steps} fade={false} />
-            </Disclosure>
-          )}
-        </section>
+    <div aria-live="polite" data-block="reasoning" data-context={d.context} data-state={done ? (d.conclusion ? 'concluded' : 'done') : 'thinking'}>
+      {done ? (
+        <ReasoningSettled data={d} />
       ) : (
         <section aria-label="Cách Yofina cân nhắc" className="rounded-card bg-surface-2 p-4">
-          <h3 className="text-small font-semibold text-ink-2">{done ? 'Mình đã cân nhắc' : 'Mình đang cân nhắc'}</h3>
+          <h3 className="text-small font-semibold text-ink-2">Mình đang cân nhắc</h3>
           <div className="mt-2">
             <StepList steps={d.steps.slice(0, shown)} fade={animate} />
           </div>
         </section>
       )}
     </div>
+  )
+}
+
+/**
+ * Lập luận ĐÃ XONG, không chuyển động: câu kết luận cùng mục "Xem cách mình cân nhắc", hoặc danh sách bước khi không có kết luận.
+ * Dùng cho bản cuối của khối trong chat và cho lập luận lưu kèm phiên bản lộ trình (màn Lộ trình, #66).
+ */
+export function ReasoningSettled({ data }: { data: ReasoningBlock['data'] }) {
+  const conclusion = data.conclusion
+  const personal = (conclusion?.personal ?? []).map((p) => PERSONAL_TEXT[p])
+  return conclusion ? (
+    <section aria-label="Lời khuyên của Yofina" className="rounded-card bg-tint p-4">
+      <p className="flex gap-2.5 text-body font-semibold text-ink" data-testid="reasoning-conclusion">
+        <Lightbulb aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-text" />
+        <span>{conclusion.text}</span>
+      </p>
+      {personal.length > 0 && <p className="mt-1 pl-7.5 text-note text-ink-2">Có tính tới {personal.join(' và ')}.</p>}
+      {data.steps.length > 0 && (
+        <Disclosure label="Xem cách mình cân nhắc" className="mt-1 pl-6" panelClassName="pt-2 pb-1">
+          <StepList steps={data.steps} fade={false} />
+        </Disclosure>
+      )}
+    </section>
+  ) : (
+    <section aria-label="Cách Yofina cân nhắc" className="rounded-card bg-surface-2 p-4">
+      <h3 className="text-small font-semibold text-ink-2">Mình đã cân nhắc</h3>
+      <div className="mt-2">
+        <StepList steps={data.steps} fade={false} />
+      </div>
+    </section>
   )
 }

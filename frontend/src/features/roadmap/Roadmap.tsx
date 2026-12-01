@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from 'react'
 import { StatusChip } from '@/components/StatusChip'
 import { Button } from '@/components/ui/button'
 import { Disclosure } from '@/components/ui/Disclosure'
+import { ReasoningSettled } from '@/chat/ReasoningView'
 import type { RoadmapAlternative, RoadmapData } from '@/contracts/blocks'
 import { useJarNames } from '@/features/common/useJarLookup'
 import { RoadmapStep, STEP_STATUS, type StepActions } from './RoadmapStep'
@@ -33,9 +34,11 @@ type Props = StepActions & {
   onAlternative?: (option: RoadmapAlternative) => void
   /** Phần cuối khối (ví dụ lối sang trang Lộ trình khi khối hiện trong chat). */
   footer?: ReactNode
+  /** Hiện lập luận lưu kèm phiên bản (mặc định có). Trong chat tắt: lượt đó đã phát khối `reasoning` riêng. */
+  showReasoning?: boolean
 }
 
-export function Roadmap({ data, onAlternative, footer, ...actions }: Props) {
+export function Roadmap({ data, onAlternative, footer, showReasoning = true, ...actions }: Props) {
   const version = VERSION_STATUS[data.status]
   const feasibility = FEASIBILITY[data.feasibility]
   // Bước chỉ mang mã hũ: tên lấy từ mục tiêu của khối, còn lại từ danh sách hũ của người dùng (Tổng quan).
@@ -71,6 +74,9 @@ export function Roadmap({ data, onAlternative, footer, ...actions }: Props) {
             </dl>
           )}
         </Disclosure>
+        {/* Lập luận của planner lưu kèm phiên bản (#66): chữ của agent đã qua kiểm số và căn cứ. Trong chat đã có khối `reasoning`
+            riêng nên không hiện lại (`showReasoning`). */}
+        {showReasoning && data.reasoning && <ReasoningSettled data={data.reasoning} />}
         <ul aria-label="Số bước theo trạng thái" className="flex flex-wrap gap-x-3 gap-y-1 text-note text-ink-2">
           {(['pending', 'accepted', 'rejected'] as const).map((status) => (
             <li key={status}>{STEP_STATUS[status].label} <strong className="num text-ink">{data.counts[status]}</strong></li>

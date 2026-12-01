@@ -347,6 +347,43 @@ def test_lo_trinh_bat_bien():
     rejected("roadmap.minh_v3_proposed", (["data", "goals", 0, "shortfall_vnd"], 100000))  # kịp hạn thì không thiếu
 
 
+# --- lập luận của planner lưu kèm phiên bản (#66, C1): cùng khối `ReasoningData` của chat, chỉ của lộ trình, đã xong ---------
+def test_lo_trinh_mang_lap_luan_cua_planner_kem_phien_ban():
+    d = block("roadmap.minh_v3_proposed")["data"]
+    r = d["reasoning"]
+    assert r["context"] == "roadmap" and r["complete"] is True and r["steps"]
+    step_ids = {s["step_id"] for p in d["phases"] for s in p["steps"]}
+    assert r["conclusion"]["step_id"] in step_ids
+    assert "reasoning" not in block("roadmap.active_edited")["data"]  # bản do người dùng tự sửa không mang lập luận
+    rejected("roadmap.minh_v3_proposed", (["data", "reasoning", "context"], "what_if"))
+    rejected("roadmap.minh_v3_proposed", (["data", "reasoning", "complete"], False))
+    rejected("roadmap.minh_v3_proposed", (["data", "reasoning", "conclusion", "step_id"], "khong_co_buoc_nay"))
+    rejected("roadmap.minh_v3_proposed", (["data", "reasoning", "conclusion", "option_id"], "hoan"))
+
+
+def test_ban_nhap_luu_lo_trinh_nhan_lap_luan_cung_bat_bien():
+    d = block("roadmap.minh_v3_proposed")["data"]
+    draft = {
+        "reason_code": "behavior_changed",
+        "based_on_version": 2,
+        "behavior_flag_id": d["reason"]["behavior_flag_id"],
+        "feasibility": d["feasibility"],
+        "goals": d["goals"],
+        "phases": [{**p, "steps": [{k: v for k, v in s.items() if k not in ("status", "checked_rules")} for s in p["steps"]]} for p in d["phases"]],
+        "alternatives": d["alternatives"],
+    }
+    assert roadmap.RoadmapDraft.model_validate(draft).reasoning is None  # vắng: như trước
+    ok = roadmap.RoadmapDraft.model_validate({**draft, "reasoning": d["reasoning"]})
+    assert ok.reasoning is not None and ok.reasoning.conclusion is not None
+    for bad in (
+        {**d["reasoning"], "context": "what_if"},
+        {**d["reasoning"], "complete": False},
+        {**d["reasoning"], "conclusion": {"text": "Bắt đầu từ bước khác.", "step_id": "khong_co_buoc_nay"}},
+    ):
+        with pytest.raises(ValidationError):
+            roadmap.RoadmapDraft.model_validate({**draft, "reasoning": bad})
+
+
 def test_noi_thang_khi_muc_tieu_khong_kha_thi_dung_hai_lua_chon():
     d = block("roadmap.infeasible_two_options")["data"]
     assert d["feasibility"] == "infeasible" and len(d["alternatives"]) == 2
@@ -542,6 +579,10 @@ def test_save_roadmap_khop_model_roadmap_draft():
     assert set(step["properties"]) == set(roadmap.RoadmapDraftStep.model_fields)
     assert set(props["goals"]["items"]["properties"]) == set(b.GoalProjection.model_fields)
     assert set(props["alternatives"]["items"]["properties"]) == set(b.RoadmapAlternative.model_fields)
+    reasoning = props["reasoning"]
+    assert set(reasoning["properties"]) == set(b.ReasoningData.model_fields)
+    assert set(reasoning["properties"]["steps"]["items"]["properties"]) == set(b.ReasoningStep.model_fields)
+    assert set(reasoning["properties"]["conclusion"]["properties"]) == set(b.ReasoningConclusion.model_fields) - {"option_id"}
     assert set(step["properties"]["action"]["properties"]) == {"tool", "params"}
     # bản nháp là phần của lộ trình đã lưu: bỏ status, decided_at, edited thì khối hợp lệ thành bản nháp hợp lệ
     saved = block("roadmap.minh_v3_proposed")["data"]

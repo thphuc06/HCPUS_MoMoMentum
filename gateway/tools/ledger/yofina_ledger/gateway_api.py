@@ -94,6 +94,7 @@ _ARG_KEYS: dict[str, tuple[str, ...]] = {
         "goals",
         "phases",
         "alternatives",
+        "reasoning",
     ),
     "get_roadmap": ("version", "which"),
     "get_trace": ("trace_id",),
