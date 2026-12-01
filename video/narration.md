@@ -1,4 +1,4 @@
-# Lời dẫn video demo (bản 3: đã duyệt 27/11, sửa theo lượt quay thật, xem `public/rec/REPORT.md`)
+# Lời dẫn video demo (bản 4: sửa 01/12 cho lượt quay lại cả 8 cảnh trên Runtime v41; bản 3 duyệt 27/11, xem `public/rec/REPORT.md`)
 
 Giọng: Amazon Polly, engine `generative`, voice `Tiffany` (en-US), Region `ap-southeast-1`. Mỗi câu một tệp âm thanh; độ dài cảnh theo độ dài lời.
 Phụ đề tiếng Anh in vào hình theo từng câu. Sản phẩm trả sau gọi chung là "buy now, pay later" (không dùng tên sản phẩm thật).
@@ -47,7 +47,8 @@ He decides whether to adopt it.
 Then, two weeks of eating out. Minh uploads his bank statement.
 [Thirty-two] transactions land in the food jar, confirmed in one tap.
 Yofina detects a real change in his spending, and proposes a new version of his plan on its own.
-He compares it with the old one, and sees why each step changed.
+> Sửa 01/12 (#66 C1): màn So với bản cũ có câu kết luận và "Xem cách mình cân nhắc" của bản mới; quay mở mục này 3–4 s. Hũ nguồn của bước bù khác nhau giữa các lần chạy (v40: Giải trí, v41: Đi lại): lời dẫn không nêu tên hũ nguồn.
+He compares it with the old one, and sees how Yofina weighed it, backed by his own numbers and the rules it checked.
 Ask it which stock to buy, and it politely says no. That's outside its lane.
 
 ## 7 · Ảnh chứng từ và che thông tin cá nhân — F6 (~15 s)
@@ -55,7 +56,8 @@ He can also snap a receipt.
 Before anything is saved, personal details like the payee's name are masked.
 
 ## 8 · Minh bạch và nhịp đêm (~12 s)
-Every answer can be explained, down to each rule checked and each model call.
+> Sửa 01/12: bỏ đoạn "Vì sao · Luật đã kiểm", chỉ quay "Chi tiết kỹ thuật · Lượt gọi mô hình" (lý do của model đã ở cảnh 6).
+Every answer is traceable, down to each model call.
 And every night at two a.m., forecasts refresh for everyone, automatically.
 
 ## 9 · Sơ đồ hệ thống (dựng, ~24 s)

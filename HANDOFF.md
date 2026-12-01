@@ -2,7 +2,7 @@
 
 > **Quy ước**: cuối mỗi phiên **ghi đè** phần trạng thái, giữ file khoảng 100 dòng. Lịch sử (số đo từng lượt, việc đã làm) chỉ ghi vào [docs/ai-log/](docs/ai-log/README.md), không chép thêm mục theo ngày vào đây. Bản dài trước khi cắt (28/11): `git show bf52cae:HANDOFF.md`.
 
-Cập nhật **01/12 chiều** (bộ chấm eval sửa ở PR #73, đóng 12 issue; chưa deploy gì mới). Runtime **v40** đang phục vụ qua endpoint DEFAULT (READY 11:58 +07), gói `agent-7bd3597852c5.zip`, từ PR #70 `13f38bb`, `main` `0e5cce2`. Amplify **job 33**, migration tới **0059** (seed phí `seed_fee_schedules_6229f51b`), Aurora **min 0**. v40 gồm #52 (phí trả chậm Trả sau bốn bậc), #54 (chi phí quy năm), #30 (dải vàng C-02), #66 B (đệm trước mục tiêu), #45 (mô tả Guardrail). **Không gồm #47.** Quay lui nếu cần: Runtime v39 `agent-13545c29bc79.zip`, Amplify job 32, snapshot `yofina-db-pre-v40-20261201`.
+Cập nhật **01/12 tối**. Runtime **v41** đang phục vụ qua endpoint DEFAULT (READY 21:17 +07), gói `agent-3e75bcb6076d.zip`, từ PR #75 (`main` `25ce89e`): #66 C1, lập luận của planner lưu kèm phiên bản lộ trình. YofinaTools cập nhật cùng lượt (Lambda ledger, Lambda sinh lại, quyền đọc SSM `/yofina/agent/reasoning_enabled`). Amplify **job 34**, migration tới **0059**, Aurora **min 0**. v40 trước đó gồm #52, #54, #30, #66 B, #45; **không gồm #47.** Quay lui nếu cần: lùi ledger trước (zip build từ `6b46370`, deploy YofinaTools), rồi mới lùi Runtime về v40 `agent-7bd3597852c5.zip` (Runtime v40 từ chối lộ trình có `reasoning`), Amplify job 33; snapshot `yofina-db-pre-v40-20261201`.
 
 > **Golden v40 (01/12, đủ G3, G4; khoảng 1,6 USD)**: G3 36/38, G4 14/16 (v39 chọn lọc 35/38, 13/14). Đối kháng phase 4 11/12, 0 bước vi phạm. Router 23/23 ý định. Ca trượt: lỗi bộ chấm (`scenario_kind`, numeric_grounding với số từ `get_obligations`/`optimize_allocation`), lùi an toàn `roadmap-buffer-goal`, và `whatif-recurring` mới trượt (planner điền `date_spec` `start_of` kèm `day`, mã không đổi so với v39: dao động model). Chi tiết: [eval-report.md](docs/research/eval-report.md).
 
@@ -10,7 +10,7 @@ Cập nhật **01/12 chiều** (bộ chấm eval sửa ở PR #73, đóng 12 iss
 
 - **Cảnh 2**: what-if thiếu **1.167.673 ₫** (thẻ kiểm tra trước khi chi: 1.167.112 ₫, lệch 561 ₫ giữa hai engine). Chi phí quy năm **18%/năm**, phí kỳ 33.000 ₫. Phí trễ trên 2.200.000 ₫: 115.500 / 231.000 / 346.500 / 462.000 ₫. Phương án chuyển bù 440.000 ₫ từ Dự phòng sang Giải trí.
 - **Cảnh 3** (ví sạch): điểm **29 → 12**, trụ **26 ngày** (Dự phòng 13), thiếu 11.122.762 ₫. Làm sau cảnh 4 thì số khác (28 → 11, 21 ngày).
-- **Cảnh 4** (#66 B): bản đề xuất v3 "2 giai đoạn, 4 bước, kịp hạn", bước làm ngay **362.000 ₫ từ Giải trí** sang Ăn uống (không dùng Dự phòng), Du lịch kịp **01/04/2027**. **BA phải đổi lời dẫn cảnh 4** (lời cũ nói bù từ Dự phòng). Lý do bước đã lưu chưa nêu thứ tự ưu tiên nguồn; chủ dự án xem "Vì sao" trên thẻ app.
+- **Cảnh 4** (#66, đo lại trên v41): nạp sao kê, sau 49 s có bản đề xuất v3 "3 giai đoạn, 5 bước, kịp hạn", **kèm lập luận** (3 bước; một bước dựa vào hồ sơ thói quen). Bước làm ngay **362.000 ₫** sang Ăn uống, không dùng Dự phòng, nhưng **hũ nguồn đổi giữa các lần chạy** (v40: Giải trí, v41: Đi lại). Lời dẫn không nêu tên hũ nguồn.
 
 ## Số cho slide (#71, đo 01/12 chiều trên Runtime v40; ⏳ là số chờ RC 02/12)
 
@@ -38,7 +38,10 @@ Cập nhật **01/12 chiều** (bộ chấm eval sửa ở PR #73, đóng 12 iss
 - **#47 ngoài v40**: cổng planner thật không đạt (`buffer_to_jars` sau lọc rỗng; log tìm `input.sketch` nên thiếu giá trị thô). Giảm thiểu: **xóa bộ nhớ tài khoản giám khảo mỗi sáng** tới chung kết.
 - **Mô tả Guardrail có chuỗi `?`** (`infra-cdk/lib/guardrail.ts`, #45): cố ý khớp bản CloudFormation đang lưu để không thay `GuardrailVersion`. Sau 03/12 tìm gốc lỗi mã hóa (bản template lưu có `?` ở mọi ký tự tiếng Việt: Gateway target, Memory, biến ledger).
 - Chat "Lộ trình đề xuất mới bù Ăn uống bằng tiền từ đâu, vì sao chọn nguồn đó?" bị router xếp ngoài phạm vi; "Xem lộ trình đề xuất mới" hiện bản đang dùng chứ không phải bản đề xuất. Router không đổi ở v40, chưa mở issue.
-- Video demo: MP4 v4 ở Drive, mã ở [video/](video/README.md). Cảnh 4 đổi nguồn bù nên phải render lại lần cuối; QR tự đăng nhập `giamkhao2` dùng mật khẩu hiện tại (đổi theo #35 thì tạo lại `video/login.local.json` theo [video/README.md](video/README.md) rồi render).
+- Video demo: MP4 v4 ở Drive, mã ở [video/](video/README.md). **Quay lại cả 8 cảnh app** trên v41 (máy có clip và script quay; máy của Kiro không có `video/public/rec/` và nhạc). Lời dẫn đã sửa cảnh 6 và cảnh 8 ([narration.md](video/narration.md)). QR tự đăng nhập `giamkhao2` dùng mật khẩu hiện tại (đổi theo #35 thì tạo lại `video/login.local.json` theo [video/README.md](video/README.md) rồi render).
+- Màn Lộ trình mở **bản đang dùng**: bản đề xuất có lập luận thì xem qua "Có phiên bản mới" (màn So với bản cũ, có kết luận và "Xem cách mình cân nhắc" từ PR sau #75) hoặc bấm "Phiên bản 3" trong danh sách. Bản lưu trước v41 không có lập luận.
+- Nạp CSV ngay sau `seed_demo` có lần mất job (worker báo `job_state_changed`, `GET /ingest/jobs/{id}` 404); chờ khoảng 20 s sau khi đặt lại rồi mới nạp.
+- Lập luận có thể nhắc một bước không có trong bản lưu (gặp 1 lần trên `giamkhao2`: "đặt nhắc xem lại trước hạn"). Bộ kiểm nhất quán chưa bắt; chữ của model, chưa mở issue.
 
 ## Hạn
 
@@ -46,10 +49,10 @@ Freeze 01/12 (đã xong v40) · RC và eval cuối 02/12 (#34, #35) · **nộp t
 
 ## Việc kế tiếp
 
-1. **Chủ dự án, trên trình duyệt**: đi lại 6 cảnh trên `giamkhao1` (màu thẻ, phí trễ, chi phí quy năm, "Vì sao" của bản đề xuất cảnh 4).
+1. **Deploy Amplify** cho màn So với bản cũ có lập luận (PR sau #75), chờ chủ dự án duyệt; quay lui về job 34.
 2. **BA**: sửa lời dẫn cảnh 4 theo #66 B và số cảnh 2, 3 ở trên ([demo-script](docs/plan/demo-script.md)); đối chiếu #71 với mục "Số cho slide" rồi sửa 04, 05, 13, 15.
-3. **Video** (#38): quay lại cảnh video 3 (tai nghe Trả sau, để thấy chi phí quy năm và phí trễ) và cảnh video 6 (lộ trình tự đổi, nay bù từ Giải trí), xem lại cảnh 5. Sửa 2 câu lời dẫn, chạy lại TTS các câu đổi, render lại sau khi đổi mật khẩu (#35). Quay trên `giamkhao1` vừa đặt lại, chạy model thật; cảnh cú sốc trước cảnh lộ trình.
-4. **#66 còn mở**: "Vì sao" chưa nêu thứ tự ưu tiên nguồn qua API. **#30 còn mở**: thẻ ra Sát nhưng what-if ra Đủ cho cùng khoản 300.000 ₫ từ Đi lại. **#7 còn mở**: lập luận nói Nghĩa vụ "đủ" nhưng bước bù 132.047 ₫. Cả ba chờ chủ dự án quyết.
+3. **Video** (#38): quay lại **cả 8 cảnh app** trên Runtime v41 sau bước 1, trên `giamkhao1` vừa đặt lại, chạy model thật; cảnh cú sốc trước cảnh lộ trình. Cảnh 6 mở "Xem cách mình cân nhắc" trên màn So với bản cũ 3–4 s; cảnh 8 bỏ đoạn "Luật đã kiểm". Số trên lời dẫn và nhãn lấy lại từ lượt quay. Chạy lại TTS, chỉnh `scenes.ts`, render sau khi đổi mật khẩu (#35), tổng dưới 3:00.
+4. **#66**: C1 đã deploy và kiểm (v41); đóng sau khi màn So với bản cũ lên Amplify. **#30 còn mở**: thẻ ra Sát nhưng what-if ra Đủ cho cùng khoản 300.000 ₫ từ Đi lại. **#7 còn mở**: lập luận nói Nghĩa vụ "đủ" nhưng bước bù 132.047 ₫. Cả ba chờ chủ dự án quyết.
 5. **RC 02/12**: #34 (eval cuối đầy đủ, bộ chấm mới), #35 (đổi mật khẩu demo, trần SSM, preflight; **không** bật Aurora 0,5 ACU). Bỏ CORS localhost: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest (#45).
 6. **Nộp 03/12**: #36 (bộ nộp, video render lần cuối, link vào README), #37 (slide), #33 (số kinh doanh).
 7. Còn mở chờ người: #31 (20 câu do người viết), #4, #3, #21. Đã quyết để sau cuộc thi: #53, #55, #65. Dọn `spikes/` và PNG cũ chờ chủ dự án duyệt.
@@ -66,7 +69,7 @@ Freeze 01/12 (đã xong v40) · RC và eval cuối 02/12 (#34, #35) · **nộp t
 
 - Bảy stack Yofina `*_COMPLETE`; danh sách ở [docs/aws-resources.md](docs/aws-resources.md). App: `https://main.dcrwn4u7vqklo.amplifyapp.com`.
 - Router Claude Haiku 4.5 (Nova 2 Lite dự phòng), planner Sonnet 4.6. Memory `yofina_memory` có hai strategy override (`preferences_vi`, `facts_vi`), hợp nhất bằng Haiku 4.5.
-- Sáu tài khoản demo (`minh`, `lan`, `khoa`, `giamkhao1`–`3`); mật khẩu trong secret `yofina-demo-accounts`. **Mật khẩu đã lộ trong lịch sử chat 23/11: đổi trước buổi chấm (#35).** Chỉ `minh` thuộc nhóm `ops`. Lần đặt lại cuối: 01/12 trưa sau eval v40 (`minh`, `giamkhao1`–`3`, bộ nhớ cả bốn trống); `giamkhao3` đặt lại thêm lúc 01/12 chiều sau lượt tái hiện issue. Sau đó `minh`, `lan` còn kịch bản what-if của lượt kiểm 01/12 chiều (bộ nhớ trống).
+- Sáu tài khoản demo (`minh`, `lan`, `khoa`, `giamkhao1`–`3`); mật khẩu trong secret `yofina-demo-accounts`. **Mật khẩu đã lộ trong lịch sử chat 23/11: đổi trước buổi chấm (#35).** Chỉ `minh` thuộc nhóm `ops`. Lần đặt lại cuối: 01/12 tối, `giamkhao1` và `giamkhao2` (kiểm v41). Sau đó `giamkhao1` có bản đề xuất v3 kèm lập luận, `giamkhao2` có v3 (chat) và v4 (sửa bước), `giamkhao3` có lịch sử chat thử; bộ nhớ cả ba trống. **Đặt lại trước khi quay và trước buổi chấm.**
 - Aurora `yofina-db` min 0 (lần gọi đầu chậm 15–20 s). **Giữ min 0 cả khung chấm** (chủ dự án chốt 29/11, không có ngân sách cho 0,5 ACU); không deploy `-c dbMinAcu=0.5` nếu chủ dự án không đổi ý.
 - Snapshot Aurora `yofina-db-pre-0057-20261126` giữ tới sau 03/12; `yofina-db-pre-v40-20261201` (trước seed phí v40) giữ tới sau 11/12; rồi xóa.
 - Cùng tài khoản AWS có tài nguyên của dự án khác: `Jars*`, `jars-dev-db`, EC2 `sidewalk-labelstudio`. Không đụng tới.
