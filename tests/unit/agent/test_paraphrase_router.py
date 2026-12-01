@@ -103,3 +103,14 @@ def test_tham_so_ky_vong_la_y_dinh_phu_cua_dung_y_dinh(case):
     for key in case.get("params") or {}:
         if key in owners:
             assert case["intent"] == owners[key]
+
+
+def test_truong_chep_chu_so_sau_khi_bo_dau_chu_hoa_truong_ma_so_dung():
+    """Câu không dấu "phi cap bang", router trả "Phí cấp bằng" (tên hiển thị): cùng chữ. Trường mã vẫn so đúng từng ký tự."""
+    assert {"known_item_name", "jar_text", "label", "date_text"} <= pr.TEXT_COPY_FIELDS
+    assert "spend_jar_code" not in pr.TEXT_COPY_FIELDS
+    case = {"id": "x", "question": "q", "intent": "profile_update", "params": {"known_item_name": "phi cap bang"}}
+    assert pr.score(case, result("profile_update", known_item_name="Phí  cấp bằng"))["ok"]
+    assert not pr.score(case, result("profile_update", known_item_name="phí cấp chứng chỉ"))["ok"]
+    code = {"id": "y", "question": "q", "intent": "what_if", "params": {"spend_jar_code": "giai_tri"}}
+    assert not pr.score(code, result("what_if", spend_jar_code="Giai_tri"))["ok"]
