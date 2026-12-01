@@ -38,11 +38,18 @@ Cập nhật **01/12 khuya**. Runtime **v41** đang phục vụ qua endpoint DEF
 - **#47 ngoài v40**: cổng planner thật không đạt (`buffer_to_jars` sau lọc rỗng; log tìm `input.sketch` nên thiếu giá trị thô). Giảm thiểu: **xóa bộ nhớ tài khoản giám khảo mỗi sáng** tới chung kết.
 - **Mô tả Guardrail có chuỗi `?`** (`infra-cdk/lib/guardrail.ts`, #45): cố ý khớp bản CloudFormation đang lưu để không thay `GuardrailVersion`. Sau 03/12 tìm gốc lỗi mã hóa (bản template lưu có `?` ở mọi ký tự tiếng Việt: Gateway target, Memory, biến ledger).
 - Chat "Lộ trình đề xuất mới bù Ăn uống bằng tiền từ đâu, vì sao chọn nguồn đó?" bị router xếp ngoài phạm vi; "Xem lộ trình đề xuất mới" hiện bản đang dùng chứ không phải bản đề xuất. Router không đổi ở v40, chưa mở issue.
-- Video demo: **bản quay lại trên v41** ở `video/out/yofina-demo-v41-final.mp4` (máy chủ dự án, 179,9 s, −16,2 LUFS), chờ chủ dự án duyệt rồi mới lên Drive và sửa link README. Số trên màn và lỗi thấy khi quay ở `video/public/rec/REPORT.md` (local). Nhạc vẫn là track A tạm (có đăng ký Content ID), chưa chốt bài. QR tự đăng nhập `giamkhao2` dùng mật khẩu sau #35 (`login.local.json` tạo lại 01/12 23:02).
+- Video demo: **bản cuối đã duyệt 02/12** `video/out/yofina-demo-v41-final.mp4` (máy chủ dự án, 179,6 s, −16,24 LUFS). "Xem cách mình cân nhắc" mở ở cảnh 5, cảnh 6 chỉ câu kết luận. Chủ dự án tự đưa lên Drive; **còn sửa link video trong README** khi có link. Số trên màn và lỗi thấy khi quay ở `video/public/rec/REPORT.md` (local). Nhạc vẫn track A tạm (có đăng ký Content ID), chưa chốt bài. QR tự đăng nhập `giamkhao2` dùng mật khẩu sau #35 (`login.local.json` tạo lại 01/12 23:02).
 - **Bản sửa sinh lại lộ trình (PR #78, đã deploy 01/12 22:41)**: job sinh lại giữ mục tiêu của bản đang dùng (trước đây quay về mục tiêu khai ở hũ, bản 4 bỏ hết bước "5 triệu trước Tết"). Chỉ Lambda `yofina-roadmap-regen`; chi tiết ở [aws-resources.md](docs/aws-resources.md). **Merge PR #78 để `main` khớp bản đang chạy.** Zip trong `build/lambda/` của máy chủ dự án nay là bản đang chạy (01/12); đừng dùng `build/lambda-2711/`.
 - Màn Lộ trình mở **bản đang dùng**: bản đề xuất có lập luận thì xem qua "Có phiên bản mới" (màn So với bản cũ, có kết luận và "Xem cách mình cân nhắc" từ PR #76, Amplify job 35) hoặc bấm "Phiên bản 3" trong danh sách. Bản lưu trước v41 không có lập luận.
 - Nạp CSV ngay sau `seed_demo` có lần mất job (worker báo `job_state_changed`, `GET /ingest/jobs/{id}` 404); chờ khoảng 20 s sau khi đặt lại rồi mới nạp.
 - Lập luận có thể nhắc một bước không có trong bản lưu (gặp 1 lần trên `giamkhao2`: "đặt nhắc xem lại trước hạn"). Bộ kiểm nhất quán chưa bắt; chữ của model, chưa mở issue.
+
+## Việc mở đầu phiên 02/12
+
+1. Merge PR #78 (bản sửa sinh lại lộ trình, **đã chạy trên production**) và PR #79 (video, tài liệu). Cả hai MERGEABLE, CI đạt.
+2. Đặt lại `giamkhao2`, `giamkhao3` (`uv run scripts/seed_demo.py giamkhao2 giamkhao3`, chủ dự án chạy) và xóa bộ nhớ (Hồ sơ → Xóa hết bộ nhớ). `giamkhao1` đã đặt lại và xóa bộ nhớ 02/12.
+3. Sửa link video trong README sau khi có link Drive; chốt nhạc nếu kịp (đổi bài chỉ cần `mix.py` và bước mux, không render lại hình).
+4. Lỗi chờ BA quyết: thẻ Trả sau "không phát sinh thêm phí" cạnh "quy ra năm khoảng 18%" (39% với ly cafe).
 
 ## Hạn
 
