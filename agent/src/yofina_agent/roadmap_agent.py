@@ -655,6 +655,29 @@ def _user_goal_entry(goal: UserGoal, jars: list[dict[str, Any]]) -> dict[str, An
     return entry
 
 
+# Lý do sinh lại mà mục tiêu ở hũ vừa đổi: mục tiêu mới của hũ thắng mục tiêu của bản cũ.
+_GOAL_EDIT_REASONS = frozenset({"goal_changed"})
+
+
+def _adopted_goal_entries(previous: Roadmap, jars: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Mục tiêu của phiên bản làm gốc (bản người dùng đang dùng) khác mục tiêu khai ở hũ, dạng `goals` của optimize_allocation.
+
+    Mục tiêu người dùng nói trong lượt chat (`UserGoal`) không lưu vào hũ, nhưng bộ tối ưu ghi nó vào `goals` của phiên bản. Bản sinh
+    lại dựa trên bản đó (đổi hành vi, đổi thu nhập...) phải giữ mục tiêu người dùng đã chấp nhận, không lặng lẽ quay về mục tiêu khai ở
+    hũ. Trùng mục tiêu hũ thì bỏ (bộ tối ưu tự dùng). Hũ Dự phòng bỏ: đích của hũ đệm chỉ có nghĩa trong lượt nói ra nó (BR-64)."""
+    entries: list[dict[str, Any]] = []
+    for goal in previous.goals:
+        jar = next((j for j in jars if j.get("code") == goal.jar.code), None)
+        if jar is None or _is_buffer(jar):
+            continue
+        if goal.target_vnd == jar.get("goal_vnd") and goal.target_date == jar.get("goal_date"):
+            continue
+        carried = UserGoal(jar=goal.jar.code, target_vnd=goal.target_vnd, target_date=goal.target_date)
+        if (entry := _user_goal_entry(carried, jars)) is not None:
+            entries.append(entry)
+    return entries
+
+
 def _allocation_of(outcome: ToolOutcome) -> tuple[AllocationPlanData, tuple[date, date]] | None:
     """Phương án tối ưu và kỳ của nó (ngày đầu, ngày cuối theo horizon). IsoDate chỉ kiểm hình dạng nên kiểm lịch thật ở đây."""
     plan = _parse(outcome, AllocationPlanData)
@@ -1926,12 +1949,15 @@ async def build_roadmap(
     # Phương án phân bổ mặc định chạy CÙNG LÚC với các lần đọc ngữ cảnh, trước bản phác thảo: model thấy ngay bảng tham chiếu tiền
     # dương của từng hũ nên không chọn khoản bằng 0. Trọng số của model không có ở lần này; mục tiêu người dùng nói thì có.
     balances_task = asyncio.ensure_future(tools("get_jar_balances", {}, "ledger"))
+    old_task = asyncio.ensure_future(read_base())
+    # Job sinh lại (không phải vì người dùng sửa mục tiêu ở hũ): giữ mục tiêu của bản đang dùng (`_adopted_goal_entries`).
+    carry_goals = user_goal is None and regeneration is not None and reason_code not in _GOAL_EDIT_REASONS
 
     async def first_allocation() -> tuple[dict[str, Any], ToolOutcome | None]:
         args: dict[str, Any] = {}
         if shock_id is not None:
             args["shock_id"] = shock_id
-        if user_goal is not None:
+        if user_goal is not None or carry_goals:
             read = await balances_task
             try:
                 jars_view = compact_jars(read.payload or {})["jars"] if read.ok else None
@@ -1939,8 +1965,14 @@ async def build_roadmap(
                 jars_view = None
             if jars_view is None:
                 return args, None  # đọc hũ hỏng: lượt dừng ở bước kiểm hũ bên dưới, không gọi tối ưu
-            if (entry := _user_goal_entry(user_goal, jars_view)) is not None:
-                args["goals"] = [entry]
+            if user_goal is not None:
+                if (entry := _user_goal_entry(user_goal, jars_view)) is not None:
+                    args["goals"] = [entry]
+            else:
+                base = _parse(await old_task, Roadmap)
+                usable = base is not None and ("version" in base_args or base.status == "active")
+                if usable and (entries := _adopted_goal_entries(base, jars_view)):
+                    args["goals"] = entries
         return args, await tools("optimize_allocation", args, "planner")
 
     async def read_behavior() -> ToolOutcome | None:
@@ -1950,7 +1982,7 @@ async def build_roadmap(
         balances_task,
         tools("get_obligations", {}, "ledger"),
         tools("get_resilience_score", {}, "forecast"),
-        read_base(),
+        old_task,
         first_allocation(),
         read_behavior(),
     )
