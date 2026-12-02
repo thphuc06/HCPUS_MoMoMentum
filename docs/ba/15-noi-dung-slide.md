@@ -164,7 +164,24 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 
 - **Câu nói:** *"K4 đặt 10%, khoảng một nửa mức thử nghiệm AFM đo được, vì ví đã có nhắc hạn sẵn. Mọi KPI đo bằng pilot có nhóm đối chứng; phần thu theo kết quả ở slide 4 chỉ tính khi số đo đạt."*
 - **Không nói:** "Yofina giảm 21–24% nợ quá hạn" (đó là số của thử nghiệm khác); "mọi bên đều thắng" (G-02); con số tiết kiệm CSKH (H-02).
-- **Phương án:** **A** bảng ba dòng bốn cột như trên. **B** ba con số lớn: **≥ 10%** phí trễ (mốc 21–24%), **2% so với 7,2%** (bên cho vay có lời), **300.000** người sau 12 tháng; bảng để dự phòng.
+- **Phương án:** **A** bảng ba dòng bốn cột như trên. **B** ba con số lớn. **BA chọn B (02/12)**; bảng ở trên chuyển thành slide dự phòng D7.
+
+### Slide 9, bản chốt B: ba con số lớn
+
+Ba khối ngang, mỗi khối: **số rất to**, một dòng nói số đó nghĩa là gì, một dòng mốc so sánh, nguồn rút gọn ở chân khối. Mỗi khối là một bên hưởng lợi.
+
+| | Khối 1: Người dùng | Khối 2: Bên cho vay | Khối 3: MoMo |
+|---|---|---|---|
+| **Số lớn** | **≥ 10%** | **2% < 7,2%** | **300.000** |
+| **Nghĩa là** | Giảm số người dùng trả sau bị phí trễ hạn, tổng phí không tăng (K4, K4-R) | Bên cho vay hòa vốn khi chỉ khoảng 2% ca trễ mất gốc; nợ xấu tài chính tiêu dùng Việt Nam là 7,2%, nên **giảm trễ hạn là có lời** (K9) | Người dùng trả sau dùng Yofina sau 12 tháng, tức 15% của khoảng 2 triệu người dùng Ví Trả Sau (K1) |
+| **Mốc so sánh** | Thử nghiệm ngẫu nhiên trên trả sau: nhắc hạn giảm **21–24%** (tuổi trung bình 29) | Indonesia 2,36–3,12%; Malaysia 6% → 3,2% | Quản Lý Chi Tiêu MoMo khoảng 10% người dùng; Erica 35% sau 7 năm |
+| **Nguồn** | AFM 2024 [S8] | FiinGroup 2025 [S9], tính toán nhóm [S13] | CafeF 11/2026 [S6], Bank of America [S7] |
+
+- **Dòng tiêu đề:** *"Tác động đo được của Yofina"*.
+- **Dòng chân slide:** *"Mục tiêu đo bằng pilot có nhóm đối chứng. Phần thu theo kết quả (slide 4) chỉ tính khi số đo đạt."*
+- **Thiết kế:** số to khoảng gấp 3 cỡ chữ thường, cùng màu nhấn với cột Yofina ở slide 2; dòng mốc so sánh chữ nhỏ, xám. Không thêm biểu đồ: ba số đã đủ nặng.
+- **Câu nói:** *"Với người dùng, mục tiêu là giảm ít nhất 10% số người bị phí trễ, khoảng một nửa mức thử nghiệm AFM đo được, vì ví đã có nhắc hạn sẵn. Với bên cho vay, chỉ cần 2% ca trễ mất gốc là đã hòa vốn, trong khi nợ xấu ngành là 7,2%. Với MoMo, đó là 300.000 người dùng trả sau sau một năm."*
+- **Không nói:** "Yofina giảm 21–24%" (số của thử nghiệm khác); 300.000 là số đã có (đây là mục tiêu); K10 và K3 để ở D7.
 
 ## Slide 10. Kết
 
@@ -183,6 +200,7 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 | D3 | Tác động lên 6 bên liên quan | Hỏi về bên cho vay, CSKH, cơ quan quản lý ([10](10-tac-dong-stakeholder.md)) |
 | D4 | Số liệu khu vực (Indonesia, Malaysia) | Hỏi "giảm trễ hạn có làm được không" ([01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511)) |
 | D6 | Hũ theo nhu cầu bền vững (trang chi tiết, trước là slide 4) | Giám khảo hỏi về cơ cấu hũ, tỷ lệ 42/33/25, thứ tự ưu tiên. Nội dung: năm khối ở [14 mục 4](14-ke-hoach-hu-ben-vung-loi-dan-slide.md#4-trang-slide-hũ-theo-nhu-cầu-bền-vững); giữ cột "Đang hoàn thiện" nếu #66 chưa xong |
+| D7 | Bảng KPI đầy đủ (trước là phương án A của slide 9): KPI, mốc so sánh, cách đo cho bốn bên | Giám khảo hỏi K3, K10 hoặc cách đo từng KPI |
 | D5 | Giới hạn đã biết | Chủ động nói trước: phí trễ hạn chưa có trong sổ cái, FR14, BR-79, BR-80 ở lộ trình, đọc ảnh thật 9/11, dải vàng của thẻ và what-if còn lệch (#30), lần mở đầu khoảng 22 giây khi Aurora ngủ |
 
 ## Không được nói trên slide (cập nhật 01/12)
@@ -205,7 +223,7 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 | 6 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
 | 7 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
 | 8 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
-| 9 | Giữ, bỏ phần trùng | BA 02/12 | Còn chọn A (bảng) hoặc B (ba số lớn) |
+| 9 | B: ba con số lớn | BA 02/12 | ≥ 10% · 2% < 7,2% · 300.000; bảng đầy đủ thành D7 |
 | 10 | | | |
 
 ## Bảng nguồn cho mọi số trên slide
