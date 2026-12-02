@@ -117,7 +117,7 @@ Ba nguyên tắc:
 - **Vì sao không đặt 80%:** chi phí hạ tầng cố định (Aurora chạy liên tục) chiếm tỷ trọng lớn khi còn ít người dùng, và gói Chuyên sâu (đọc ảnh, lộ trình) tốn model lớn.
 - **Còn thiếu:** chi phí AI thật mỗi lượt chưa đo. Token đã được ghi log; cần tính ở phase 6 (NFR-37) rồi mới khẳng định được K7.
 
-- **Tính lại sơ bộ 25/11** ([06 mục 3b](06-mo-hinh-kinh-doanh.md#3b-tính-lại-kinh-tế-đơn-vị-bản-sơ-bộ-2511)): chi phí AI trên doanh thu là 17–26% với model hiện tại, **vượt K7**; đạt K7 (10–12%) khi Analyst chạy model rẻ hơn. Gói Cơ bản chỉ tốn khoảng 105 ₫ AI/tháng.
+- **Tính lại sơ bộ 25/11** ([06 mục 3b](06-mo-hinh-kinh-doanh.md#3b-tính-lại-kinh-tế-đơn-vị-bản-sơ-bộ-2511)): chi phí AI trên doanh thu là 17–26% với model hiện tại, **vượt K7**; đạt K7 (10–12%) khi Analyst chạy model rẻ hơn. Gói Cơ bản tính lại 02/12: khoảng 330 ₫ AI/tháng khi tích hợp, bản đang chạy khoảng 1.440 ₫ ([cách tính](../research/2026-12-02-chi-phi-goi-co-ban.md)).
 
 ### 3.7 K8: 3% người dùng kích hoạt chuyển sang trả phí
 

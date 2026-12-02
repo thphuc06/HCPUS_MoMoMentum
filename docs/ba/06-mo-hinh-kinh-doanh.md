@@ -95,6 +95,8 @@ Cách đọc ví dụ này:
 ## 3b. Tính lại kinh tế đơn vị (bản sơ bộ 25/11)
 
 > Làm cho [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33). **Chi phí mỗi lượt** lấy từ số đo của kiểm toán ([độ trễ, chi phí, quota](../research/2026-11-25-audit-agent-aws-latency.md) mục 4). **Số lượt dùng mỗi tháng là giả định**, cần thay bằng số đo trên bản đang chạy (đợt 1, 2 đã deploy đêm 25/11). Tỷ giá 26.300 ₫/USD (tỷ giá trace đang dùng).
+>
+> **02/12:** con số gói Cơ bản 105 ₫ (4 bản tóm tắt mỗi tháng) ở mục này và mục 3c **đã được thay** bằng [mục 3d](#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112). Bản đang chạy tóm tắt thói quen mỗi đêm. [Cách tính](../research/2026-12-02-chi-phi-goi-co-ban.md)
 
 ### Chi phí AI mỗi lượt (đã đo)
 
@@ -204,23 +206,32 @@ Nhóm chọn đi theo ba giai đoạn ở trên. Lý do: có nguồn thu từ g�
 
 > **Bản nháp cho [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), chủ dự án chọn 01/12:** kết hợp phí cố định và phần theo kết quả. Sàn giá nhằm trang trải chi phí ước tính của gói Cơ bản ở từng giai đoạn M2 → M7 → M4 (I-01). Pilot sẽ đo lại chi phí theo người dùng. [Phương án tích hợp](17-yofina-trong-momo.md)
 
-### Tính lại 02/12 sau trả lời của technical ([#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)) — **BA duyệt 02/12: phí nền 600 ₫**
+### Tính lại 02/12 từ log thật ([#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)): phí nền 600 ₫
 
-Technical nhắc cộng bước model nhỏ và embedding khi phân hũ. Bảng dưới là kịch bản chi phí với giả định **17% giao dịch gọi model nhỏ**. Số 17,4% dùng trong báo cáo phân hũ đo tỷ lệ giao dịch **phải hỏi người dùng**. Tỷ lệ gọi model thực tế cần đo riêng trong pipeline. AgentCore Runtime phần chat tính vào gói Thông minh. [Mã phân loại](../../pipelines/classify/yofina_classify/pipeline.py) · [#81](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/81)
+Bảng dưới là **kịch bản cơ sở khi tích hợp**: tóm tắt thói quen mỗi tuần và loại giao dịch do ví cung cấp. Đơn giá mỗi lời gọi lấy từ log thật. **Bản đang chạy tốn khoảng 1.540 ₫** vì tóm tắt mỗi đêm (khoảng 1.300 ₫). Chuyển sang mỗi tuần là việc sau cuộc thi, chưa có trong code. Tỷ lệ phải hỏi người dùng (17,4%) không phải tỷ lệ gọi model. AgentCore Runtime phần chat tính vào gói Thông minh. [Cách tính, nguồn và độ chắc](../research/2026-12-02-chi-phi-goi-co-ban.md)
 
 | Khoản gói Cơ bản mỗi người/tháng | Cách tính | Số |
 |---|---|---|
-| 4 bản tóm tắt hành vi | Như mục 3b | 105 ₫ |
-| Bước model khi phân hũ | Khoảng 85 giao dịch/tháng (ví `minh`: 334 giao dịch trong 120 ngày) × 17% giả định ≈ 15 lời gọi × 0,0003–0,0005 USD (giả định 600–1.000 token vào, khoảng 50 token ra) | **khoảng 120–195 ₫** [giả định] |
-| Embedding | Ước tính theo giả định toàn bộ 85 giao dịch gọi embedding, khoảng 40 token mỗi giao dịch và 0,10 USD/1M token | khoảng 9 ₫ [giả định] |
-| **Chi phí AI theo kịch bản** | Dùng cận trên của chi phí mỗi lượt trong bảng | **khoảng 310 ₫** |
+| Tóm tắt thói quen mỗi tuần | 4,33 lần × khoảng 43 ₫ (1.949 token vào, 257 ra) | **khoảng 188 ₫** |
+| Bước model khi phân hũ | 97 khoản chi/tháng (ví demo `minh`) × 8,5% không có hũ sẵn × 80% cần model ≈ 6,6 lời gọi × khoảng 20 ₫ (1.414 token vào, 54 ra) | **khoảng 131 ₫** [tỷ lệ 8,5% từ ví tổng hợp] |
+| Embedding | Ước tính cận trên: mọi giao dịch đều gọi, khoảng 40 token, 0,10 USD/1M token | khoảng 9 ₫ [giả định] |
+| **Chi phí AI theo kịch bản** | Tổng ba dòng trên | **khoảng 330 ₫** |
 | Hạ tầng | Như dưới (Aurora; không có AgentCore vì gói Cơ bản không chat) | khoảng 100 ₫ [giả định] |
-| **Tổng chi phí** | | **khoảng 410 ₫** |
-| **Sàn giá (biên 30%)** | 410 ÷ 0,7 | **khoảng 585 ₫** |
+| **Tổng chi phí** | | **khoảng 430 ₫** |
+| **Sàn giá (biên 30%)** | 428 ÷ 0,7 | **khoảng 610 ₫** |
 
-**Hệ quả:** phí nền 300 ₫ của bản 01/12 **thấp hơn chi phí** (lỗ khoảng 110 ₫/người); 500 ₫ chỉ lời khoảng 18%. **Chốt 02/12 (BA duyệt): phí nền 600 ₫/người hoạt động cho cả pilot và năm đầu** (biên khoảng 32%), vẫn thấp hơn nhiều giá trị bên cho vay nhận được (khoảng 2.000 ₫/người, K9).
+| Kịch bản | Tổng chi phí | So với phí nền 600 ₫ |
+|---|---|---|
+| **Cơ sở khi tích hợp** (bảng trên) | khoảng 430 ₫ | Biên khoảng 28% |
+| 17% giao dịch gọi model nhỏ | khoảng 620 ₫ | Lỗ nhẹ |
+| 71% giao dịch gọi model nhỏ (bộ kiểm nhiều ca khó) | khoảng 1.660 ₫ | Lỗ |
+| Bản đang chạy (tóm tắt mỗi đêm) | khoảng 1.540 ₫ | Lỗ |
 
-**Gói Thông minh tính lại** (what-if đo trên v40 khoảng 1.300–1.500 ₫, lấy cận trên): 8 what-if × 1.500 = 12.000 ₫; 20 tra cứu × 79 = 1.580 ₫; 10 phiên Runtime × 79 = 790 ₫; 2 ảnh × 263 = 526 ₫; cộng phần Cơ bản 310 ₫ ⇒ **khoảng 15.200 ₫**, cộng hạ tầng khoảng 15.300 ₫. Giá 19.000 ₫ vẫn có lời, biên khoảng 19% (chưa làm tối ưu).
+**Điểm hòa vốn** ở phí nền 600 ₫: khoảng **16% giao dịch gọi model nhỏ**, với tóm tắt mỗi tuần.
+
+**Hệ quả:** phí nền 300 ₫ của bản 01/12 **thấp hơn chi phí** (lỗ khoảng 130 ₫/người); 500 ₫ chỉ lời khoảng 14%. **Chốt 02/12 (BA duyệt): phí nền 600 ₫/người hoạt động cho cả pilot và năm đầu** (biên khoảng 28% ở kịch bản cơ sở, hơi dưới mức 30% đặt ra), vẫn thấp hơn nhiều giá trị bên cho vay nhận được (khoảng 2.000 ₫/người, K9).
+
+**Gói Thông minh tính lại** (what-if đo trên v40 khoảng 1.300–1.500 ₫, lấy cận trên): 8 what-if × 1.500 = 12.000 ₫; 20 tra cứu × 79 = 1.580 ₫; 10 phiên Runtime × 79 = 790 ₫; 2 ảnh × 263 = 526 ₫; cộng phần Cơ bản 330 ₫ ⇒ **khoảng 15.200 ₫**, cộng hạ tầng khoảng 15.300 ₫. Giá 19.000 ₫ vẫn có lời, biên khoảng 19% (chưa làm tối ưu).
 
 **Năm đầu (300.000 người, 9.000 gói Thông minh), theo số mới:**
 
@@ -231,11 +242,12 @@ Technical nhắc cộng bước model nhỏ và embedding khi phân hũ. Bảng 
 | Gói Thông minh: 19.000 ₫ × 9.000 | 171 triệu ₫ | 171 triệu ₫ |
 | R2, R6 | 25 triệu ₫ | 25 triệu ₫ |
 | **Doanh thu** | **676 triệu ₫** | **376 triệu ₫** |
-| Chi phí AI: 310 ₫ × 300.000 + (15.200 − 310) ₫ × 9.000 | khoảng 227 triệu ₫ | khoảng 227 triệu ₫ |
+| Chi phí AI: 330 ₫ × 300.000 + (15.200 − 330) ₫ × 9.000 | khoảng 232 triệu ₫ | khoảng 232 triệu ₫ |
 | Hạ tầng [giả định] | 30 triệu ₫ | 30 triệu ₫ |
-| **Lãi gộp** | **khoảng 419 triệu ₫ (62%)** | **khoảng 119 triệu ₫ (32%)** |
+| **Lãi gộp** | **khoảng 414 triệu ₫ (61%)** | **khoảng 114 triệu ₫ (30%)** |
 
-- **Pilot 20.000 người:** thu cố định 12 triệu ₫/tháng, chi phí khoảng 8,2 triệu ₫.
+- **Pilot 20.000 người:** thu cố định 12 triệu ₫/tháng, chi phí khoảng 8,6 triệu ₫.
+- **Điều kiện của bảng trên:** tóm tắt thói quen mỗi tuần. Nếu giữ mỗi đêm, chi phí AI tăng khoảng 335 triệu ₫/tháng: lãi gộp còn khoảng 79 triệu ₫ khi đủ ba bên, và lỗ khoảng 221 triệu ₫ khi bên cho vay không ký.
 - **Chi phí AI trên doanh thu khoảng 34%**, vượt K7 (≤ 15%) khi lấy cận trên và chưa tối ưu. Cách hạ: khi tích hợp, dùng danh mục giao dịch của MoMo làm tín hiệu để ít giao dịch phải tới model; tối ưu what-if (#23, #24) hoặc đổi Analyst sang model rẻ hơn (mục 3b).
 - **Số thật để đối chiếu:** AWS tháng 11 khoảng **62 USD** cho cả dự án, gồm phát triển và eval, khoảng 1.576 lượt chat thật.
 - **Cần đo trong pilot:** số giao dịch mỗi người, tỷ lệ giao dịch gọi model nhỏ và embedding, số token mỗi lời gọi. Dùng các số đó để kiểm lại phí nền và biên lợi nhuận.
@@ -284,7 +296,7 @@ Công thức ([mục 5.3](#53-cách-tính-giá)): **sàn = (chi phí AI + chi ph
 | Chi phí hạ tầng [giả định] | 30 triệu ₫ | 30 triệu ₫ |
 | **Lãi gộp** | **485 triệu ₫ (75%)** | **185 triệu ₫ (53%)** |
 
-**Câu cho slide (cập nhật 02/12).** “Phí nền đề xuất là 600 ₫ mỗi người hoạt động mỗi tháng, dựa trên kịch bản chi phí khoảng 410 ₫. Pilot sẽ đo chi phí thực và xác định phần thanh toán theo lợi ích đo được.”
+**Câu cho slide (cập nhật 02/12).** “Phí nền đề xuất là 600 ₫ mỗi người hoạt động mỗi tháng, dựa trên kịch bản chi phí khoảng 430 ₫ khi tích hợp. Hòa vốn khi dưới khoảng 16% giao dịch phải gọi model. Pilot sẽ đo chi phí thực và xác định phần thanh toán theo lợi ích đo được.”
 
 **Còn phải đo:** chi phí hạ tầng thật mỗi người (pilot); chi phí AI theo ý định trên bản cuối (v39 hoặc v40); giá bản quyền M4 là giả định để so sánh, không phải báo giá.
 

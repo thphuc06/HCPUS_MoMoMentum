@@ -20,7 +20,7 @@
 | E4 | **Nhắc hạn Ví Trả Sau** | Không chỉ "đến hạn ngày X" mà "hũ Nghĩa vụ sẽ thiếu Y ₫, chuyển từ đâu" | FR4 nghĩa vụ, FR8 lộ trình | [đang chạy] với trả sau mô phỏng (BC-02) |
 | E5 | **Trợ lý tài chính** (mục Tài chính hoặc chatbot sẵn có của MoMo) | Hỏi "nếu thì", điểm chống chịu, lộ trình, bảng "Vì sao" | FR5, FR7, FR8, FR11 | [đang chạy]; [khi tích hợp] gắn vào khung chat MoMo qua giao thức AG-UI hoặc REST |
 
-E1 đến E4 được thiết kế để dùng số liệu tính sẵn hoặc gọi engine. Gói Cơ bản vẫn có chi phí AI cho xử lý nền như phân hũ và tóm tắt hành vi. Mức 310 ₫/người/tháng là một kịch bản ước tính. Chat tại E5 dùng LLM và có hạn mức lượt. [Cách tính chi phí](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)
+E1 đến E4 được thiết kế để dùng số liệu tính sẵn hoặc gọi engine. Gói Cơ bản vẫn có chi phí AI cho xử lý nền như phân hũ và tóm tắt hành vi. Mức khoảng 330 ₫/người/tháng là kịch bản khi tích hợp, với tóm tắt mỗi tuần; bản đang chạy tóm tắt mỗi đêm nên tốn khoảng 1.440 ₫. Chat tại E5 dùng LLM và có hạn mức lượt. [Cách tính chi phí](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)
 
 ## 3. MoMo cần cấp dữ liệu gì
 
@@ -66,7 +66,7 @@ Thu thập tối thiểu (BC-06): chỉ những gì cần cho dự báo và ki�
 
 ## 7. Câu cho slide
 
-*"Yofina được thiết kế để chạy bên trong MoMo: bốn điểm chạm không cần LLM (trang chủ, lương về, màn thanh toán, nhắc hạn trả sau) cho mọi người dùng với chi phí AI khoảng 300 ₫ mỗi tháng; LLM chỉ ở trợ lý, đổi được sang model của MoMo vì mọi con số do engine tính. AI đề xuất, con người quyết định."*
+*"Yofina được thiết kế để chạy bên trong MoMo: bốn điểm chạm không cần LLM (trang chủ, lương về, màn thanh toán, nhắc hạn trả sau) cho mọi người dùng với chi phí AI ước tính khoảng 330 ₫ mỗi tháng khi tích hợp; LLM chỉ ở trợ lý, đổi được sang model của MoMo vì mọi con số do engine tính. AI đề xuất, con người quyết định."*
 
 ## 8. Giới hạn cần nói thật
 
