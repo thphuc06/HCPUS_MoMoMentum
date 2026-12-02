@@ -2,9 +2,9 @@
 import type { ClipEdit, SceneData } from "./scenes";
 
 export const FPS = 30;
-export const LEAD_S = 0.3; // lặng đầu cảnh trước câu đầu
-export const GAP_S = 0.18; // lặng giữa hai câu
-export const TAIL_S = 0.45; // lặng cuối cảnh
+export const LEAD_S = 0.25; // lặng đầu cảnh trước câu đầu (0,3 tới 01/12)
+export const GAP_S = 0.12; // lặng giữa hai câu (0,18 tới 01/12; video v41 dưới 3:00)
+export const TAIL_S = 0.35; // lặng cuối cảnh (0,45 tới 01/12; giảm để video v41 dưới 3:00)
 export const TRANSITION_FRAMES = 10; // fade giữa hai cảnh (chồng lên phần lặng)
 export const VIEW_W = 390;
 export const VIEW_H = 844;

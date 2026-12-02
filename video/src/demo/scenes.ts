@@ -144,22 +144,26 @@ export const SCENES: SceneData[] = [
     title: "Which jar runs dry,\nand when",
     clip: {
       src: rec(1),
-      // Tổng quan, cuộn tới thẻ hũ cạn rồi giữ thẻ (màn đứng yên, kéo chậm cho đủ hai câu); Hồ sơ: nhận xét hành vi.
+      // Lượt quay 01/12 (v41). Tổng quan: cuộn tới thẻ hũ cạn rồi giữ thẻ (màn đứng yên, kéo chậm cho đủ hai câu). Hồ sơ: nhận xét
+      // hành vi, giữ khối "Cuối tuần bạn chi 47%" (kéo chậm) rồi cuộn qua các nhận xét còn lại.
       keep: [
-        { from: 1.5, to: 9.267 },
-        { from: 34.6, to: 40.8 },
+        { from: 1.5, to: 9.23 },
+        { from: 34.87, to: 41.0 },
       ],
-      speed: [{ from: 4.4, to: 9.2, rate: 0.44 }],
+      speed: [
+        { from: 4.4, to: 9.2, rate: 0.44 },
+        { from: 34.87, to: 36.05, rate: 0.55 },
+      ],
       spotlights: [
         { from: 6.8, to: 9.2, box: { x: 24, y: 2, w: 346, h: 166 } },
-        { from: 38.0, box: { x: 16, y: 205, w: 358, h: 245 } },
+        { from: 35.0, to: 36.05, box: { x: 16, y: 268, w: 358, h: 282 } },
       ],
     },
     // 21/11/2026 là thứ Bảy: hai ngày cuối tuần chi nhiều hơn (Hồ sơ: chi cuối tuần 47%).
     fan: {
       at: 4.8,
       dryAt: 6.8,
-      until: 37.9,
+      until: 34.9,
       balance: 380000,
       days: 14,
       dryDay: 2,
@@ -172,11 +176,11 @@ export const SCENES: SceneData[] = [
       seed: 21,
     },
     labels: [
-      { vi: "Hũ Ăn uống dự kiến cạn ngày 23/11", en: "Food jar expected to run dry on 23/11", from: 1.5, to: 9.267 },
-      { vi: "12 ngày hũ trống trước kỳ lương", en: "12 empty days before payday", from: 4.3, to: 9.267 },
-      { vi: "Cạn 23/11 · Lương 05/12", en: "Dry 23/11 · Payday 05/12", from: 4.3, to: 9.267 },
-      { vi: "Nhận xét hành vi", en: "Spending habits", from: 34.6 },
-      { vi: "Việc nên làm", en: "Suggested next step", from: 34.6 },
+      { vi: "Hũ Ăn uống dự kiến cạn ngày 23/11", en: "Food jar expected to run dry on 23/11", from: 1.5, to: 9.23 },
+      { vi: "12 ngày hũ trống trước kỳ lương", en: "12 empty days before payday", from: 4.3, to: 9.23 },
+      { vi: "Cạn 23/11 · Lương 05/12", en: "Dry 23/11 · Payday 05/12", from: 4.3, to: 9.23 },
+      { vi: "Nhận xét hành vi", en: "Spending habits", from: 34.87, to: 36.05 },
+      { vi: "Cuối tuần bạn chi 47% tổng chi", en: "Weekends take 47% of his spending", from: 36.05 },
     ],
   },
   {
@@ -186,20 +190,20 @@ export const SCENES: SceneData[] = [
     title: "Ask before\nyou pay",
     clip: {
       src: rec(2),
-      // Hết đoạn thì đứng ở khung cuối: thẻ "Dùng tiền hũ Giải trí · Đủ" và dòng "Hụt: hũ Ăn uống…".
-      keep: [{ from: 4.0, to: 15.4 }],
-      speed: [{ from: 9.2, to: 11.7, rate: 2 }],
-      taps: [tapAt(6.6, { x: 16, y: 780, w: 302, h: 52 }), tapAt(9.1, { x: 326, y: 782, w: 48, h: 48 })],
+      // Hết đoạn thì đứng ở khung cuối: thẻ "Dùng tiền hũ Giải trí · Gợi ý · Đủ" và dòng "Hụt: hũ Ăn uống…".
+      keep: [{ from: 4.0, to: 16.05 }],
+      speed: [{ from: 9.2, to: 12.3, rate: 2 }],
+      taps: [tapAt(6.61, { x: 16, y: 780, w: 302, h: 52 }), tapAt(9.05, { x: 326, y: 782, w: 48, h: 48 })],
       spotlights: [
-        { from: 13.4, to: 14.9, box: { x: 12, y: 670, w: 350, h: 50 } },
-        { from: 14.9, box: { x: 34, y: 225, w: 322, h: 72 } },
+        { from: 13.95, to: 15.05, box: { x: 12, y: 714, w: 352, h: 58 } },
+        { from: 15.05, box: { x: 30, y: 274, w: 330, h: 84 } },
       ],
     },
     labels: [
-      { vi: "cafe 55k có ổn không", en: "is a 55k coffee okay?", from: 7.1, to: 11.8 },
-      { vi: "Hụt", en: "Short", from: 11.8 },
-      { vi: "Dùng tiền hũ Giải trí", en: "Use the entertainment jar", from: 11.8 },
-      { vi: "Đủ", en: "Enough", from: 11.8 },
+      { vi: "cafe 55k có ổn không", en: "is a 55k coffee okay?", from: 7.1, to: 12.4 },
+      { vi: "Hụt", en: "Short", from: 12.4 },
+      { vi: "Dùng tiền hũ Giải trí · Gợi ý", en: "Use the entertainment jar · Suggested", from: 12.4 },
+      { vi: "Đủ", en: "Enough", from: 12.4 },
     ],
   },
   {
@@ -209,37 +213,41 @@ export const SCENES: SceneData[] = [
     title: "What if…\nthen decide",
     clip: {
       src: rec(3),
-      // Gõ, chờ, thẻ tác động; tua chờ phương án; bỏ cuộn ngược 31–45 s; phương án gợi ý (giữ, kéo chậm), một đoạn cuộn
-      // trọn tới "Chuyển bù từ Dự phòng"; từ 67,0 (đầu đoạn cuộn): thẻ phương án, chọn, thẻ xác nhận, "Không", "Đã hủy".
+      // Gõ, chờ; thẻ tác động hiện trong lúc trả lời (thiếu 1.167.673 ₫, chi phí quy năm 18%, phí trễ); tua chờ phần còn lại; bỏ cuộn
+      // ngược 32–46,6 s và các đoạn cuộn xuống tới phương án; từ 61,2 (khoảng nghỉ giữa hai đoạn cuộn): câu kết luận "Nên hoãn mua…",
+      // một đoạn cuộn trọn, phương án "Gợi ý" ở khoảng nghỉ 64,1–65,2; từ 68,133 (đầu đoạn cuộn): phương án chuyển bù, chọn, thẻ xác nhận, "Không", "Đã hủy".
       keep: [
-        { from: 1.0, to: 29.4 },
-        { from: 59.633, to: 63.667 },
-        { from: 67.0, to: 74.4 },
+        { from: 1.0, to: 30.3 },
+        { from: 61.2, to: 65.233 },
+        { from: 68.133, to: 76.2 },
       ],
       speed: [
-        { from: 18.4, to: 29.4, rate: 10 },
-        { from: 59.633, to: 60.767, rate: 0.6 },
+        { from: 16.6, to: 18.4, rate: 0.5 },
+        { from: 18.4, to: 30.25, rate: 10 },
       ],
       spotlights: [
-        { from: 12.4, to: 18.4, box: { x: 28, y: 340, w: 334, h: 100 } },
-        { from: 59.633, to: 60.767, box: { x: 32, y: 540, w: 326, h: 180 } },
-        { from: 68.3, to: 69.8, box: { x: 32, y: 172, w: 326, h: 225 } },
-        { from: 71.2, to: 73.45, box: { x: 16, y: 344, w: 358, h: 390 } },
+        { from: 12.4, to: 16.6, box: { x: 28, y: 340, w: 334, h: 100 } },
+        { from: 16.6, to: 18.4, box: { x: 20, y: 196, w: 350, h: 134 } },
+        { from: 61.2, to: 62.33, box: { x: 16, y: 338, w: 358, h: 118 } },
+        { from: 64.1, to: 65.233, box: { x: 30, y: 492, w: 330, h: 202 } },
+        { from: 69.95, to: 71.44, box: { x: 32, y: 80, w: 326, h: 318 } },
+        { from: 72.77, to: 75.1, box: { x: 16, y: 344, w: 358, h: 390 } },
       ],
       taps: [
         tapAt(2.6, { x: 16, y: 780, w: 302, h: 52 }),
-        tapAt(6.4, { x: 326, y: 782, w: 48, h: 48 }),
-        tapAt(69.8, { x: 45, y: 341, w: 68, h: 44 }),
-        tapAt(73.5, { x: 34, y: 668, w: 322, h: 48 }),
+        tapAt(6.42, { x: 326, y: 782, w: 48, h: 48 }),
+        tapAt(71.44, { x: 45, y: 341, w: 68, h: 44 }),
+        tapAt(75.11, { x: 34, y: 668, w: 322, h: 48 }),
       ],
     },
     labels: [
-      { vi: "Ví Trả Sau", en: "Buy now, pay later", from: 3.0, to: 11.8 },
-      { vi: "Hũ Nghĩa vụ · Hụt 1.167.673 ₫", en: "Obligations jar · short 1.167.673 ₫", from: 11.8, to: 59.6 },
-      { vi: "Hoãn mua, chờ hũ đủ tiền · Gợi ý", en: "Wait until the jar has enough · Suggested", from: 59.6, to: 67.0 },
-      { vi: "Chuyển bù từ Dự phòng vào Giải trí · Sát", en: "Top up from the emergency fund · Tight", from: 62.0 },
-      { vi: "Dự phòng 2.700.000 → 2.260.000 ₫", en: "Emergency fund 2.700.000 → 2.260.000 ₫", from: 71.2 },
-      { vi: "Đã hủy. Chưa có gì được ghi.", en: "Cancelled. Nothing was written.", from: 73.9 },
+      { vi: "Ví Trả Sau", en: "Buy now, pay later", from: 3.0, to: 12.0 },
+      { vi: "Hũ Nghĩa vụ · Hụt 1.167.673 ₫", en: "Obligations jar · short 1.167.673 ₫", from: 12.0, to: 16.6 },
+      { vi: "Chi phí quy ra năm khoảng 18% · trễ hạn thêm từ 115.500 ₫", en: "About 18% a year · late fees from 115.500 ₫", from: 16.6, to: 61.2 },
+      { vi: "Hoãn, để dành thêm vào hũ Giải trí · Gợi ý", en: "Wait and save up in the entertainment jar · Suggested", from: 61.2, to: 68.133 },
+      { vi: "Chuyển bù từ Dự phòng sang Giải trí · Sát", en: "Top up from the emergency fund · Tight", from: 68.133 },
+      { vi: "Dự phòng 2.700.000 → 2.260.000 ₫", en: "Emergency fund 2.700.000 → 2.260.000 ₫", from: 72.77 },
+      { vi: "Đã hủy. Chưa có gì được ghi.", en: "Cancelled. Nothing was written.", from: 75.51 },
     ],
   },
   {
@@ -250,10 +258,10 @@ export const SCENES: SceneData[] = [
     clip: {
       src: rec(4),
       keep: [{ from: 5.6, to: 14.6 }],
-      taps: [tapAt(7.9, { x: 16, y: 564.6, w: 358, h: 48 })],
+      taps: [tapAt(7.93, { x: 16, y: 565, w: 358, h: 48 })],
       spotlights: [
-        { from: 10.0, to: 12.25, box: { x: 100, y: 165, w: 200, h: 115 } },
-        { from: 12.25, box: { x: 24, y: 330, w: 345, h: 80 } },
+        { from: 10.0, to: 12.25, box: { x: 96, y: 148, w: 200, h: 140 } },
+        { from: 12.25, box: { x: 24, y: 322, w: 345, h: 80 } },
       ],
     },
     labels: [
@@ -270,37 +278,41 @@ export const SCENES: SceneData[] = [
     title: "A plan built\nfrom a goal",
     clip: {
       src: rec(5),
-      // Gõ, hỏi lại, chạm "Lập bản mới"; tua chờ lộ trình (34 s); tóm tắt và hai đoạn cuộn lên đầu lộ trình (trọn), giữ
-      // đầu lộ trình (kéo chậm) để màn so sánh hiện sau câu "Safety rules…"; từ cuối đoạn cuộn 73,6–75,0: chạm "Dùng bản
-      // mới", cuộn về đầu, "Đã dùng".
+      // Lượt quay 02/12 (sau bản sửa sinh lại lộ trình). Gửi câu, agent hỏi mục tiêu thuộc hũ nào, chạm "Du lịch"; tua chờ lộ trình (36 s);
+      // bỏ đoạn cuộn ngược lên khối lập luận (53,8–57,4); câu kết luận, mở "Xem cách mình cân nhắc" giữ 4,5 s; cuộn trọn tới đầu thẻ lộ
+      // trình; từ 89,5 (cuối đoạn cuộn màn So sánh): chạm "Dùng bản mới", cuộn về đầu, "Đang dùng".
       keep: [
-        { from: 7.2, to: 57.8 },
-        { from: 75.0, to: 79.6 },
+        { from: 8.4, to: 49.95 },
+        { from: 58.8, to: 70.3 },
+        { from: 89.5, to: 94.8 },
       ],
       speed: [
-        { from: 10.4, to: 13.3, rate: 2 },
-        { from: 16.3, to: 50.1, rate: 40 },
-        { from: 56.1, to: 57.8, rate: 0.6 },
-        { from: 75.6, to: 76.9, rate: 3 },
+        { from: 8.6, to: 11.5, rate: 6 },
+        { from: 14.0, to: 49.9, rate: 40 },
       ],
       taps: [
-        tapAt(10.3, { x: 326, y: 782, w: 48, h: 48 }),
-        tapAt(15.8, { x: 32, y: 503, w: 109.3, h: 44 }),
-        tapAt(75.3, { x: 16, y: 672, w: 119.9, h: 44 }),
+        tapAt(8.52, { x: 326, y: 782, w: 48, h: 48 }),
+        tapAt(13.95, { x: 135, y: 479, w: 75, h: 44 }),
+        tapAt(60.31, { x: 56, y: 240, w: 180, h: 44 }),
+        tapAt(89.78, { x: 16, y: 672, w: 120, h: 44 }),
       ],
       spotlights: [
-        { from: 13.4, to: 15.8, box: { x: 16, y: 367, w: 358, h: 224 } },
-        { from: 50.2, to: 52.0, box: { x: 12, y: 600, w: 366, h: 80 } },
-        { from: 56.1, to: 57.8, box: { x: 24, y: 190, w: 340, h: 80 } },
+        { from: 12.17, to: 13.95, box: { x: 16, y: 367, w: 358, h: 200 } },
+        { from: 58.8, to: 60.3, box: { x: 16, y: 193, w: 358, h: 84 } },
+        { from: 61.4, to: 65.9, box: { x: 16, y: 280, w: 358, h: 410 } },
+        { from: 68.7, to: 70.3, box: { x: 12, y: 186, w: 366, h: 74 } },
+        { from: 93.9, box: { x: 12, y: 84, w: 366, h: 100 } },
       ],
     },
     labels: [
-      { vi: "Mình muốn để dành 5 triệu trước Tết", en: "I want to save 5 million before Tet", from: 8.0, to: 13.4 },
-      { vi: "Lập bản mới hay xem bản đang dùng?", en: "New plan, or view the current one?", from: 13.4, to: 50.1 },
-      { vi: "3 giai đoạn, 4 bước", en: "3 stages, 4 steps", from: 50.1 },
-      { vi: "Khả thi sau điều chỉnh", en: "Feasible after adjustment", from: 56.2 },
-      { vi: "Dùng bản mới", en: "Adopt the new plan", from: 75.0 },
+      { vi: "Mình muốn để dành 5 triệu trước Tết", en: "I want to save 5 million before Tet", from: 8.4, to: 12.1 },
+      { vi: "Mục tiêu thuộc hũ nào? · Dự phòng · Du lịch", en: "Which jar is this goal for? · Emergency · Travel", from: 12.1, to: 49.95 },
+      { vi: "Xem cách mình cân nhắc · Căn cứ", en: "How Yofina weighed it · Basis", from: 58.8, to: 68.6 },
+      { vi: "Lộ trình phiên bản 3: 3 giai đoạn, 4 bước", en: "Plan version 3: 3 stages, 4 steps", from: 68.6, to: 89.5 },
+      { vi: "Khả thi sau điều chỉnh", en: "Feasible after adjustment", from: 68.6, to: 89.5 },
+      { vi: "Dùng bản mới", en: "Adopt the new plan", from: 89.5 },
     ],
+    holdClip: true,
   },
   {
     kind: "app",
@@ -309,49 +321,46 @@ export const SCENES: SceneData[] = [
     title: "The plan adapts\non its own",
     clip: {
       src: rec(6),
-      // Không spotlight vào dòng lý do do model viết có số mục tiêu lệch (màn so sánh, y khoảng 350–395).
+      // Lượt quay 02/12. Nạp sao kê, màn duyệt; xem trước, xác nhận; Nhìn trước tới chip "Có phiên bản mới" (tua lúc chờ); màn So với
+      // bản cũ: câu kết luận rồi cuộn qua thay đổi (mục tiêu Du lịch giữ, dự kiến trễ); câu hỏi cổ phiếu.
       keep: [
-        { from: 9.2, to: 32.667 },
-        { from: 52.2, to: 54.6 },
-        { from: 56.2, to: 57.4 },
-        { from: 66.3, to: 90.4 },
-        { from: 94.3, to: 96.367 },
-        { from: 111.6, to: 113.4 },
-        { from: 120.4, to: 125.6 },
+        { from: 12.0, to: 14.75 },
+        { from: 16.1, to: 32.86 },
+        { from: 52.55, to: 54.9 },
+        { from: 66.8, to: 90.8 },
+        { from: 96.3, to: 103.2 },
+        { from: 114.1, to: 118.5 },
       ],
       speed: [
-        { from: 14.4, to: 16.7, rate: 6 },
-        { from: 17.2, to: 31.3, rate: 40 },
-        { from: 31.4, to: 32.667, rate: 0.7 },
-        { from: 66.3, to: 87.7, rate: 15 },
-        { from: 122.2, to: 124.6, rate: 2 },
+        { from: 17.3, to: 31.5, rate: 40 },
+        { from: 31.58, to: 32.86, rate: 0.7 },
+        { from: 67.4, to: 88.0, rate: 20 },
       ],
       taps: [
-        tapAt(9.4, { x: 32, y: 690, w: 326, h: 44 }),
-        tapAt(11.9, { x: 32, y: 282, w: 326, h: 56 }),
-        tapAt(16.8, { x: 34, y: 610, w: 322, h: 48 }),
-        tapAt(54.1, { x: 16, y: 626, w: 358, h: 48 }),
-        tapAt(90.2, { x: 16, y: 404.6, w: 358, h: 144 }),
-        tapAt(123.1, { x: 326, y: 782, w: 48, h: 48 }),
+        tapAt(12.19, { x: 32, y: 282, w: 326, h: 56 }),
+        tapAt(16.23, { x: 34, y: 556, w: 20, h: 20 }),
+        tapAt(17.12, { x: 34, y: 610, w: 322, h: 48 }),
+        tapAt(54.48, { x: 16, y: 626, w: 358, h: 48 }),
+        tapAt(114.27, { x: 326, y: 782, w: 48, h: 48 }),
       ],
       spotlights: [
-        { from: 31.4, to: 32.667, box: { x: 16, y: 80, w: 358, h: 180 } },
-        { from: 52.3, to: 54.05, box: { x: 30, y: 375, w: 330, h: 115 } },
-        { from: 87.8, to: 90.2, box: { x: 16, y: 404.6, w: 358, h: 144 } },
-        { from: 94.3, to: 96.367, box: { x: 16, y: 88, w: 358, h: 105 } },
-        { from: 111.6, to: 113.4, box: { x: 20, y: 445, w: 350, h: 100 } },
-        { from: 124.7, box: { x: 16, y: 245, w: 358, h: 120 } },
+        { from: 31.58, to: 32.86, box: { x: 16, y: 80, w: 358, h: 180 } },
+        { from: 52.71, to: 54.45, box: { x: 26, y: 312, w: 338, h: 116 } },
+        { from: 88.56, to: 90.8, box: { x: 16, y: 405, w: 358, h: 144 } },
+        { from: 96.55, to: 100.1, box: { x: 16, y: 72, w: 358, h: 150 } },
+        { from: 115.9, box: { x: 16, y: 245, w: 358, h: 132 } },
       ],
     },
     labels: [
-      { vi: "Tải sao kê CSV", en: "Upload CSV statement", from: 9.2, to: 31.4 },
-      { vi: "Đọc được 32 dòng · Ăn uống", en: "32 rows read · Food jar", from: 31.4, to: 66.3 },
-      { vi: "Xác nhận thêm 32 dòng", en: "Confirm adding 32 rows", from: 52.2, to: 66.3 },
-      { vi: "Có phiên bản mới", en: "New version available", from: 66.3, to: 120.4 },
-      { vi: "So với bản cũ · Vì sao có bản này?", en: "Compare with previous · Why this version?", from: 94.3, to: 120.4 },
-      { vi: "Ngoài phạm vi hiện tại", en: "Outside current scope", from: 124.7 },
+      { vi: "Tải sao kê CSV", en: "Upload CSV statement", from: 12.0, to: 31.58 },
+      { vi: "Đọc được 32 dòng · 32 tự thêm", en: "32 rows read · 32 added automatically", from: 31.58, to: 52.55 },
+      { vi: "Xác nhận thêm 32 dòng", en: "Confirm adding 32 rows", from: 52.55, to: 66.8 },
+      { vi: "Có phiên bản mới", en: "New version available", from: 66.8, to: 96.3 },
+      { vi: "Bắt đầu từ bước bổ sung Ăn uống", en: "Start by topping up the food jar", from: 96.3, to: 100.1 },
+      { vi: "Mục tiêu Du lịch: dự kiến 24/02/2027 thay vì 05/02/2027", en: "Travel goal kept, now expected 24/02 instead of 05/02", from: 100.1, to: 114.1 },
+      { vi: "Ngoài phạm vi hiện tại", en: "Outside current scope", from: 115.84 },
     ],
-    voiceAt: [null, null, 31.45, null, null, null, null],
+    voiceAt: [null, null, 31.6, 66.9, 96.3, 114.1, null],
   },
   {
     kind: "app",
@@ -360,42 +369,46 @@ export const SCENES: SceneData[] = [
     title: "Receipt in,\npersonal data out",
     clip: {
       src: rec(7),
-      keep: [{ from: 5.6, to: 24.0 }],
-      speed: [
-        { from: 8.3, to: 10.85, rate: 3 },
-        { from: 11.7, to: 20.2, rate: 12 },
+      keep: [
+        { from: 5.5, to: 8.3 },
+        { from: 9.4, to: 23.7 },
       ],
+      speed: [{ from: 11.4, to: 19.9, rate: 12 }],
       taps: [
-        tapAt(5.8, { x: 32, y: 216, w: 326, h: 56 }),
-        tapAt(9.9, { x: 34, y: 556, w: 20, h: 20 }),
-        tapAt(10.9, { x: 34, y: 610, w: 322, h: 48 }),
+        tapAt(5.61, { x: 32, y: 216, w: 326, h: 56 }),
+        tapAt(9.62, { x: 34, y: 556, w: 20, h: 20 }),
+        tapAt(10.55, { x: 34, y: 610, w: 322, h: 48 }),
       ],
-      spotlights: [{ from: 20.6, box: { x: 20, y: 128, w: 350, h: 112 } }],
+      spotlights: [{ from: 20.1, box: { x: 20, y: 128, w: 350, h: 112 } }],
     },
     labels: [
-      { vi: "Chọn ảnh có sẵn", en: "Pick an existing photo", from: 5.6, to: 11.7 },
-      { vi: "…tên người khác được che trước khi lưu", en: "…other people's names are masked before saving", from: 8.4, to: 20.2 },
-      { vi: "Đã che: tên", en: "Masked: name", from: 20.3 },
-      { vi: "Đã che 1 thông tin cá nhân", en: "1 personal detail masked", from: 20.3 },
+      { vi: "Chọn ảnh có sẵn", en: "Pick an existing photo", from: 5.4, to: 11.4 },
+      { vi: "…tên người khác được che trước khi lưu", en: "…other people's names are masked before saving", from: 8.2, to: 19.9 },
+      { vi: "Đã che: tên", en: "Masked: name", from: 20.0 },
+      { vi: "Đã che 1 thông tin cá nhân", en: "1 personal detail masked", from: 20.0 },
     ],
   },
   {
     kind: "app",
     id: "8",
     features: [],
-    title: "Explainable,\nrefreshed nightly",
+    title: "Traceable,\nrefreshed nightly",
     clip: {
       src: rec(8),
-      keep: [{ from: 1.0, to: 12.6 }],
-      taps: [tapAt(1.3, { x: 283.4, y: 268, w: 74.6, h: 44 }), tapAt(4.6, { x: 28, y: 776, w: 125.5, h: 44 })],
-      spotlights: [{ from: 8.1, box: { x: 16, y: 270, w: 358, h: 130 } }],
+      // Chỉ "Chi tiết kỹ thuật · Lượt gọi mô hình": mở "Vì sao", rồi nhảy tới phần chi tiết đã mở (bỏ đoạn Luật đã kiểm).
+      keep: [
+        { from: 0.9, to: 2.65 },
+        { from: 10.41, to: 15.2 },
+      ],
+      taps: [tapAt(1.29, { x: 283, y: 268, w: 75, h: 44 })],
+      spotlights: [{ from: 10.6, box: { x: 16, y: 226, w: 358, h: 130 } }],
     },
     labels: [
-      { vi: "Vì sao · Luật đã kiểm · Đạt", en: "Why · Rules checked · Passed", from: 1.0, to: 4.6 },
-      { vi: "Chi tiết kỹ thuật · Lượt gọi mô hình", en: "Technical details · Model calls", from: 4.6 },
+      { vi: "Vì sao", en: "Why", from: 0.9, to: 2.65 },
+      { vi: "Chi tiết kỹ thuật · Lượt gọi mô hình", en: "Technical details · Model calls", from: 10.41 },
     ],
-    // rec/nightly.json: 10 lần chạy gần nhất (có cả lần chạy tay), 9 thành công, 1 thất bại (24/11 02:00).
-    nightly: { stats: { runs: 10, succeeded: 9, failed: 1, latest: "27/11 02:00", latestSeconds: 32.5 } },
+    // rec/nightly.json (đọc lại 02/12): 10 lần chạy gần nhất (có cả lần chạy tay), 9 thành công, 1 thất bại (24/11 02:00).
+    nightly: { stats: { runs: 10, succeeded: 9, failed: 1, latest: "01/12 02:00", latestSeconds: 32.7 } },
   },
   { kind: "arch", id: "9" },
   {
@@ -405,6 +418,6 @@ export const SCENES: SceneData[] = [
     tagline: "See which jar runs dry, before it does.",
     url: "https://main.dcrwn4u7vqklo.amplifyapp.com",
     // Giữ thẻ đăng nhập đủ lâu để quét QR; tổng video vẫn dưới 3:00 (scripts/check-edit.mjs in tổng).
-    minSeconds: 7.4,
+    minSeconds: 6.6,
   },
 ];

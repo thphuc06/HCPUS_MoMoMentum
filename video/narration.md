@@ -1,4 +1,4 @@
-# Lời dẫn video demo (bản 4: sửa 01/12 cho lượt quay lại cả 8 cảnh trên Runtime v41; bản 3 duyệt 27/11, xem `public/rec/REPORT.md`)
+# Lời dẫn video demo (bản 5: lượt quay lại cả 8 cảnh trên Runtime v41 ngày 01/12, cảnh 5–6 quay lại sau bản sửa sinh lại lộ trình; số trên màn ở `public/rec/REPORT.md`)
 
 Giọng: Amazon Polly, engine `generative`, voice `Tiffany` (en-US), Region `ap-southeast-1`. Mỗi câu một tệp âm thanh; độ dài cảnh theo độ dài lời.
 Phụ đề tiếng Anh in vào hình theo từng câu. Sản phẩm trả sau gọi chung là "buy now, pay later" (không dùng tên sản phẩm thật).
@@ -29,6 +29,7 @@ A deterministic engine answers in seconds. His food jar is already [short] befor
 Bigger question. New headphones, [one point two million], on buy now, pay later.
 The agent turns his words into a scenario, and the forecast engine does the math.
 The bill lands on payday, and his obligations jar comes up about [one point one seven million] short.
+It also spells out the yearly cost, and the late fees.
 Yofina lays out options. Its pick: wait. Or top up from the emergency fund, with a reminder to keep it for emergencies.
 He taps one. Nothing moves until he confirms.
 
@@ -38,7 +39,8 @@ His resilience score drops from [twenty-nine] to [twelve]. He could hold out for
 
 ## 5 · Dựng lộ trình từ mục tiêu — F5 (~30 s)
 Minh wants to save [five million] before Tet.
-Yofina checks that he wants a new plan, picks a jar, and builds it in stages.
+> Sửa 02/12 theo lượt quay trên v41: agent hỏi mục tiêu thuộc hũ nào (chip Dự phòng, Du lịch), Minh chọn Du lịch.
+Yofina asks which jar the goal belongs to, then builds a plan in stages.
 Every step has a reason, and a linear optimizer keeps essentials covered.
 Safety rules check each step before he ever sees it.
 He decides whether to adopt it.
@@ -48,7 +50,8 @@ Then, two weeks of eating out. Minh uploads his bank statement.
 [Thirty-two] transactions land in the food jar, confirmed in one tap.
 Yofina detects a real change in his spending, and proposes a new version of his plan on its own.
 > Sửa 01/12 (#66 C1): màn So với bản cũ có câu kết luận và "Xem cách mình cân nhắc" của bản mới; quay mở mục này 3–4 s. Hũ nguồn của bước bù khác nhau giữa các lần chạy (v40: Giải trí, v41: Đi lại): lời dẫn không nêu tên hũ nguồn.
-He compares it with the old one, and sees how Yofina weighed it, backed by his own numbers and the rules it checked.
+> Sửa 02/12: phần "Xem cách mình cân nhắc" chuyển sang cảnh 5 (lúc lập lộ trình); cảnh 6 chỉ giữ câu kết luận và danh sách đổi.
+He compares it with the old one, and sees what changed, and why.
 Ask it which stock to buy, and it politely says no. That's outside its lane.
 
 ## 7 · Ảnh chứng từ và che thông tin cá nhân — F6 (~15 s)
