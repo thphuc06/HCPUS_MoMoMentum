@@ -29,7 +29,9 @@
   th { font-size: 7.8pt; color: #8a7b93; font-weight: 600; border-bottom: 0.3mm solid #eadde6; }
   td { border-bottom: 0.3mm solid #f3eaf0; }
   td.mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 10pt; font-weight: 700; }
-  td.qr { width: 20mm; line-height: 0; padding: 0.5mm 2mm; }
+  .qrs { display: flex; justify-content: space-around; margin-top: 2mm; }
+  .qrs figure { margin: 0; text-align: center; font-size: 8pt; color: #6f6178; }
+  .qrs figure div { line-height: 0; margin-bottom: 0.8mm; }
   .note { background: #fff4fa; border-radius: 2.5mm; padding: 2mm 3mm; }
   .note p { margin: 0.4mm 0; }
   ol { margin: 0; padding-left: 5mm; }
@@ -54,9 +56,10 @@
   <section>
     <h2>Tài khoản dùng thử</h2>
     <table>
-      <thead><tr><th>Tài khoản</th><th>Email đăng nhập</th><th>Mật khẩu</th><th>Quét để tự đăng nhập</th></tr></thead>
+      <thead><tr><th>Tài khoản</th><th>Email đăng nhập</th><th>Mật khẩu</th></tr></thead>
       <tbody>{{ACCOUNTS}}</tbody>
     </table>
+    <div class="qrs">{{ACCOUNT_QRS}}</div>
   </section>
 
   <div class="note">

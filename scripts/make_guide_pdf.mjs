@@ -53,11 +53,15 @@ if (!Array.isArray(accounts) || !accounts.length || accounts.some((a) => !a.name
 }
 
 const rows = accounts
-  .map((a) => `<tr><td><b>${esc(a.name)}</b></td><td class="mono">${esc(a.email)}</td><td class="mono">${esc(a.password)}</td>` +
-    `<td class="qr">${qrSvg(demoLink(a.email, a.password), 17)}</td></tr>`)
+  .map((a) => `<tr><td><b>${esc(a.name)}</b></td><td class="mono">${esc(a.email)}</td><td class="mono">${esc(a.password)}</td></tr>`)
+  .join('');
+// QR tự đăng nhập 28 mm: khoảng 2 pixel mỗi module khi xem PDF ở 100% (96 dpi), đủ để điện thoại quét trên màn hình
+const qrs = accounts
+  .map((a) => `<figure><div>${qrSvg(demoLink(a.email, a.password), 28)}</div>${esc(a.name)} · quét để tự đăng nhập</figure>`)
   .join('');
 const html = fs.readFileSync(path.join(REPO, 'docs', 'submission', 'huong-dan-a4.html'), 'utf8')
   .replaceAll('{{ACCOUNTS}}', rows)
+  .replaceAll('{{ACCOUNT_QRS}}', qrs)
   .replaceAll('{{APP_QR}}', qrSvg(APP, 20));
 if (html.includes('{{')) throw new Error('Còn chỗ giữ chỗ chưa thay trong mẫu.');
 
