@@ -113,14 +113,15 @@ npm run build --prefix frontend && uv run scripts/deploy_frontend.py frontend/di
 
 Luôn `uv run scripts/cdk.py diff <Stack>` trước khi deploy. Đóng `.zip` mã nguồn cho bộ nộp: `uv run python scripts/make_submission_zip.py --out ..\yofina-source.zip` (quét bí mật trước, chỉ nén tệp đã commit).
 
-## Số đo chính (trước RC, cập nhật sau lượt eval RC 2/12)
+## Số đo chính
 
-> **Bộ nộp (issue #36).** Bản đang chạy: Runtime v41, Amplify job 35 (02/12/2026). Số eval ở mục "Số đo chính" là lượt gần nhất trước RC; **cập nhật sau lượt eval RC 2/12/2026** (#34).
+> **Bộ nộp (issue #36).** Runtime v41, Amplify job 35 và Lambda sinh lại lộ trình từ `eb0d70e` tại lượt đo ngày 02/12/2026. [Phạm vi RC và manifest](docs/research/eval-report.md#lượt-rc-chọn-lọc-0212-runtime-v41)
 
 Mọi số ML là trên **dữ liệu tổng hợp** do đội viết bộ sinh. Số eval v34 chấm bằng bộ chấm đã sửa (không còn tự coi số do model viết là có căn cứ, issue #5, #6); số v25 chấm bằng bộ chấm cũ.
 
 | Hạng mục | Số | Nguồn |
 |---|---|---|
+| Eval RC chọn lọc v41 (02/12) | Đạt cả ba lượt: **10/10** ca golden demo (Wilson 95% **72,2–100%**) và **49/50** ca đối kháng (**89,5–99,6%**). Một lượt lệch số liệu hành vi giữa chat và hồ sơ. | [Báo cáo RC](docs/research/eval-report.md#lượt-rc-chọn-lọc-0212-runtime-v41) |
 | Eval trên Runtime v40 (01/12, golden G3, G4 đủ, đối kháng phase 4, router) | Golden phase 3 **36/38**, phase 4 **14/16**; đối kháng phase 4 11/12, 0 bước vi phạm luật; router 23/23 ý định, 22/23 tham số. Ca trượt: bộ chấm 3 (+1 ca router), model 1, lùi an toàn 1, lỗi mã 0. Khoảng 1,6 USD | [eval-report.md](docs/research/eval-report.md) |
 | Eval đầy đủ trên Runtime v36 (28/11, lượt đủ gần nhất) | Qua Runtime **104/119** ca: golden phase 3 31/37, phase 4 11/16, phase 5 13/16; đối kháng 16/16, 12/12, 14/14, 7/8; router diễn đạt lại 20/21; lỗi mã 0 | như trên |
 | Dự báo so với seasonal naive | Pinball 0,62 và 0,60 lần (hai họ bộ sinh, seed giữ ra ngoài) | [backtest-phase-2.md](docs/research/backtest-phase-2.md) |
@@ -129,10 +130,10 @@ Mọi số ML là trên **dữ liệu tổng hợp** do đội viết bộ sinh.
 | Phát hiện đổi hành vi (cảnh 4) | PELT xác nhận khi chi tuần tăng từ 2,04 lần mức cũ, trên hũ Ăn uống riêng của **ví nhiều hũ**. Trên chuỗi gộp của ví 3 hũ cần 2,27 lần | [cảnh 4](docs/research/2026-11-26-canh4-pelt.md), [đo ví 3 hũ](docs/research/2026-11-26-do-vi-ba-hu.md) |
 | Cảnh demo trên app (01–02/12, Runtime v41, `giamkhao1` vừa đặt lại, model thật; lượt quay video) | Ăn uống cạn 23/11, 12 ngày trước lương 05/12; what-if tai nghe 1,2 triệu Trả sau: hũ Nghĩa vụ thiếu 1.167.673 ₫, chi phí quy năm khoảng 18%, phí trễ từ 115.500 ₫, trọn câu 23,7 s; cú sốc mất việc 2 tháng: điểm 29 → 12, trụ 26 ngày; lộ trình từ mục tiêu 5 triệu trước Tết: 3 giai đoạn, 4 bước, có lập luận kèm căn cứ; sao kê 32 dòng (3.416.000 ₫) tự vào Ăn uống, bản lộ trình mới sau 33–48 s, giữ mục tiêu đã dùng | [video/README.md](video/README.md), [ai-log 12/2026](docs/ai-log/2026-12.md) |
 | Router ý định (đo 26/11, 24 câu, mỗi câu một lần, gọi thẳng Bedrock, không qua Runtime) | Câu đúng mọi trường: Nova 2 Lite 8/24; Claude Haiku 4.5 với prompt đã sửa 19/24. p50 khoảng 1,0 s và 1,5 s. Từ Runtime v33 router chạy Haiku 4.5, Nova 2 Lite dự phòng; rơi về Nova 0/18 lượt trên app v33, 0/119 lượt trong eval v34 | [ai-log 26/11](docs/ai-log/2026-11.md), [ghi chú đo router](docs/research/2026-11-26-router-model.md) |
-| Độ trễ (đo 01/12, Runtime v40, phiên ấm) | What-if: khối dự báo đầu 5,3–8,9 s, trọn câu khoảng 24 s; theo trace 135 lượt: what-if p50 21,5 s / p95 32,4 s, lập lộ trình p50 23,9 s / p90 36,6 s (mục tiêu proposal 8 s: chưa đạt). Tra số dư xong 3,1–3,3 s | HANDOFF mục "Số cho slide" |
+| Độ trễ (đo 01/12, Runtime v40, phiên ấm) | What-if: khối dự báo đầu 5,3–8,9 s, trọn câu khoảng 24 s; theo trace 135 lượt: what-if p50 21,5 s / p95 32,4 s, lập lộ trình p50 23,9 s / p90 36,6 s (mục tiêu proposal 8 s: chưa đạt). Tra số dư xong 3,1–3,3 s | HANDOFF mục "Số kỹ thuật và phép đo trước RC" |
 | Kiểm tra trước khi chi | REST `POST /affordability` p50 177 ms / p95 474 ms (50 lần ấm); qua chat xong 4,0–4,4 s | như trên |
 | Xác nhận trước khi ghi | 13 ca tấn công token (bịa, đổi tham số, dùng lại, của người khác, hết hạn) đều bị chặn | [ADR-0002](docs/decisions/0002-xac-nhan-truoc-khi-ghi.md) |
-| Chi phí | Một lượt what-if khoảng 0,05 USD (khoảng 1.300 ₫) khi cache ấm; một lượt eval đầy đủ khoảng 1,6–2 USD; AWS tháng 11 trước credit khoảng 62 USD | HANDOFF mục "Số cho slide", [eval-report.md](docs/research/eval-report.md) |
+| Chi phí | Một lượt what-if khoảng 0,05 USD (khoảng 1.300 ₫) khi cache ấm; lượt eval RC chọn lọc v41 ước khoảng 2,14 USD; AWS tháng 11 trước credit khoảng 62 USD | HANDOFF mục "Số kỹ thuật và phép đo trước RC", [eval-report.md](docs/research/eval-report.md) |
 | Unit test | 5.506 passed, 2 skipped (01/12, nhánh `fix/regen-keeps-goal`; 2 test cần Pillow) | `uv run pytest tests/unit libs/yofina_core/tests` |
 
 ## Giới hạn đã biết

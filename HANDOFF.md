@@ -12,7 +12,11 @@ Cập nhật **01/12 khuya**. Runtime **v41** đang phục vụ qua endpoint DEF
 - **Cảnh 3** (ví sạch): điểm **29 → 12**, trụ **26 ngày** (Dự phòng 13), thiếu 11.122.762 ₫. Làm sau cảnh 4 thì số khác (28 → 11, 21 ngày).
 - **Cảnh 4** (#66, đo lại trên v41): nạp sao kê, sau 49 s có bản đề xuất v3 "3 giai đoạn, 5 bước, kịp hạn", **kèm lập luận** (3 bước; một bước dựa vào hồ sơ thói quen). Bước làm ngay **362.000 ₫** sang Ăn uống, không dùng Dự phòng, nhưng **hũ nguồn đổi giữa các lần chạy** (v40: Giải trí, v41: Đi lại). Lời dẫn không nêu tên hũ nguồn.
 
-## Số cho slide (#71, đo 01/12 chiều trên Runtime v40; ⏳ là số chờ RC 02/12)
+## Số RC v41 cho slide 7–8
+
+- **RC chọn lọc ngày 02/12**. Golden demo `pass^3` **10/10** (Wilson 95% **72,2–100%**). Đối kháng `pass^3` **49/50** (**89,5–99,6%**). Một lượt ở A6 lệch tỷ trọng chi cuối tuần giữa chat và hồ sơ. Bảng báo cáo có độ trễ ấm/lạnh và cỡ mẫu. Phạm vi #34 còn golden ngoài đường demo, router diễn đạt lại và OCR ảnh thật. [Nội dung slide 7–8](docs/ba/15-noi-dung-slide.md#slide-7-số-đo-thật) · [Báo cáo và manifest](docs/research/eval-report.md#lượt-rc-chọn-lọc-0212-runtime-v41)
+
+## Số kỹ thuật và phép đo trước RC (#71, ngày 01/12)
 
 - **Monte Carlo**: 10.000 đường mỗi hũ cho dự báo đầy đủ (batch đêm), 5.000 cho cập nhật nhanh theo sự kiện và mỗi kịch bản what-if (biến môi trường Lambda `YOFINA_FORECAST_N_PATHS_*`).
 - **Phát hiện đổi hành vi**: CUSUM "nghi" ở đường sự kiện, PELT "xác nhận" ở bước dự báo đầy đủ, rồi `yofina-roadmap-regen` sinh bản đề xuất (cảnh 4: khoảng 40 s sau khi nạp CSV).
@@ -31,7 +35,6 @@ Cập nhật **01/12 khuya**. Runtime **v41** đang phục vụ qua endpoint DEF
 - **Quota Bedrock** (`ap-southeast-1`, global): Sonnet 4.6 và Haiku 4.5 mỗi model 10 request/phút, Nova 2 Lite 20 (#3 chưa được nâng). Trần ngày mặc định: planner 400, ingest 300, small và router 2.000 (SSM 2/12 theo #35: planner 1.500, ingest 1.000).
 - **Chi phí AI một lượt what-if**: khoảng 0,05 USD, tức khoảng 1.300 ₫ ở 26.000 ₫/USD, khi cache ấm (Haiku, Orchestrator Sonnet, Analyst Sonnet; Analyst chiếm khoảng 80%). Bảng vận hành ghi p50 1.513 ₫, là cận trên vì tính mọi token theo giá Sonnet.
 - **Chi phí AWS tháng 11, trước credit**: khoảng 62 USD cho phần không gắn tag `Project` của tài khoản (gần như toàn bộ là Yofina; `sidewalk` 25,3 USD và `jars` 1,5 USD gắn tag riêng). Trong đó model Bedrock khoảng 35 USD (Sonnet 24,3, Haiku 5,5, còn lại Nova, Cohere, Guardrails), AgentCore 10,7 USD, RDS 14,0 USD. Có khoảng 1.576 lượt chat thật từ 22/11. Tag `project=yofina` (chữ thường) chưa bật làm cost allocation tag nên chưa lọc riêng được.
-- ⏳ Golden, đối kháng 3 lần, khoảng Wilson: RC #34. Gần nhất v36: A3 16/16, A4 12/12, A5 14/14, A6 7/8 (ca trượt là lỗi bộ chấm, sửa ở #73).
 
 ## Ghi chú mở
 
@@ -63,7 +66,7 @@ Freeze 01/12 (đã xong v40) · RC và eval cuối 02/12 (#34, #35) · **nộp t
 2. **BA**: đã đồng bộ lời dẫn dùng thử, slide 3/4/9, ngưỡng phân hũ và cách đọc số hiệu năng. Theo dõi Tech xác nhận slide 8, bằng chứng RC và bộ nộp ở [#81](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/81). Ba lỗi hành vi tiếp tục ở #30, #47 và #7.
 3. **Video** (#38): quay lại **cả 8 cảnh app** trên Runtime v41 sau bước 1, trên `giamkhao1` vừa đặt lại, chạy model thật; cảnh cú sốc trước cảnh lộ trình. Cảnh 6 mở "Xem cách mình cân nhắc" trên màn So với bản cũ 3–4 s; cảnh 8 bỏ đoạn "Luật đã kiểm". Số trên lời dẫn và nhãn lấy lại từ lượt quay. Chạy lại TTS, chỉnh `scenes.ts`, render sau khi đổi mật khẩu (#35), tổng dưới 3:00.
 4. **#66 đã đóng** (C1 trên v41, màn So với bản cũ trên Amplify job 35). **#30 còn mở**: thẻ ra Sát nhưng what-if ra Đủ cho cùng khoản 300.000 ₫ từ Đi lại. **#7 còn mở**: lập luận nói Nghĩa vụ "đủ" nhưng bước bù 132.047 ₫. Cả ba chờ chủ dự án quyết.
-5. **RC 02/12**: #34 (eval cuối đầy đủ, bộ chấm mới), #35 (đổi mật khẩu demo, trần SSM, preflight; **không** bật Aurora 0,5 ACU). Bỏ CORS localhost: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest (#45).
+5. **RC 02/12**: Đã đo phạm vi chọn lọc trên Runtime v41, Amplify job 35 và Lambda sinh lại từ `eb0d70e` (#78), chi phí ước khoảng **2,14 USD**. Golden ngoài đường demo, router diễn đạt lại và OCR ảnh thật còn lại trong phạm vi đầy đủ #34. #35 theo dõi trần SSM và preflight, giữ Aurora min 0. Bỏ CORS localhost: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest (#45).
 6. **Nộp 03/12**: #36 (bộ nộp, video render lần cuối, link vào README), #37 (slide), #33 (số kinh doanh). Đầu README có [ba ảnh giao diện](README.md#yofina-qua-ba-màn-hình) và đường dẫn tới [bản đồ thao tác](README.md#bản-đồ-thao-tác), hướng dẫn A4 và hai luồng xác nhận.
 7. Còn mở chờ người: #31 (20 câu do người viết), #4, #3, #21. Đã quyết để sau cuộc thi: #53, #55, #65. Dọn `spikes/` và PNG cũ chờ chủ dự án duyệt.
 8. Sau 11/12: xóa snapshot `yofina-db-pre-v40-20261201` và `yofina-db-pre-0057-20261126`.

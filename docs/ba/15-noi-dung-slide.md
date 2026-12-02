@@ -5,7 +5,7 @@
 >
 > **02/12:** số công nghệ đã thay theo trả lời [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71); chi phí gói Cơ bản tính lại, phí nền **600 ₫ (BA duyệt 02/12)** ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)).
 >
-> **02/12, chốt để dựng slide:** slide 10 do technical quyết. Slide 7, 8 **dựng tạm bằng số đang có** (v40, HANDOFF 01/12, #71); số RC (#34) về thì technical thay. Canvas slide 4 **dựng theo bảng 9 ô trong file này**.
+> **02/12, chốt để dựng slide:** slide 10 do technical quyết. Slide 7, 8 dùng [số eval RC chọn lọc v41](../research/eval-report.md#lượt-rc-chọn-lọc-0212-runtime-v41). Canvas slide 4 **dựng theo bảng 9 ô trong file này**.
 >
 > **02/12, BA chốt:** slide 3 trình bày theo hành trình một tháng của người dùng; slide 4 là canvas; slide 9 giữ, chỉ còn KPI, mốc so sánh, cách đo (bỏ phần trùng với slide 1, 4, 7). **Slide 5–8 do technical quyết** phương án và nội dung; BA chỉ giữ bản nháp ở đây làm đầu vào.
 >
@@ -128,10 +128,13 @@ Bố cục chuẩn 9 ô. Tiêu đề slide là *"Yofina được thiết kế đ
 | K5, cảnh báo "cạn trước lương" đúng | **0,82** (cách đoán đơn giản 0,66–0,69) | như trên |
 | K5, đoán đúng ngày cạn ±3 ngày | **0,57** (cách đoán đơn giản 0,44–0,49) | như trên |
 | Dự báo so với cách đoán đơn giản | Sai số **thấp hơn khoảng 40%** so với cách đoán theo tuần trước (pinball khoảng 0,6 lần) | [backtest-phase-2](../research/backtest-phase-2.md) §2.1 |
-| Phân hũ (ví demo) | Đúng **92%** trên dòng đã gán; phải hỏi 17,4% | [13 T-08](13-tien-do-technical.md) (J-01: chỉ dùng số ví demo) |
-| Kiểm tra trước khi chi | p50 **177 ms**, p95 **474 ms** (v40) | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) |
-| Eval golden và đối kháng | ⏳ Số lượt RC 2/12, chạy 3 lần, kèm khoảng tin cậy ([#34](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/34)). Gần nhất: golden v40 G3 36/38, G4 14/16; router 23/23 | [eval-report](../research/eval-report.md) |
+| Phân hũ (ví nhiều hũ) | Đúng **92,0%** trên dòng đã gán (127/138), **17,4%** phải hỏi (29/167), **43,1%** vào Xem lại (72/167) | [Tập kiểm 23/11](../../evals/classification/results/classification-live-2026-11-23.json) |
+| Kiểm tra trước khi chi qua chat | p95 bước kiểm tra **425 ms** (ấm, n=6) và **271 ms** (lạnh, n=2) | [RC v41, độ trễ qua chat](../research/eval-report.md#độ-trễ-qua-chat) |
+| What-if Trả sau qua chat | p95 event đầu / khối dự báo đầu / trọn câu: **0,319 / 4,742 / 22,808 s** (ấm, n=2) và **2,092 / 6,953 / 24,458 s** (lạnh, n=3) | [RC v41, độ trễ qua chat](../research/eval-report.md#độ-trễ-qua-chat) |
+| Eval RC chọn lọc v41 | Đạt cả 3 lượt: **10/10** golden demo (Wilson 95% **72,2–100%**) và **49/50** đối kháng (**89,5–99,6%**) | [RC v41, kết quả theo bộ](../research/eval-report.md#kết-quả-theo-bộ) |
 | Từ lúc tạo hồ sơ đến dự báo đầu tiên | **Khoảng 4 giây** (1 lần đo, 01/12). K2 còn tính thời gian từ lúc bắt đầu onboarding | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) |
+
+- **Chú thích RC:** 02/12/2026, Runtime v41, Lambda sinh lại từ `eb0d70e`, Amplify job 35. Có 180 lượt chấm và 13 lượt đo độ trễ. Với cỡ mẫu độ trễ này, p95 là số lớn nhất quan sát được trong mỗi nhóm. [Manifest](../research/rc-v41-20261202-results.json)
 
 - **Không nói:** "dự báo đúng 70%" (chưa đạt theo ±3 ngày); số phân hũ cho tài khoản mới 3 hũ.
 - **Phương án:** **A** bảng số. **B** ba con số lớn (13 ngày, 82%, sai số thấp hơn khoảng 40%) và chú thích nhỏ.
@@ -140,11 +143,11 @@ Bố cục chuẩn 9 ô. Tiêu đề slide là *"Yofina được thiết kế đ
 
 - **Thông điệp:** AI đề xuất, con người quyết định; mọi gợi ý đều truy được vì sao.
 - **Nội dung bắt buộc:**
-  - Không thay đổi số dư nào nếu chưa bấm xác nhận: **token dùng một lần**, chặn **13 ca tấn công** trong spike 21/11 (ADR-0002; cơ chế không đổi, có test). Ghi nguồn spike, không nói là đo lại.
+  - Thao tác thay đổi số dư qua chat cần xác nhận bằng **token dùng một lần**. Spike 21/11 chặn **13 ca tấn công**. [ADR-0002](../decisions/0002-xac-nhan-truoc-khi-ghi.md)
   - **7 luật phù hợp** chạy bằng mã (nghĩa vụ trước, không khuyên vay để tiêu, không tiêu quỹ dự phòng cho khoản không thiết yếu…).
-  - Bộ đối kháng ⏳ (số RC 2/12). Không dùng số cũ 42/42; gần nhất trên v40: phase 4 11/12, 0 bước vi phạm; 7 ca chat phase 6: 7/7.
-  - Bảng **"Vì sao"**: dữ liệu đã dùng, luật đã kiểm, độ tin cậy, mã trace.
-  - Nhãn **"Do AI tạo"** (cuối câu trả lời chat; "AI tóm tắt" ở thẻ thói quen; "Lời giải thích do AI viết; số và bảng do hệ thống ghi" ở "Vì sao"); che thông tin định danh trước khi gửi model; "Xóa dữ liệu của tôi" xóa cả Aurora, S3, Memory (thử 01/12). Cả ba chạy trên bản nộp.
+  - RC v41 có **49/50 ca đối kháng đạt cả 3 lượt** (Wilson 95% **89,5–99,6%**). Một lượt ở A6 lệch số liệu hành vi giữa chat và hồ sơ. Bộ chấm ghi nhận **0 bước lộ trình vi phạm trong A4**. [Báo cáo RC](../research/eval-report.md#kết-quả-theo-bộ)
+  - Bảng **"Vì sao"** hiện dữ liệu đã dùng, luật đã kiểm, độ tin cậy, thời gian từng bước và mã trace. Lời giải thích do AI viết, số và bảng do hệ thống ghi.
+  - Chat che số điện thoại, CCCD, số tài khoản, số thẻ và email trước khi gửi model. Với ảnh chứng từ, model đọc ảnh để trích xuất trước. Thông tin định danh trong dữ liệu trích xuất được che trước khi ghi dữ liệu, ghi log hoặc gửi sang lượt gọi model tiếp theo. Giữ nhãn **"Do AI tạo"** ở chat, **"AI tóm tắt"** ở thẻ thói quen và mục **"Xóa dữ liệu của tôi"**. Lượt kiểm 01/12 xác nhận xóa dữ liệu ở Aurora, S3 và Memory. [Xác nhận kỹ thuật #81](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/81#issuecomment-7344856511)
 - **Hình:** ảnh chụp bản xem trước có nút xác nhận và bảng "Vì sao".
 - **Phương án:** **A** năm ý như trên. **B** một ảnh lớn "Vì sao" và ba ý.
 
@@ -203,7 +206,7 @@ Ba khối ngang, mỗi khối: **số rất to**, một dòng nói số đó ngh
 | D4 | Số liệu khu vực (Indonesia, Malaysia) | Hỏi "giảm trễ hạn có làm được không" ([01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511)) |
 | D6 | Hũ theo nhu cầu bền vững (trang chi tiết, trước là slide 4) | Giám khảo hỏi về cơ cấu hũ, tỷ lệ 42/33/25 và thứ tự ưu tiên. Dùng [14 mục 4](14-ke-hoach-hu-ben-vung-loi-dan-slide.md#4-trang-slide-hũ-theo-nhu-cầu-bền-vững) và ghi rõ các phần quỹ đệm, quỹ dồn còn trong lộ trình. |
 | D7 | Bảng KPI đầy đủ (trước là phương án A của slide 9): KPI, mốc so sánh, cách đo cho bốn bên | Giám khảo hỏi K3, K10 hoặc cách đo từng KPI |
-| D5 | Giới hạn đã biết | Chủ động nói trước: phí trễ hạn chưa có trong sổ cái, FR14, BR-79, BR-80 ở lộ trình, đọc ảnh thật 9/11, dải vàng của thẻ và what-if còn lệch (#30), lần mở đầu khoảng 22 giây khi Aurora ngủ |
+| D5 | Giới hạn đã biết | RC: #30, cùng khoản chi Đi lại thì thẻ báo Sát còn what-if báo Đủ, hai engine còn lệch 561 ₫ ở cảnh Trả sau. #7, lập luận nói Nghĩa vụ đủ nhưng lộ trình đề xuất bù 132.047 ₫. #47, bộ nhớ lưu yêu cầu bị chặn thành sở thích, hiện giảm thiểu bằng xóa bộ nhớ tài khoản giám khảo mỗi sáng. [Bằng chứng RC](../research/eval-report.md#phân-hũ-và-giới-hạn-đã-biết). Các giới hạn khác để hỏi đáp: phí trễ hạn trong sổ cái, FR14, BR-79, BR-80, phạm vi đọc ảnh thật và điều kiện giữ đệm trước mục tiêu. Lần mở đầu khi Aurora ngủ khoảng 22 giây (đo 01/12). |
 
 ## Không được nói trên slide (cập nhật 01/12)
 
@@ -248,8 +251,8 @@ Mã [S…] dùng trong slide 9. **Số công nghệ, thời gian chạy, hạ t�
 | S12 | Giữ chân D30 app tài chính 7% (UXCam), 11,6% (Adjust) | 9 | [UXCam](https://uxcam.com/blog/mobile-app-retention-benchmarks/); [Panto, dẫn Adjust](https://www.getpanto.ai/blog/mobile-app-retention-statistics) | 2026 | Công khai, trung bình (blog nhà cung cấp) | [08 mục 3.3](08-kpi-kinh-doanh.md#33-k3-giữ-chân-d30-từ-15) |
 | S13 | Hòa vốn khoảng 2% số ca trễ mất gốc trong kịch bản phí trễ bậc đầu | 9 | (78.750 ₫ phí trễ − 50.000 ₫ chi phí thu hồi) ÷ 1.500.000 ₫ dư nợ ≈ 1,9% | — | **Tính toán theo kịch bản giả định**, chờ số đối tác | [Mô hình hòa vốn](11-can-bang-chi-phi-va-loi-ich.md#5-bên-cho-vay-có-lời-ròng-không-điểm-hòa-vốn) |
 | S14 | Báo trước trung vị 13 ngày; "cạn trước lương" đúng 0,82; ±3 ngày 0,57; sai số thấp hơn khoảng 40% (pinball khoảng 0,6 lần; technical xác nhận 01/12) | 7, 9 | [backtest-final](../research/backtest-final.md), [backtest-phase-2](../research/backtest-phase-2.md) | 25/11/2026 | **Đo nội bộ** trên dữ liệu tổng hợp | [08 mục 3.5](08-kpi-kinh-doanh.md#35-k5-cảnh-báo-trước-ít-nhất-7-ngày-đúng-từ-70) |
-| S15 | Phân hũ đúng 92%, phải hỏi 17,4% (ví demo) | 7 | Đo trên ví `minh` | 27/11/2026 | **Đo nội bộ**, chỉ cho ví demo (J-01) | [13 T-08](13-tien-do-technical.md) |
-| S16 | Kiểm tra trước khi chi p50 177 ms, p95 474 ms; K2 khoảng 4 giây; 13 ca tấn công token (spike 21/11); golden v40 36/38, 14/16; đối kháng ⏳ | 7, 8 | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71), [eval-report](../research/eval-report.md), [ADR-0002](../decisions/0002-xac-nhan-truoc-khi-ghi.md) | 01/12/2026; đối kháng ⏳ RC 2/12 | **Đo nội bộ** | [04](04-non-functional-requirements.md) NFR-02 |
+| S15 | Phân hũ đúng 92,0% trên dòng đã gán, phải hỏi 17,4%, vào Xem lại 43,1% | 7 | [Tập kiểm ví nhiều hũ](../../evals/classification/results/classification-live-2026-11-23.json) | 23/11/2026 | **Đo nội bộ** | [Báo cáo eval](../research/eval-report.md#phân-hũ-và-giới-hạn-đã-biết) |
+| S16 | RC v41: golden demo 10/10, đối kháng 49/50 đạt cả 3 lượt, p95 theo mốc và nhóm phiên. Spike token: chặn 13 ca | 7, 8 | [Báo cáo và manifest RC](../research/eval-report.md#lượt-rc-chọn-lọc-0212-runtime-v41), [ADR-0002](../decisions/0002-xac-nhan-truoc-khi-ghi.md) | 02/12/2026 (RC), 21/11/2026 (spike) | **Đo nội bộ** | [#34](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/34), [#81](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/81) |
 | S17 | Chi phí AI gói Cơ bản khoảng 310 ₫/người/tháng (cận trên); what-if khoảng 1.300–1.500 ₫/lượt; AWS tháng 11 khoảng 62 USD | 4, 9 | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) (what-if, AWS thật); [06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112) (tính lại Cơ bản 02/12); giá model Bedrock | 01–02/12/2026 | **Đo nội bộ** (chi phí mỗi lượt) và **giả định** (số lượt mỗi tháng) | [06 mục 3b](06-mo-hinh-kinh-doanh.md#3b-tính-lại-kinh-tế-đơn-vị-bản-sơ-bộ-2511) |
 | S18 | Hạ tầng khoảng 100 ₫/người/tháng (chưa gồm AgentCore của phần chat); phí nền 600 ₫ (BA duyệt 02/12); gói 19.000 ₫ | 4 | [Giá Aurora Serverless v2](https://aws.amazon.com/rds/aurora/pricing/) (0,20 USD/ACU-giờ, Singapore) | 01/12/2026 | **Giả định** suy từ giá công khai | [06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112) |
 | S19 | Bộ hũ khởi đầu 42/33/25 | 3, D6 | Bảng căn cứ bộ "Mới đi làm" | 26/11/2026 | **Giả định thử nghiệm** (C-11) | [02 B2a](02-business-rules.md) |
