@@ -35,7 +35,7 @@ Ký hiệu: ✅ đạt (có bằng chứng) · ◐ chạy được nhưng còn t
 | FR9 | Nạp ảnh, CSV | ◐ | CSV 50/50; chống trùng; nạp chứng từ ngoại tệ quy đổi VND | OCR ảnh thật 9/11 (v25), r08 đạt ở v26, dự kiến 10/11; chốt ở lượt RC (Q9) |
 | FR10 | Hồ sơ hành vi, bộ nhớ | ◐ | `minh` có 3 nhận xét khớp sổ cái; xóa dữ liệu, xóa bộ nhớ chạy; bộ nhớ sửa gốc (Haiku 4.5), golden bộ nhớ đạt | Theo dõi ca `memory-state-preference`; `turn_persist_timeout` |
 | FR11 | Bảng "Vì sao" | ✅ | Đi cảnh 2: 4 nguồn, 8 luật, `trace_id`; trace người khác bị từ chối | — |
-| FR12 | Suitability, xác nhận | ✅ | 13 ca tấn công token bị chặn; đối kháng 16/16, 12/12, 14/14; **luật thứ bảy `emergency_not_for_discretionary`** đã vá lỗ hổng hũ Dự phòng | Ngưỡng nghĩa vụ trên thu nhập chờ C-03 (T-06) |
+| FR12 | Suitability, xác nhận | ✅ | 11 ca tấn công token bị chặn; đối kháng 16/16, 12/12, 14/14; **luật thứ bảy `emergency_not_for_discretionary`** đã vá lỗ hổng hũ Dự phòng | Ngưỡng nghĩa vụ trên thu nhập chờ C-03 (T-06) |
 | FR13 | Bản tin chủ động | ◐ | Có thẻ chủ động và bản tin ("Hũ Ăn uống dự kiến cạn ngày 23/11"); trên app 26/11 (v31) thẻ chủ động duy nhất là Ăn uống | Nút "Hỏi vì sao" của bản tin sửa sau v31 (vào v32), chưa kiểm lại trên app |
 | FR14 | Cảnh báo khoản chuyển lệch thói quen | ⏳ | Không có trong code (phase 5 ghi "nếu kịp", nằm trong thứ tự cắt) | **Lộ trình sau hạn nộp** (chủ dự án chốt 30/11, [#55](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/55)) |
 | FR15 | Bảng vận hành, trace | ◐ | Trace 18 bước qua REST; tài khoản ngoài nhóm `ops` bị từ chối | Mở từ "Vì sao" đã kiểm trên app 26/11 (v31, v32); Transaction Search chưa bật |

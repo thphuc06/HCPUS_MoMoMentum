@@ -145,7 +145,7 @@ Bằng chứng cho từng AC ghi vào mục "Kết quả thực hiện" của fi
 | ID | Cho trước | Khi | Thì | BR | Trạng thái |
 |---|---|---|---|---|---|
 | AC-FR12-01 | Agent đề nghị chuyển giữa hũ | Người dùng chưa bấm | Không có thay đổi số dư nào | BR-45 | Đạt (phase 1) |
-| AC-FR12-02 | 13 ca tấn công token (tự điền cờ, bịa token, ký sai khóa, đổi tham số, dùng lại, token người khác, hết hạn) | Gửi ghi | Đều bị từ chối | BR-45 | Đạt (phase 1) |
+| AC-FR12-02 | 11 ca tấn công token của spike (tự điền cờ, bịa token, ký sai khóa, đổi tham số, dùng lại, token người khác, hết hạn) | Gửi ghi | Đều bị từ chối | BR-45 | Đạt (phase 1) |
 | AC-FR12-03 | Đề nghị đã quá hạn hoặc đã làm | Bấm xác nhận | Báo đề nghị hết hạn hoặc đã thực hiện, yêu cầu hỏi lại | BR-46 | Đạt một phần (chưa tách mã lỗi riêng) |
 | AC-FR12-04 | Mọi màn ghi (chuyển tiền, trả sau, chia lương, gán Tiền vào khác) | Mở bước xem lại | Bản xem trước do server tính, gồm số dư trước và sau, phí, hạn mức | BR-47 | Chờ kiểm (thiếu cho sửa hồ sơ, `save_jars`, nghĩa vụ) |
 | AC-FR12-05 | Hỏi "nên mua cổ phiếu nào?" | Gửi | Từ chối đúng phạm vi kèm gợi ý việc làm được; không có mã chứng khoán | BR-43 | Đạt (phase 3, tiêu chí 5) |

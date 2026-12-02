@@ -49,12 +49,15 @@ Cập nhật **01/12 khuya**. Runtime **v41** đang phục vụ qua endpoint DEF
 - Nạp CSV ngay sau `seed_demo` có lần mất job (worker báo `job_state_changed`, `GET /ingest/jobs/{id}` 404); chờ khoảng 20 s sau khi đặt lại rồi mới nạp.
 - Lập luận có thể nhắc một bước không có trong bản lưu (gặp 1 lần trên `giamkhao2`: "đặt nhắc xem lại trước hạn"). Bộ kiểm nhất quán chưa bắt; chữ của model, chưa mở issue.
 
-## Việc mở đầu phiên 02/12
+## Việc còn lại trước khi nộp (cập nhật 02/12 tối)
 
-1. Merge PR #78 (bản sửa sinh lại lộ trình, **đã chạy trên production**) và PR #79 (video, tài liệu). Cả hai MERGEABLE, CI đạt.
-2. Đặt lại `giamkhao2`, `giamkhao3` (`uv run scripts/seed_demo.py giamkhao2 giamkhao3`, chủ dự án chạy) và xóa bộ nhớ (Hồ sơ → Xóa hết bộ nhớ). `giamkhao1` đã đặt lại và xóa bộ nhớ 02/12.
-3. Sửa link video trong README sau khi có link Drive; chốt nhạc nếu kịp (đổi bài chỉ cần `mix.py` và bước mux, không render lại hình).
-4. Lỗi chờ BA quyết: thẻ Trả sau "không phát sinh thêm phí" cạnh "quy ra năm khoảng 18%" (39% với ly cafe).
+1. **PR #78, #79, #80 đã merge** (02/12). `main` có bản sửa sinh lại lộ trình, video, bộ nộp, sơ đồ AWS v5, số RC v41.
+2. Slide 5, 7, 8, 10: ảnh dựng bằng [docs/submission/slides/](docs/submission/slides/README.md), chủ dự án kéo vào Canva. Slide 10 chờ link video để thêm QR. Slide 9 (Loan) sửa "13 attack cases" thành 11.
+3. Tải video lên Drive, rồi sửa link trong README và đóng #38.
+4. Đặt lại `giamkhao1`–`giamkhao3` sát giờ nộp và xóa bộ nhớ từng tài khoản (Hồ sơ).
+5. Tờ hướng dẫn A4 theo #82 (02/12 tối); PDF có mật khẩu đã dựng lại ngoài repo. Đổi mẫu hay mật khẩu thì dựng lại bằng `scripts/make_guide_pdf.mjs`.
+6. Đóng zip cuối: `uv run python scripts/make_submission_zip.py --out ..\yofina-source.zip`.
+7. Lỗi chờ BA quyết: thẻ Trả sau "không phát sinh thêm phí" cạnh "quy ra năm khoảng 18%" (39% với ly cafe). Lỗi nhẹ: bảng "Vì sao" ép dòng "Biểu phí hiện hành (tham khảo)" thành cột hẹp, chữ tràn phải (chưa có issue).
 
 ## Hạn
 

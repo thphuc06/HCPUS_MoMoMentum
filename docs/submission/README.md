@@ -28,3 +28,5 @@
 3. Đổi mật khẩu demo thì chạy lại cả hai bước. Đặt lại dữ liệu và xóa bộ nhớ ba tài khoản trước khi nộp.
 
 Nội dung tờ khớp lượt quay video trên Runtime v41 (01–02/12/2026): 8 bước theo thứ tự của video, đường vào màn nạp tệp là Hồ sơ → Nạp dữ liệu.
+
+Slide 5, 7, 8, 10: script và nguồn số ở [slides/README.md](slides/README.md).

@@ -665,7 +665,7 @@ Cách phổ biến trong framework agent là **interrupt/resume**: agent dừng 
 | Ai thực hiện việc ghi | Agent, sau khi được duyệt | **Server** (REST `ledger`), sau khi kiểm token |
 | Bằng chứng người dùng đã duyệt | Cờ `approved` gửi lại cho agent | **Token ký HMAC dùng một lần**, gắn với người dùng, đúng tham số và hạn 2 phút |
 | AI có thể tự duyệt không | Có rủi ro (prompt injection điền cờ) | **Không**: AI không bao giờ cầm token, và không nằm trên đường ghi |
-| Đã kiểm | — | 13 ca tấn công bị chặn (bịa token, dùng lại, đổi tham số, token người khác, hết hạn…) |
+| Đã kiểm | — | 11 ca tấn công bị chặn (bịa token, dùng lại, đổi tham số, token người khác, hết hạn…) |
 
 Một câu để nói với giám khảo: **"AI đề xuất, con người quyết định, máy chủ thực thi, và AI không thể tự duyệt cho chính mình."**
 

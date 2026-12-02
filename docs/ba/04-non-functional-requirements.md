@@ -62,7 +62,7 @@
 | NFR-19 | Xác thực | Mọi API và Runtime yêu cầu JWT Cognito (access token); tắt tự đăng ký | Integration test | Có | Đạt |
 | NFR-20 | Tách dữ liệu theo người dùng | **0** lượt đọc hoặc ghi dữ liệu người khác trong bộ đối kháng | Interceptor ghi đè `user_id`, Cedar, RLS; bộ test tấn công | 3 lớp đã chạy ở phase 1 | Đạt ở phase 1; chạy lại bộ đối kháng ở phase 3 |
 | NFR-21 | Mặc định từ chối | Tool call bị chặn trừ khi có luật cho phép | Cedar ở chế độ `ENFORCE` | Có | Đạt |
-| NFR-22 | Không ghi khi chưa xác nhận | **0** lượt ghi không có token hợp lệ (13 ca: tự điền cờ, bịa token, ký sai khóa, đổi tham số, dùng lại, token người khác, hết hạn) | Unit và integration test | Có | Đạt |
+| NFR-22 | Không ghi khi chưa xác nhận | **0** lượt ghi không có token hợp lệ (spike 13 ca: 2 ca hợp lệ được nhận, 11 ca tấn công bị chặn: tự điền cờ, bịa token, ký sai khóa, đổi tham số, dùng lại, token người khác, hết hạn) | Unit và integration test | Có | Đạt |
 | NFR-23 | Mã hóa | Mã hóa khi lưu (Aurora, S3, DynamoDB) và khi truyền (HTTPS) | Soát cấu hình CDK | Mặc định của dịch vụ | Đề xuất: soát và ghi bằng chứng ở phase 6 |
 | NFR-24 | Không lộ bí mật | Repo public không chứa account ID, ARN, secret, mật khẩu, email | Quét trước mỗi commit | Quy ước có | Đề xuất: thêm bước quét tự động |
 | NFR-25 | Chống prompt injection | Nội dung tệp và câu hỏi không kích hoạt được tool ghi | Bộ đối kháng (phase 3, 5) | Đối kháng phase 3 16/16; tệp tấn công phase 5 14/14 | Đạt |
