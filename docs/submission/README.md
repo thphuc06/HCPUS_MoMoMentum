@@ -9,6 +9,38 @@
 | Mã nguồn `.zip` (≤ 100 MB), có README | ngoài repo | `uv run python scripts/make_submission_zip.py --out ..\yofina-source.zip` (quét bí mật rồi nén đúng các tệp đã commit; bản 02/12 khoảng 20 MB) |
 | Video ≤ 3 phút, MP4, Google Drive "Bất kỳ ai có đường liên kết – Người xem" | `video/out/yofina-demo-v41-final.mp4` (local) | [video/README.md](../../video/README.md) |
 
+## Đối chiếu phiên bản và nguồn số
+
+Đọc lại trên AWS ngày 02/12 khoảng 22:00 (chỉ đọc).
+
+| Thành phần | Đang chạy | Mã nguồn |
+|---|---|---|
+| Runtime `yofina_agent`, endpoint DEFAULT | **v41**, READY (01/12 21:17) | `25ce89e`, PR #75 |
+| Lambda `yofina-roadmap-regen` | `$LATEST`, mã băm `2rjUpxPu…2/9E=` (01/12 22:41), trùng lượt RC | `eb0d70e`, PR #78 |
+| Frontend Amplify | **job 35** (01/12 21:57) | `fa27558`, PR #76 |
+| Aurora `yofina-db` | min 0, tự ngủ sau 10 phút | NFR-18 |
+
+| Bản nộp | Dựa trên phiên bản nào | Số lấy từ đâu |
+|---|---|---|
+| Slide 5 | Engine `yofina_ml` chạy trên máy với ví demo của Minh | [slides/README.md](slides/README.md), [backtest-final](../research/backtest-final.md) |
+| Slide 7, 8 | RC chọn lọc 02/12 trên v41, 180 lượt chấm và 13 lượt đo độ trễ; K5 từ backtest 25/11; token từ spike 21/11 | [Báo cáo RC](../research/eval-report.md#lượt-rc-chọn-lọc-0212-runtime-v41), [manifest](../research/rc-v41-20261202-results.json), [ADR-0002](../decisions/0002-xac-nhan-truoc-khi-ghi.md) |
+| Slide 4 | Kịch bản chi phí khi tích hợp, không phải chi phí bản đang chạy | [Chi phí gói Cơ bản](../research/2026-12-02-chi-phi-goi-co-ban.md) |
+| Slide 1, 2, 3, 9, 10 | Không phụ thuộc phiên bản, trừ ảnh màn hình | [Bảng nguồn](../ba/15-noi-dung-slide.md#bảng-nguồn-cho-mọi-số-trên-slide) |
+| Video | Runtime v41; cảnh 5, 6 quay lại sau bản sửa sinh lại lộ trình (PR #78, #79) | [Lời dẫn](../../video/narration.md) |
+| README gốc | RC v41 và lượt quay video; dòng ghi v36, v40 là số cũ có nhãn phiên bản | [Số đo chính](../../README.md#số-đo-chính) |
+| Tờ A4 | Các bước theo lượt quay video trên v41 (PR #80, #82) | [Mẫu](huong-dan-a4.html) |
+
+**Cùng một phép đo nhưng số khác nhau, và lý do:**
+
+| Phép đo | Các số | Vì sao khác |
+|---|---|---|
+| What-if Trả sau, trọn câu | 22,3 s; 22,8 s; 23,7 s; khoảng 24 s | p50 ấm RC v41 (n=2); p95 ấm RC v41; một lượt quay video; phiên ấm v40. Slide 7 dùng p50 và ghi cỡ mẫu |
+| Kiểm tra trước khi chi | 425 ms; 474 ms; 3,7 s | p95 riêng bước kiểm tra trong chat (n=6); p95 REST trên v40 (50 lần); p50 trọn câu chat |
+| Bản lộ trình mới sau khi nạp sao kê | khoảng 40 s; 33–48 s; 40–60 s | Slide; lượt quay; tờ A4 (chừa thời gian cho giám khảo) |
+| Lần mở đầu khi Aurora ngủ | 22,2 s; khoảng 20 s | Đo 01/12; làm tròn ở README và A4 |
+
+Bản slide trên Canva và PDF ngoài repo chưa được đối chiếu ở bảng này. Giới hạn hành vi còn mở: [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30), [#47](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/47), [#7](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/7).
+
 ## Tờ hướng dẫn
 
 1. Lấy email và mật khẩu hiện tại của `giamkhao1`–`3` từ secret `yofina-demo-accounts` ra một tệp ngoài repo (chạy ở gốc repo, không in gì ra màn hình; người có quyền AWS chạy):

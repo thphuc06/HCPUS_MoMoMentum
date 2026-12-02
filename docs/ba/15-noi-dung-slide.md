@@ -234,7 +234,7 @@ Ba khối ngang, mỗi khối: **số rất to**, một dòng nói số đó ngh
 
 ## Bảng nguồn cho mọi số trên slide
 
-Mã [S…] dùng trong slide 9. **Số công nghệ, thời gian chạy, hạ tầng (S14–S18, nội dung slide 5–8) chờ technical kiểm ở [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)**; số chốt sẽ ghi vào HANDOFF, BA đối chiếu rồi sửa file này. Cột "Loại": **công khai** (bên ngoài, có link), **đo nội bộ** (chạy trên sản phẩm hoặc dữ liệu tổng hợp, có file trong repo), **giả định** (phải nói là giả định khi trình bày). Chân mỗi slide ghi tên nguồn rút gọn.
+Mã [S…] dùng trong slide 9. **Số công nghệ, thời gian chạy, hạ tầng (S14–S18, nội dung slide 5–8) đã được technical kiểm** ở [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) và [#81](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/81); phiên bản dùng chung ở [bảng đối chiếu](../submission/README.md#đối-chiếu-phiên-bản-và-nguồn-số). Cột "Loại": **công khai** (bên ngoài, có link), **đo nội bộ** (chạy trên sản phẩm hoặc dữ liệu tổng hợp, có file trong repo), **giả định** (phải nói là giả định khi trình bày). Chân mỗi slide ghi tên nguồn rút gọn.
 
 | Mã | Số | Slide | Nguồn gốc | Ngày | Loại, độ tin cậy | Tài liệu BA |
 |---|---|---|---|---|---|---|
