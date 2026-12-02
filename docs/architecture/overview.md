@@ -44,20 +44,34 @@ Bảng đầy đủ, có cột "vì sao" và nguồn: [ADR-0004](../decisions/00
 
 ## Kiến trúc AWS (§8)
 
-**Sơ đồ hiện hành — bản tiếng Anh v4, cập nhật 02/12/2026, đối chiếu code/CDK tại `fa7bf15`.** Đây là sơ đồ implementation, không phải kết quả kiểm kê trực tiếp tài nguyên AWS.
+**Sơ đồ hiện hành — bản tiếng Anh v5, cập nhật 02/12/2026, đối chiếu code/CDK tại `6813eba`.** Đây là sơ đồ implementation, không phải kết quả kiểm kê trực tiếp tài nguyên AWS. Khổ 16:9, đặt thẳng vào slide được.
 
 [![Yofina Foresight AWS architecture](yofina-aws-architecture.png)](yofina-aws-architecture.svg)
 
 Mở hoặc tải: [PNG](yofina-aws-architecture.png) · [SVG vector](yofina-aws-architecture.svg).
 
-Phần trên thể hiện luồng gọi và phụ thuộc chính; bốn hàng dưới tách riêng từng luồng nền. Aurora và EventBridge lặp lại ở các hàng là cùng tài nguyên dùng chung, không phải các deployment khác nhau. Nét đứt thể hiện phụ thuộc hỗ trợ; sơ đồ lược bỏ đường phản hồi và các liên kết vận hành phụ.
+Nửa trên là đường tương tác (web → agent → tool), nửa dưới là năm luồng nền, mỗi cột một luồng, đáy là dữ liệu dùng chung. Khối xanh lá là chỗ có gọi Amazon Bedrock, ghi model chính / dự phòng theo `llm_defaults.json`; khối tím xanh là engine ML chạy trong Lambda. Các khối Bedrock lặp lại là cùng một dịch vụ. Sơ đồ sinh bằng [make_aws_diagram.mjs](../../scripts/make_aws_diagram.mjs): đổi hạ tầng hay model thì sửa ở đó rồi chạy lại.
+
+Lược bỏ cho dễ đọc: đường phản hồi; phân hũ và chốt nạp tệp cũng phát hoặc kích hoạt dự báo (ledger và ingest API gọi `yofina-forecast-batch`, `yofina-classify` phát sự kiện lên bus); ledger đọc và xóa AgentCore Memory, tệp nạp theo yêu cầu của người dùng; Runtime đọc SSM và đếm lượt gọi model ở DynamoDB.
+
+| Nơi gọi Bedrock | Vai trong `llm_defaults.json` | Model (chính / dự phòng) |
+|---|---|---|
+| AgentCore Runtime | `router`, `planner`, `small` | Haiku 4.5 / Nova 2 Lite; Sonnet 4.6 / Kimi K3; Nova 2 Lite / Haiku 4.5 |
+| Guardrails (Runtime gọi `ApplyGuardrail`) | – | Guardrail bậc STANDARD |
+| AgentCore Memory (trích xuất, hợp nhất) | `MEMORY_MODEL_ID` | Haiku 4.5 |
+| `yofina-ingest` | `ingest`, `ingest_columns`, `embedding` | Sonnet 4.6 / Kimi K3; Nova 2 Lite / Haiku 4.5; Cohere Embed Multilingual v3 |
+| `yofina-classify` | `small`, `embedding` | Nova 2 Lite / Haiku 4.5; Cohere Embed Multilingual v3 |
+| `yofina-roadmap-regen` | `planner` | Sonnet 4.6 / Kimi K3 |
+| `yofina-forecast-batch` (câu nhận xét hành vi) | `small` | Nova 2 Lite / Haiku 4.5 |
+
+`yofina-forecast`, `yofina-on-transaction`, `yofina-ledger`, `yofina-ingest-api` không có quyền gọi Bedrock.
 
 - **Chat** gọi thẳng AgentCore Runtime qua AG-UI/SSE. Router, planner, verifier là các vai trong harness do code điều phối. Bedrock, AgentCore Memory và Guardrails là dịch vụ phụ thuộc trong vùng logic “Agent layer”, không nằm bên trong Runtime.
 - **Guardrails**: code chạy kiểm đầu vào song song với router; đầu ra kiểm văn bản trước khi phát. Không kiểm số liệu trong khối UI/tool result bằng Guardrails. Vì vậy sơ đồ thể hiện phụ thuộc, không vẽ chuỗi Guardrails → router như các bước chạy tuần tự.
 - **REST** có ba backend: ledger cho ví, giao dịch, lộ trình và xác nhận; forecast cho `/affordability`, `/resilience*`, `/profile/behavior`; ingest API cho upload permit, tiến độ, duyệt và chốt dữ liệu. Các route dùng JWT Cognito.
 - **MCP**: Gateway xác thực JWT → interceptor ghi đè `user_id` → Cedar kiểm quyền → Lambda. Sáu nhóm tool dùng ba backend: `ledger`/`planner`/`knowledge`/`audit` dùng chung ledger; `forecast` và `ingest` dùng backend riêng.
 - **Nạp tệp**: browser lấy presigned POST từ ingest API rồi tải thẳng lên S3. S3 ObjectCreated → SQS → ingest worker phân tích/phân loại và lưu dòng chờ duyệt; chốt giao dịch qua ingest API sau xác nhận. Worker nằm trong luồng xử lý, không nằm trong tầng lưu trữ.
-- **Dự báo / lộ trình**: hai queue riêng nhận sự kiện từ cùng `yofina-bus`; `yofina-on-transaction` cập nhật dự báo, `yofina-roadmap-regen` tạo lộ trình đề xuất. Pipeline đêm dùng Scheduler → Step Functions → forecast batch theo từng người dùng.
+- **Dự báo / lộ trình / phân hũ**: ba queue riêng nhận sự kiện từ cùng `yofina-bus`; `yofina-on-transaction` cập nhật dự báo, `yofina-roadmap-regen` tạo lộ trình đề xuất, `yofina-classify` phân hũ cho giao dịch chưa có hũ. Pipeline đêm dùng Scheduler → Step Functions → forecast batch theo từng người dùng; batch phát `behavior.changed` để kích hoạt sinh lại lộ trình.
 
 Đối chiếu tại các điểm triển khai:
 
@@ -70,8 +84,10 @@ Phần trên thể hiện luồng gọi và phụ thuộc chính; bốn hàng d�
 | API nạp, S3 → SQS → worker | [ingest-stack.ts](../../infra-cdk/lib/ingest-stack.ts) |
 | Sự kiện dự báo và pipeline đêm | [forecast-pipeline.ts](../../infra-cdk/lib/forecast-pipeline.ts) |
 | Trigger và queue sinh lại lộ trình | [roadmap-regen.ts](../../infra-cdk/lib/roadmap-regen.ts) (`ROADMAP_TRIGGERS`) |
+| Phân hũ tự động | [classify.ts](../../infra-cdk/lib/classify.ts) |
+| Model theo vai | [llm_defaults.json](../../libs/yofina_core/src/yofina_core/llm_defaults.json), `*LlmRoles` trong `infra-cdk/lib/` |
 
-Icon dịch vụ lấy từ [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/); Guardrails, Cedar và Scheduler dùng biểu tượng thành phần minh họa. SVG nhúng icon, không phụ thuộc URL ảnh ngoài. Đã kiểm ảnh render và giao cắt chữ–đường nối/chữ–icon ở tọa độ xuất.
+Icon ở [icons/](icons/): 18 icon lấy nguyên từ bộ [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) bản 31/07/2026 (Scheduler và Parameter Store là icon tài nguyên, dạng nét không nền). Chỉ `guardrails`, `cedar-policy` và `ml-engine` tự vẽ vì bộ này không có icon riêng. SVG nhúng icon, không phụ thuộc URL ảnh ngoài. Script kiểm chữ tràn thẻ, chữ chồng chữ và đường nối cắt qua chữ.
 
 Hạ tầng tự viết bằng CDK; khung FAST chỉ để tham khảo — xem [project-structure.md](project-structure.md). Bảy stack ở `ap-southeast-1`: `YofinaFoundation`, `YofinaData`, `YofinaIdentity`, `YofinaFrontend`, `YofinaTools`, `YofinaAgent`, `YofinaIngest` ([khai báo CDK](../../infra-cdk/bin/yofina.ts), [danh mục tài nguyên](../aws-resources.md)). Không đưa WAF, Knowledge Bases, AgentCore Evaluations, CloudTrail hay khóa KMS riêng vào sơ đồ triển khai; lý do và khác biệt với proposal ở [ADR-0004](../decisions/0004-lech-so-voi-proposal.md).
 
