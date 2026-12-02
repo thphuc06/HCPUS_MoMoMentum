@@ -3,6 +3,7 @@
 Script triển khai và tiện ích (deploy frontend, nạp dữ liệu persona, đặt lại tài khoản demo...). Proposal §14, §13 (nút đặt lại cho giám khảo).
 
 - `gen_contracts.mjs`: sinh Zod (`frontend/src/contracts/blocks.ts`) từ `contracts/blocks/*.schema.json`; `--check` báo lệch. Xem [contracts/README.md](../contracts/README.md).
+- `make_aws_diagram.mjs`: dựng sơ đồ kiến trúc AWS (`docs/architecture/yofina-aws-architecture.svg` và `.png`) từ dữ liệu trong script và `docs/architecture/icons/`; kiểm chữ tràn, chữ chồng, đường cắt chữ. Cần Chrome (`CHROME_PATH`).
 - `migrate.py`: gọi Lambda `yofina-migrator` chạy `db/migrations/*.sql` chưa chạy (`--dry-run` chỉ liệt kê); `--seed` nạp `db/seed/*.sql` (bảng tra `tx_type_map`, `fee_schedules`, `jar_templates`; version `seed_<tên>_<sha256 8 ký tự>`, viết lại được). Xem [../db/README.md](../db/README.md).
 - `db_local_check.py`: chạy thử mọi migration và seed trên PostgreSQL cục bộ (pgserver, Python 3.12 tự ghim) rồi kiểm RLS, ràng buộc, quyền và hàm đọc; không gọi AWS. `uv run scripts/db_local_check.py`.
 - `seed_demo.py` (luồng B): gán nhóm Cognito `persona-*` cho 6 tài khoản demo theo `data/personas/accounts.json` (và nhóm `ops` chỉ cho tài khoản trong `ops_accounts`, hiện là `minh`; gỡ `ops` khỏi mọi tài khoản demo khác, từ chối `giamkhao*`) rồi đăng nhập SRP từng tài khoản và gọi `POST /demo/reset` (xóa dữ liệu của chính tài khoản đó, sinh lại persona, đặt đồng hồ mô phỏng về ngày neo). Chạy lại bao nhiêu lần cũng được: `uv run scripts/seed_demo.py [tài khoản...]`.

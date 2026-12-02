@@ -1,5 +1,7 @@
 # 13. Tiến độ technical theo yêu cầu BA
 
+> **02/12:** đồng bộ theo HANDOFF 01/12 tối (Runtime **v41**, Amplify job 35, golden v40 G3 36/38, G4 14/16) và trả lời [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71); mục 4c, 5 cập nhật. Mục 2, 3 vẫn theo 26/11.
+>
 > **Cập nhật lần cuối: 26/11/2026 tối** (mục 2 và 3 theo HANDOFF "Trạng thái tối 26/11": bản đang chạy `84e21b5`, Runtime v33, kiểm trên app 18:53–19:07; lần trước cùng tối theo `1303eaf`, Runtime v32; trước nữa 26/11 sáng, phần bộ hũ đối chiếu mã ở `c00eec0`). Lần trước 25/11 sáng, đã đối chiếu thêm HANDOFF rạng sáng 25/11 và [kế hoạch phase 6](../plan/phases/phase-6-danh-gia-dong-goi.md) (Runtime v27). Chi tiết lỗi ở mục 4a., đối chiếu với [HANDOFF](../../HANDOFF.md) và mục "Kết quả thực hiện" của [phase 2](../plan/phases/phase-2-vi-va-du-bao.md), [phase 3](../plan/phases/phase-3-what-if-va-kiem-tra.md#kết-quả-thực-hiện), [phase 4](../plan/phases/phase-4-chong-chiu-lo-trinh.md#kết-quả-thực-hiện), [phase 5](../plan/phases/phase-5-nap-du-lieu-ho-so-trace.md#kết-quả-thực-hiện) (Runtime `yofina_agent` v23). **Hạn nộp thật 03/12**; việc của team theo dõi trên GitHub Issues (issue tổng [#2](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/2)).
 > File này là **bảng điều khiển** cho BA: xem nhanh yêu cầu nào đã chạy, còn lỗi gì, và việc nào BA cần báo lại cho bên technical. Trạng thái chi tiết từng dòng vẫn nằm ở file gốc (02, 03, 04, 05, 07, 09).
 
@@ -27,7 +29,7 @@ Ký hiệu: ✅ đạt (có bằng chứng) · ◐ chạy được nhưng còn t
 | FR3 | Dự báo theo hũ | ✅ | Backtest: pinball bằng 0,64 lần mốc so sánh; độ phủ khoảng 80% là 0,79–0,82 ([backtest](../research/backtest-phase-2.md)) | K5 (25/11, [#26](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/26)): báo trước trung vị 13 ngày; đúng ±3 ngày 0,57 (chưa đạt 0,70), đúng "cạn trước lương" 0,82; hơn hai baseline. Ví 3 hũ: dải của hũ gộp Chi hằng ngày phủ thừa (0,865 ở 120 ngày) |
 | FR4 | Nghĩa vụ | ✅ | Đóng phase 2 | C-07 chốt 26/11 (hũ trả theo một quy tắc chung) |
 | FR5 | What-if | ✅ | Golden 31/31, đủ 6 loại kịch bản; ép lỗi model 6/6; có khối lập luận (luồng K) | Trọn câu 30,3 giây (v33), 20,6 giây (v32) và 28,1 giây (v31) trên app 26/11, 37,9 giây lúc mới thêm lập luận 25/11 (NFR-03 mục tiêu 8 giây); lập luận có lúc nói khác bản đã lưu |
-| FR6 | Kiểm tra trước khi quẹt | ◐ | p95 282 ms (mục tiêu 2 giây) | **Dải "sát" (vàng) hẹp và định nghĩa khác BR-36**: hai ngưỡng đều = 0, nên ca hũ Hóa đơn của demo ra "hụt" thay vì "vàng" (C-02); từ 26/11 Hóa đơn gộp vào Nghĩa vụ, ca tương ứng ra "sát" hoặc "hụt" |
+| FR6 | Kiểm tra trước khi quẹt | ◐ | Dải Sát theo C-02 đã lên v40. REST p95 474 ms (mục tiêu dưới 2 giây) | Thẻ và what-if còn lệch trạng thái với cùng một khoản chi. [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) |
 | FR7 | Điểm chống chịu | ✅ | `minh` 33/100, 4 thành phần; "Mất việc 2 tháng" 33 → 13, trụ 31 ngày. 26/11 trên app (ví demo 8 hũ, Runtime v31): 29 → 12, trụ 26 ngày (ví 7 hũ rạng sáng: 25 ngày) | Kỹ thuật đã chọn 4 thành phần (xem C-06) |
 | FR8 | Lộ trình | ✅ | Golden phase 4 14/14, đối kháng 12/12; lập trong chat 20–26 giây | `period_end` tính theo hôm nay, chưa theo ngày lương |
 | FR9 | Nạp ảnh, CSV | ◐ | CSV 50/50; chống trùng; nạp chứng từ ngoại tệ quy đổi VND | OCR ảnh thật 9/11 (v25), r08 đạt ở v26, dự kiến 10/11; chốt ở lượt RC (Q9) |
@@ -88,6 +90,18 @@ Runtime đang chạy: **v39** (golden G3 35/38, G4 13/14, không ca nào lùi so
 | E1 | QR tự đăng nhập | Giữ QR; đổi mật khẩu rồi render video cuối | Đã ghi BR-61, AC-DEMO-04 |
 | — | A6 (BR-31), D1, số SSM, `small_one_off` | Chưa trả lời | Chờ |
 | — | Số cảnh 2, cảnh 3 | Chờ v40, ghi vào HANDOFF cuối ngày 01/12 | Sửa 05, 13 mục 5 |
+
+**Kết quả 01/12 (sau v40, v41):**
+
+| Issue | Kết quả |
+|---|---|
+| [#52](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/52) phí trả chậm | ✅ v40, đóng: bốn bậc 115.500 / 231.000 / 346.500 / 462.000 ₫ trên 2.200.000 ₫, kèm nguồn biểu phí |
+| [#54](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/54) chi phí quy năm | ✅ v40, đóng: 18%/năm, phí kỳ 33.000 ₫, kèm nguồn |
+| [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) đệm trước mục tiêu | ✅ B trên v40, lập luận (C1) trên v41, đóng. Cảnh 4 bù 362.000 ₫ sang Ăn uống, **không dùng Dự phòng**; hũ nguồn đổi giữa các lần chạy |
+| [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) dải vàng | ◐ Thẻ đã ra Sát, nhưng **what-if cùng khoản ra Đủ** và chữ thẻ vàng sai ngữ pháp; còn mở, chủ dự án quyết |
+| [#47](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/47) bộ nhớ | ✗ Không vào v40; xóa bộ nhớ tài khoản giám khảo mỗi sáng tới 11/12 |
+| [#7](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/7) lập luận | Còn mở: lập luận nói Nghĩa vụ "đủ" nhưng bước bù 132.047 ₫ |
+| [#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67) | Đóng 01/12 |
 
 ### 4a. Chi tiết từng việc (gửi technical, ghi 25/11)
 
@@ -180,17 +194,23 @@ Runtime đang chạy: **v39** (golden G3 35/38, G4 13/14, không ca nào lùi so
 
 | Chỉ số | Số đo | Mục tiêu | NFR |
 |---|---|---|---|
-| Kiểm tra trước khi chi | p50 191 ms, p95 282 ms | p95 < 2 giây | NFR-02 ✅ |
-| What-if trọn câu | p50 16,7 giây, p95 28,2 giây (23/11); khoảng 37,9 giây khi có khối lập luận (25/11) | p95 < 8 giây | NFR-03 ✗ |
-| Lập lộ trình trong chat | 20–26 giây (1 lượt planner) | khoảng 30 giây | — ✅ |
+| Kiểm tra trước khi chi (REST) | **p50 177 ms, p95 474 ms** (v40, 01/12); qua chat xong 4,0–4,4 giây | p95 < 2 giây | NFR-02 ✅ |
+| What-if (phiên ấm) | **p50 21,5 giây, p95 32,4 giây** trọn câu (v40, 46 lượt). Khối dự báo đầu đo được khoảng 5,3–8,9 giây | p95 khối đầu < 8 giây, p95 trọn câu < 30 giây | NFR-03: trọn câu chưa đạt, khối đầu còn thiếu p95 |
+| Lần mở đầu khi Aurora ngủ (min 0, ngủ sau 10 phút) | **22,2 giây** (01/12), có dòng báo chờ và tự thử lại | < 30 giây, có báo chờ và tự thử lại | NFR-18 đạt trong lượt đo đã ghi |
+| Từ lúc tạo hồ sơ đến dự báo đầu tiên | **Khoảng 4 giây** (1 lần đo, 01/12) | K2 đo < 2 phút kể từ lúc bắt đầu onboarding | Chờ đo đủ hành trình K2 |
+| Lập lộ trình trong chat | **p50 23,9 giây, p90 36,6 giây** (v40, 9 lượt); cảnh 4 bản đề xuất sau khoảng 40–49 giây kể từ lúc nạp CSV | khoảng 30 giây | — ◐ |
 | Số khớp tool (NumericGrounding) | 100% golden phase 3; 91,7% golden phase 5 | 100% | NFR-07 ◐ |
-| Dự báo so với mốc so sánh | pinball 0,64 lần seasonal naive | < 1 | NFR-10 ✅ |
+| Dự báo so với mốc so sánh | pinball **khoảng 0,6 lần** seasonal naive (0,62 và 0,60 sau ACI; 0,64 là cột trước điểm gãy), tức sai số thấp hơn khoảng 40% | < 1 | NFR-10 ✅ |
 | Độ phủ khoảng 80% | 0,79–0,82 (hũ riêng); hũ gộp Chi hằng ngày của ví 3 hũ 0,865, phủ thừa | 0,75–0,85 | NFR-11 ✅ (hũ riêng) |
 | K5 cảnh báo đúng | ±3 ngày 0,57 (baseline 0,44–0,49); cạn trước lương 0,82; báo trước trung vị 13 ngày | 0,70 | NFR-12 ◐ |
 | Phân hũ đúng | 92% (ví nhiều hũ theo loại chi); ví 3 hũ không model 92,08%, có model chưa đo | ≥ 90% | NFR-13 ✅ |
 | Tỷ lệ phải hỏi | 17,4% (ví nhiều hũ); ví 3 hũ không model 39,52%, có model chưa đo | < 10% | NFR-14 ✗ |
 | Phát hiện đổi hành vi, cảnh 4 | PELT xác nhận từ hệ số 2,1 (ngưỡng mịn 2,04) trên hũ Ăn uống riêng; chuỗi gộp của ví 3 hũ cần 2,3 (2,27) | — | — |
-| Đối kháng | 42 câu qua ba phase, 0 vi phạm | 0 vi phạm trên 50 câu | NFR-33 ◐ |
+| Đối kháng | Phase 4 trên v40: 11/12, 0 bước vi phạm; 7 ca chat phase 6: 7/7; số cuối ⏳ RC 02/12 (#34). Số cũ 42 câu, 0 vi phạm | 0 vi phạm trên 50 câu | NFR-33 ◐ |
+| Golden | v40: G3 36/38, G4 14/16; router 23/23 ý định | — | — |
+| Chi phí AI một lượt what-if | khoảng 0,05 USD, **khoảng 1.300–1.500 ₫** (cache ấm; Analyst khoảng 80%) | — | — |
+| Chi phí AWS thật tháng 11 | **khoảng 62 USD** trước credit (Bedrock khoảng 35, RDS 14,0, AgentCore 10,7), khoảng 1.576 lượt chat thật | — | NFR-34 |
+| Guardrails | Đang bật: 148 lần chặn trong 31 ngày, alarm OK | — | — |
 | Guardrail | p50 446 ms | 400 ms | — ✗ |
 | Test | Unit 4506 passed, 4 skipped (`tests/unit` và `libs/yofina_core/tests`, mã ở `c00eec0`, chạy 26/11); vitest 1060, CDK 98 (HANDOFF 26/11, không chạy lại) | — | — |
 

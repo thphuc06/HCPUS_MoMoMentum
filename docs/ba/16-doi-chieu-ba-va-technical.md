@@ -1,5 +1,7 @@
 # 16. Đối chiếu quy tắc BA với trạng thái technical (30/11/2026)
 
+> **Cập nhật 02/12:** các bảng dưới ghi nhận đối chiếu ngày 30/11. #52, #54 và #9 đã triển khai. #66 đã có phần giữ quỹ đệm và lập luận trong màn so sánh. #30, #47 và #7 vẫn theo dõi riêng. BA đã cập nhật quy tắc, NFR, lời dẫn và slide 3/4/9. Tech xác nhận slide 8, nguồn số đo RC và đồng bộ bộ nộp ở [#81](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/81). [Trạng thái technical](13-tien-do-technical.md) · [NFR hiện hành](04-non-functional-requirements.md)
+
 > Mục đích: liệt kê mọi chỗ **tài liệu BA (02, 04, 05, 12, 13) và trạng thái technical đang nói khác nhau**, để hai bên xem và tạo issue thống nhất. Nguồn technical: [HANDOFF](../../HANDOFF.md) (cập nhật 28/11 tối, Runtime v38), [eval-report](../research/eval-report.md), mã trên `main` (`4c548c1`), các issue đã mở. Đối chiếu ngày 30/11, **hạn tính năng mới**.
 >
 > **Cách đọc cột "Ai sửa":** **BA** = sửa tài liệu cho khớp code (code đúng); **Tech** = sửa code cho khớp quy tắc; **Chủ dự án** = cần quyết trước, rồi một trong hai bên sửa.
@@ -34,7 +36,7 @@
 
 ## B. Chỉ tiêu NFR lệch quyết định của chủ dự án
 
-> **BA đang xem lại** (30/11); chưa đưa vào issue technical.
+> **BA duyệt 02/12** theo đề xuất B1–B3, số đo v40 lấy từ #71; chỉ tiêu mới ở [04](04-non-functional-requirements.md) NFR-01, 03, 18. Tiêu đề #35 ("0,5 ACU") technical tự sửa khi làm #35.
 
 | # | NFR của BA | Thực tế | Mức | Ai sửa | Đề xuất |
 |---|---|---|---|---|---|

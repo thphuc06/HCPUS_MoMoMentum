@@ -54,7 +54,7 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 | BC-12 | Hạn nộp | **03/12** (chủ dự án, theo trang cuộc thi) | 25/11 |
 | — | Có thêm tính năng mới không | Được, tới hết 30/11; chưa xanh thì cắt | 25/11 |
 | C-14 | Persona và tài khoản giám khảo | `minh` 120 ngày; `giamkhao1–3` dùng `minh`, không thuộc `ops` | 25/11 |
-| **I-01** | Mô hình kinh doanh | **M2 (pilot) → M7 (năm đầu) → M4 (bán bản quyền cho MoMo)**; slide mở bằng đích đến M4 ([06 mục 3c](06-mo-hinh-kinh-doanh.md#3c-bảy-mô-hình-kinh-doanh-để-chọn-2511)) **Giá (01/12): kết hợp phí nền có sàn ≥ chi phí (pilot 300 ₫, năm đầu 500 ₫) với phần theo kết quả**, không lỗ ở giai đoạn nào ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112); số còn chờ duyệt ở [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33)) | 26/11; giá 01/12 |
+| **I-01** | Mô hình kinh doanh | **M2 (pilot) → M7 (năm đầu) → M4 (bán bản quyền cho MoMo)**; slide mở bằng đích đến M4 ([06 mục 3c](06-mo-hinh-kinh-doanh.md#3c-bảy-mô-hình-kinh-doanh-để-chọn-2511)) **Giá (01/12): kết hợp phí nền có sàn ≥ chi phí (pilot 300 ₫, năm đầu 500 ₫) với phần theo kết quả**, không lỗ ở giai đoạn nào ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112); số còn chờ duyệt ở [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33)) **02/12: phí nền chốt 600 ₫** (chi phí gói Cơ bản tính lại khoảng 410 ₫). | 26/11; giá 01/12, 02/12 |
 | **C-02** | Mức "sát" (vàng) khi kiểm tra trước khi chi | Xanh: trụ tới lương, dư thoải mái. **Vàng: theo P50 vẫn trụ tới lương nhưng số dư ngày lương dưới 3 ngày chi tiêu thường của hũ, hoặc P10 hụt trước lương.** Đỏ: theo P50 cạn trước lương. Đã báo [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) | 27/11; **technical làm tối 30/11** (nhánh `p6/yellow-band`), chờ gộp v40 ngày 01/12. Không vào v40 thì lộ trình, dải vàng giữ logic cũ |
 | **C-05** | Ngưỡng "khoản đủ lớn mới hỏi" | **Bỏ.** Thay bằng BR-79 (hỏi theo tổng khoản tự xếp chưa xác nhận trong kỳ, vượt 2% lương thì một thẻ xem lại). **BR-79 vào lộ trình** (chủ dự án chốt 30/11, [#53](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/53)) | 27/11 |
 | **G-01** | Phạm vi demo cho quy tắc mới | **Làm G1** (chi phí trả sau quy ra năm, BR-75) trước 30/11 ở [#54](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/54); đi cùng phí trả chậm #52. G3 và BR-74 đến 77 để sau hạn nộp | 27/11; **technical làm tối 30/11**, chờ gộp v40 ngày 01/12 |
@@ -79,7 +79,7 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 |---|---|---|---|---|
 | NFR-31 | Bật CloudWatch Transaction Search (có phí) | Không bật; màn trace đọc từ `audit_events` đã đủ cho demo | Chủ dự án | Còn treo trong HANDOFF |
 | NFR-34 | Mức ngân sách AWS mỗi tháng | Chốt một con số để đặt cảnh báo | Chủ dự án | — |
-| NFR | Nới NFR-01 (lượt đầu phiên lạnh lên 3 giây); duyệt NFR-18, 23, 24, 28, 30, 37, 41, 43, 44 | Duyệt theo đề xuất trong file 04 | Kỹ thuật | — |
+| NFR-01, 03, 18 | Chỉ tiêu độ trễ và Aurora | **BA duyệt 02/12**: NFR-01 event đầu dưới 1,5 giây phiên ấm; NFR-03 khối đầu dưới 8 giây, trọn câu dưới 30 giây (p95 32,4 giây, chưa đạt); NFR-18 chấp nhận Aurora min 0, lần đầu dưới 30 giây có dòng báo (22,2 giây). Các NFR khác (23, 24, 28, 30, 37, 41, 43, 44) theo đề xuất file 04 | BA | Đã chốt |
 
 ### 2.2 Trước 1/12 (số kinh doanh [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), nháp slide [#37](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/37))
 

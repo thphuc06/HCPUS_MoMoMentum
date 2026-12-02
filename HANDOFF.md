@@ -35,6 +35,8 @@ Cập nhật **01/12 khuya**. Runtime **v41** đang phục vụ qua endpoint DEF
 
 ## Ghi chú mở
 
+- **Architecture**: [PNG và SVG tiếng Anh v5, 16:9](docs/architecture/overview.md#kiến-trúc-aws-8), đối chiếu code/CDK `6813eba` ngày 02/12; có khối Bedrock ở mọi nơi gọi, thêm luồng phân hũ, vận hành và tên stack; sinh bằng `scripts/make_aws_diagram.mjs`. Chưa đối chiếu tài nguyên AWS thật. Ghi chú spike lịch sử phía dưới overview cần đồng bộ riêng.
+
 - **#47 ngoài v40**: cổng planner thật không đạt (`buffer_to_jars` sau lọc rỗng; log tìm `input.sketch` nên thiếu giá trị thô). Giảm thiểu: **xóa bộ nhớ tài khoản giám khảo mỗi sáng** tới chung kết.
 - **Mô tả Guardrail có chuỗi `?`** (`infra-cdk/lib/guardrail.ts`, #45): cố ý khớp bản CloudFormation đang lưu để không thay `GuardrailVersion`. Sau 03/12 tìm gốc lỗi mã hóa (bản template lưu có `?` ở mọi ký tự tiếng Việt: Gateway target, Memory, biến ledger).
 - Chat "Lộ trình đề xuất mới bù Ăn uống bằng tiền từ đâu, vì sao chọn nguồn đó?" bị router xếp ngoài phạm vi; "Xem lộ trình đề xuất mới" hiện bản đang dùng chứ không phải bản đề xuất. Router không đổi ở v40, chưa mở issue.
@@ -58,11 +60,11 @@ Freeze 01/12 (đã xong v40) · RC và eval cuối 02/12 (#34, #35) · **nộp t
 ## Việc kế tiếp
 
 1. **Đã xong 01/12 22:30**: Amplify job 35 (PR #76), kiểm trên app thật với `giamkhao1`.
-2. **BA**: sửa lời dẫn cảnh 4 theo #66 B và số cảnh 2, 3 ở trên ([demo-script](docs/plan/demo-script.md)); đối chiếu #71 với mục "Số cho slide" rồi sửa 04, 05, 13, 15.
+2. **BA**: đã đồng bộ lời dẫn dùng thử, slide 3/4/9, ngưỡng phân hũ và cách đọc số hiệu năng. Theo dõi Tech xác nhận slide 8, bằng chứng RC và bộ nộp ở [#81](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/81). Ba lỗi hành vi tiếp tục ở #30, #47 và #7.
 3. **Video** (#38): quay lại **cả 8 cảnh app** trên Runtime v41 sau bước 1, trên `giamkhao1` vừa đặt lại, chạy model thật; cảnh cú sốc trước cảnh lộ trình. Cảnh 6 mở "Xem cách mình cân nhắc" trên màn So với bản cũ 3–4 s; cảnh 8 bỏ đoạn "Luật đã kiểm". Số trên lời dẫn và nhãn lấy lại từ lượt quay. Chạy lại TTS, chỉnh `scenes.ts`, render sau khi đổi mật khẩu (#35), tổng dưới 3:00.
 4. **#66 đã đóng** (C1 trên v41, màn So với bản cũ trên Amplify job 35). **#30 còn mở**: thẻ ra Sát nhưng what-if ra Đủ cho cùng khoản 300.000 ₫ từ Đi lại. **#7 còn mở**: lập luận nói Nghĩa vụ "đủ" nhưng bước bù 132.047 ₫. Cả ba chờ chủ dự án quyết.
 5. **RC 02/12**: #34 (eval cuối đầy đủ, bộ chấm mới), #35 (đổi mật khẩu demo, trần SSM, preflight; **không** bật Aurora 0,5 ACU). Bỏ CORS localhost: truyền `-c extraCorsOrigins=` cho **cả** YofinaTools và YofinaIngest (#45).
-6. **Nộp 03/12**: #36 (bộ nộp, video render lần cuối, link vào README), #37 (slide), #33 (số kinh doanh).
+6. **Nộp 03/12**: #36 (bộ nộp, video render lần cuối, link vào README), #37 (slide), #33 (số kinh doanh). Đầu README có [ba ảnh giao diện](README.md#yofina-qua-ba-màn-hình) và đường dẫn tới [bản đồ thao tác](README.md#bản-đồ-thao-tác), hướng dẫn A4 và hai luồng xác nhận.
 7. Còn mở chờ người: #31 (20 câu do người viết), #4, #3, #21. Đã quyết để sau cuộc thi: #53, #55, #65. Dọn `spikes/` và PNG cũ chờ chủ dự án duyệt.
 8. Sau 11/12: xóa snapshot `yofina-db-pre-v40-20261201` và `yofina-db-pre-0057-20261126`.
 
