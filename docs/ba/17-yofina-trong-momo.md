@@ -20,7 +20,7 @@
 | E4 | **Nhắc hạn Ví Trả Sau** | Không chỉ "đến hạn ngày X" mà "hũ Nghĩa vụ sẽ thiếu Y ₫, chuyển từ đâu" | FR4 nghĩa vụ, FR8 lộ trình | [đang chạy] với trả sau mô phỏng (BC-02) |
 | E5 | **Trợ lý tài chính** (mục Tài chính hoặc chatbot sẵn có của MoMo) | Hỏi "nếu thì", điểm chống chịu, lộ trình, bảng "Vì sao" | FR5, FR7, FR8, FR11 | [đang chạy]; [khi tích hợp] gắn vào khung chat MoMo qua giao thức AG-UI hoặc REST |
 
-**Nguyên tắc đặt điểm vào:** E1 đến E4 không gọi LLM, chạy cho mọi người dùng (gói Cơ bản, chi phí AI khoảng 310 ₫/người/tháng, cận trên tính lại 02/12); chỉ E5 dùng LLM và có hạn mức lượt.
+E1 đến E4 được thiết kế để dùng số liệu tính sẵn hoặc gọi engine. Gói Cơ bản vẫn có chi phí AI cho xử lý nền như phân hũ và tóm tắt hành vi. Mức 310 ₫/người/tháng là một kịch bản ước tính. Chat tại E5 dùng LLM và có hạn mức lượt. [Cách tính chi phí](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)
 
 ## 3. MoMo cần cấp dữ liệu gì
 

@@ -23,7 +23,7 @@
 | 6 | Kiến trúc (technical quyết) | Chất lượng | Kiến trúc |
 | 7 | Số đo thật (technical quyết) | Chất lượng | Số đo (K2, K5 hai định nghĩa, eval có khoảng tin cậy) |
 | 8 | An toàn và minh bạch (technical quyết) | Chất lượng | An toàn |
-| 9 | **Tác động đo được: KPI**, mốc so sánh và cách đo | Tiềm năng tác động | Số có nguồn, tác động thị trường |
+| 9 | **Mục tiêu và cách đo trong pilot** | Tiềm năng tác động | KPI, nguồn và cách kiểm chứng |
 | 10 | Kết: AI đề xuất, con người quyết định (technical quyết) | Cả ba | Câu kết |
 
 Slide dự phòng (thay vào nếu cần, hoặc để ở phần hỏi đáp chung kết): mục "Slide dự phòng" cuối file.
@@ -65,20 +65,20 @@ Slide dự phòng (thay vào nếu cần, hoặc để ở phần hỏi đáp ch
 ## Slide 3. Giải pháp: một tháng dùng Yofina (BA chốt 02/12)
 
 - **Thông điệp:** Yofina cho biết **hũ nào cạn ngày nào**, và giúp đổi kế hoạch trước khi hụt.
-- **Mục đích:** người xem hiểu **người dùng dùng Yofina thế nào** trong một tháng, theo đúng thứ tự cảnh demo. Mỗi bước: việc người dùng làm, Yofina trả lại gì, một ảnh màn hình. **Phần chỉ Yofina có in đậm**; dòng nghiêng nhỏ là ví khác đang làm gì (khớp slide 2).
+- **Mục đích:** người xem hiểu **người dùng dùng Yofina thế nào** trong một tháng. Mỗi bước có việc người dùng làm, kết quả Yofina trả về và một ảnh màn hình. In đậm điểm khác biệt và dùng dòng nghiêng để đối chiếu với slide 2.
 - **Năm bước của Minh:**
-  1. **Lương về** → Yofina **chia sẵn vào hũ theo nhu cầu bền vững** (Nghĩa vụ → Đệm → Quỹ dồn → Mục tiêu), Minh **bấm một lần để xác nhận**. *Ví khác: tự chia, hoặc máy tính gợi ý không lưu lại.*
+  1. **Lương về** → Minh **bấm một lần để xác nhận chia lương theo tỷ lệ đã thiết lập cho từng hũ**. *Ví khác: tự chia, hoặc máy tính gợi ý không lưu lại.*
   2. **Mở app** → thấy **ngày từng hũ sẽ cạn trước kỳ lương, tính cả trả sau**. *Ví khác: lịch sử và báo cáo đã chi.*
   3. **Trước khi mua, chọn Trả sau** → thẻ **xanh, vàng, đỏ: hũ nào hụt tháng sau**, kèm **chi phí quy năm** và **phí trễ hạn** ngay trên thẻ. *Ví khác: chỉ tính phí trả góp.*
   4. **Muốn cân nhắc** → hỏi **"nếu thì" trên dòng tiền của chính mình**, thử **cú sốc** (mất việc, tăng tiền trọ) và xem **điểm chống chịu**. *Ví khác: chatbot hỏi đáp chung.*
-  5. **Thói quen đổi** (ăn ngoài nhiều hơn) → Yofina **tự lập lộ trình mới, giữ quỹ đệm trước mục tiêu, giải thích cách cân nhắc**; Minh chọn dùng bản mới hay giữ bản cũ. *Ví khác: không có.*
+  5. **Thói quen đổi** (ăn ngoài nhiều hơn) → Yofina **đề xuất lộ trình mới và giải thích cách cân nhắc**. Trong lượt kiểm cảnh này, đề xuất bù Ăn uống mà vẫn giữ quỹ đệm. Minh chọn **Dùng bản mới** hoặc **Giữ bản cũ**. *Ví khác: không có.*
 - **Hình:** dòng thời gian ngang năm bước (ngày lương → giữa tháng → trước kỳ lương), mỗi bước một ảnh màn hình nhỏ; chữ in đậm cùng màu nhấn với cột "Yofina" ở slide 2.
-- **Ứng với cảnh demo:** bước 1, 2 → cảnh 1; bước 3 → cảnh 2; bước 4 → cảnh 3; bước 5 → cảnh 4 ([demo-script](../plan/demo-script.md)).
+- **Đối chiếu video 8 cảnh app:** dùng ảnh màn **Lương về** riêng cho bước 1. Bước 2 → cảnh 1, bước 3 → cảnh 2, bước 4 → cảnh 3 và 4, bước 5 → cảnh 6. [Lời dẫn video](../../video/narration.md)
 - **Lưu ý:** bước 3 chỉ dùng thẻ kiểm tra trước khi chi khi nói về màu vàng, không dùng what-if (#30). Bước 5 được nói "giữ quỹ đệm" (#66 đã lên v40, v41).
 
 ## Slide 4. Mô hình kinh doanh: Business Model Canvas (BA chốt 02/12)
 
-Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina chạy bên trong MoMo, mỗi bên trả theo phần lợi của mình"*. Mỗi ô tối đa 3 dòng; số lấy từ repo.
+Bố cục chuẩn 9 ô. Tiêu đề slide là *"Yofina được thiết kế để tích hợp vào MoMo"*. Bản demo chạy trên web với ví mô phỏng. Mỗi ô tối đa 3 dòng. [Phương án tích hợp](17-yofina-trong-momo.md)
 
 | Ô | Nội dung | Nguồn |
 |---|---|---|
@@ -87,14 +87,14 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 | **Nguồn lực chính** | Engine dự báo xác suất (báo trước trung vị 13 ngày); 7 luật phù hợp và token xác nhận; bộ eval golden và đối kháng | [08](08-kpi-kinh-doanh.md) K5, [eval-report](../research/eval-report.md) |
 | **Giá trị đem lại** | Người dùng: **biết trước hũ nào cạn ngày nào**, thấy hũ nào hụt trước khi mua, chia lương một chạm. Ví: tính năng chưa ví nào có, người dùng quay lại. Bên cho vay: trả đúng hạn hơn (nhắc hạn giảm 21–24% ca bị phí trễ, AFM 2024) | [09 mục 3a](09-phan-tich-doi-thu.md), [08 mục 3.4](08-kpi-kinh-doanh.md#34-k4-và-k4-r-giảm-phí-trễ-hạn-ít-nhất-10-tổng-phí-không-tăng) |
 | **Quan hệ khách hàng** | AI đề xuất, con người bấm xác nhận; tối đa một nhắc mỗi ngày (BR-60); mọi gợi ý có bảng "Vì sao" | [02](02-business-rules.md) BC-04, BR-60 |
-| **Kênh** | Bốn điểm chạm không gọi LLM: trang chủ ví, lúc lương về, màn thanh toán, nhắc hạn Ví Trả Sau; thêm trợ lý chat | [17](17-yofina-trong-momo.md) mục 2 |
+| **Kênh** | Bốn điểm chạm dự kiến trong MoMo: trang chủ ví, lúc lương về, màn thanh toán và nhắc hạn Ví Trả Sau. Thiết kế dùng số liệu do engine tính hoặc tính sẵn. Trợ lý chat là điểm vào bổ sung. | [17](17-yofina-trong-momo.md) mục 2 |
 | **Phân khúc khách hàng** | Người dùng: 18–30 tuổi, có thu nhập đều đặn đầu tiên, dùng trả sau (BC-13). Bên trả tiền: MoMo, bên cho vay trả sau | [02](02-business-rules.md) BC-13, [10](10-tac-dong-stakeholder.md) |
-| **Cơ cấu chi phí** | AI gói Cơ bản **khoảng 310 ₫**/người/tháng (cận trên; phần lõi không gọi LLM, chỉ phân hũ và tóm tắt); hạ tầng khoảng 100 ₫ (giả định); gói Thông minh khoảng 15.200 ₫; AWS thật tháng 11 khoảng 62 USD; tích hợp thu đủ bằng phí triển khai | [06 mục 3b, 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112) |
-| **Dòng doanh thu** | **Phí nền có sàn** **600 ₫** (pilot và năm đầu, BA duyệt 02/12), luôn ≥ chi phí khoảng 410 ₫. **Phần theo kết quả:** 30% lợi ích đo được (pilot) → 1.000 ₫/tài khoản trả sau (năm đầu). Gói Thông minh 19.000 ₫. Đích: **bản quyền năm khi MoMo sở hữu** | [06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112) |
+| **Cơ cấu chi phí** | Kịch bản gói Cơ bản **khoảng 410 ₫/người/tháng**, gồm 310 ₫ AI và 100 ₫ hạ tầng. Gói Thông minh ước tính khoảng 15.200 ₫ chi phí AI. AWS tháng 11 khoảng 62 USD là chi phí thực tế của dự án, gồm phát triển và eval. | [06 mục 3b, 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112) |
+| **Dòng doanh thu** | **Phí nền đề xuất 600 ₫/người hoạt động/tháng** cho pilot và năm đầu (BA duyệt 02/12). Phần theo kết quả: 30% lợi ích đo được trong pilot, 1.000 ₫/tài khoản trả sau trong phương án năm đầu. Gói Thông minh 19.000 ₫. Đích: **bản quyền năm khi MoMo sở hữu**. | [06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112) |
 
-- **Điểm nhấn trên hình:** tô đậm hai ô dưới cùng. Vẽ một mũi tên từ "Phí nền 600 ₫" sang "Chi phí khoảng 410 ₫", ghi chú *"phí nền luôn bù đủ chi phí, phần theo kết quả là phần lời"*.
+- **Điểm nhấn trên hình:** đặt **phí nền đề xuất 600 ₫** cạnh **chi phí ước tính khoảng 410 ₫**. Pilot sẽ đo chi phí thực mỗi người và lợi ích của đối tác.
 - **Dòng chân slide:** M2 → M7 → M4 (pilot → năm đầu → MoMo sở hữu).
-- **Vì sao đặt ở slide 4:** người nghe vừa thấy giải pháp (slide 3) thì thấy ngay ai dùng, ai trả tiền, chạy ở đâu trong MoMo; phần kỹ thuật (5–8) trả lời "làm có thật không"; slide 9 khép lại bằng tác động đo được.
+- **Vì sao đặt ở slide 4:** sau hành trình của Minh, người xem biết ai dùng, ai trả tiền và Yofina dự kiến xuất hiện ở đâu trong MoMo. Slide 9 trình bày các mục tiêu và cách đo trong pilot.
 - **Hũ bền vững** không mất: đã là dòng in đậm ở slide 3 và hàng "Chỉ Yofina" ở slide 2; trang chi tiết chuyển thành slide dự phòng D6.
 - **Số K4, K9 chi tiết** (AFM, hòa vốn 2%) nằm ở slide 9, không lặp ở đây.
 
@@ -131,7 +131,7 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 | Phân hũ (ví demo) | Đúng **92%** trên dòng đã gán; phải hỏi 17,4% | [13 T-08](13-tien-do-technical.md) (J-01: chỉ dùng số ví demo) |
 | Kiểm tra trước khi chi | p50 **177 ms**, p95 **474 ms** (v40) | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) |
 | Eval golden và đối kháng | ⏳ Số lượt RC 2/12, chạy 3 lần, kèm khoảng tin cậy ([#34](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/34)). Gần nhất: golden v40 G3 36/38, G4 14/16; router 23/23 | [eval-report](../research/eval-report.md) |
-| K2, tới dự báo đầu tiên | **Khoảng 4 giây** từ lúc tạo hồ sơ (1 lần đo, 01/12) | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) |
+| Từ lúc tạo hồ sơ đến dự báo đầu tiên | **Khoảng 4 giây** (1 lần đo, 01/12). K2 còn tính thời gian từ lúc bắt đầu onboarding | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) |
 
 - **Không nói:** "dự báo đúng 70%" (chưa đạt theo ±3 ngày); số phân hũ cho tài khoản mới 3 hũ.
 - **Phương án:** **A** bảng số. **B** ba con số lớn (13 ngày, 82%, sai số thấp hơn khoảng 40%) và chú thích nhỏ.
@@ -148,7 +148,7 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 - **Hình:** ảnh chụp bản xem trước có nút xác nhận và bảng "Vì sao".
 - **Phương án:** **A** năm ý như trên. **B** một ảnh lớn "Vì sao" và ba ý.
 
-## Slide 9. Tác động đo được: KPI (BA chốt giữ 02/12, bỏ phần trùng)
+## Slide 9. Mục tiêu và cách đo trong pilot (BA chốt giữ 02/12)
 
 - **Thông điệp:** Yofina **thay đổi được gì và đo bằng cách nào**. Slide 4 trả lời "ai trả tiền, bao nhiêu"; slide 9 trả lời "mỗi bên được gì, đo ra sao".
 - **Phân vai để không trùng:**
@@ -160,9 +160,9 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 
 | | Người dùng | Bên cho vay trả sau | MoMo | Thị trường |
 |---|---|---|---|---|
-| **KPI Yofina** | **K4:** giảm phí trễ hạn **≥ 10%**; **K4-R:** tổng phí không tăng | **K9:** có lời khi trễ hạn giảm; hòa vốn ở khoảng **2%** ca trễ mất gốc [S13] | **K1:** **15%** người dùng trả sau sau 12 tháng (khoảng 300.000 người); **K3:** giữ chân D30 **≥ 15%** | **K10:** **≥ 25%** người dùng có hũ đệm đủ 1 tháng chi thiết yếu sau 6 tháng |
-| **Mốc so sánh** | Nhắc hạn trên trả sau giảm **21–24%** số khách bị phí trễ (RCT, tuổi TB 29) [S8] | Nợ xấu tài chính tiêu dùng VN **7,2%** [S9]; Indonesia **2,36–3,12%** [S10]; Malaysia **6% → 3,2%** [S11] | Quản Lý Chi Tiêu MoMo khoảng **10%** người dùng [S6]; Erica **35%** sau 7 năm [S7]; D30 app tài chính **7–11,6%** [S12] | Gen Z có quỹ đủ hơn 3 tháng: **47%** (tự khai) [S4]; chưa có mốc cho người dùng app |
-| **Cách đo** | Pilot có nhóm đối chứng, so tỷ lệ bị phí trễ và tổng phí | Pilot: tỷ lệ trễ hạn × dư nợ × chi phí mỗi đồng trễ | Số người dùng hoạt động, giữ chân D30 | Tỷ lệ hũ đệm đạt mục tiêu sau 6 tháng |
+| **KPI Yofina** | **K4:** giảm số người bị phí trễ hạn **≥ 10%**. **K4-R:** tổng phí không tăng. | **K9:** đo lợi ích ròng của việc tránh trễ hạn. Hòa vốn ở **khoảng 2%** ca trễ mất gốc trong kịch bản bậc đầu [S13]. | **K1:** **15%** người dùng trả sau sau 12 tháng (khoảng 300.000 người); **K3:** giữ chân D30 **≥ 15%** | **K10:** **≥ 25%** người dùng có hũ đệm đủ 1 tháng chi thiết yếu sau 6 tháng |
+| **Mốc so sánh** | Nhắc hạn trên trả sau giảm **21–24%** số khách bị phí trễ (RCT, tuổi TB 29) [S8] | Kịch bản giả định dư nợ **1,5 triệu ₫**, phí trễ **78.750 ₫**, chi phí thu hồi **50.000 ₫** [S13]. | Quản Lý Chi Tiêu MoMo khoảng **10%** người dùng [S6]; Erica **35%** sau 7 năm [S7]; D30 app tài chính **7–11,6%** [S12] | Gen Z có quỹ đủ hơn 3 tháng: **47%** (tự khai) [S4]; chưa có mốc cho người dùng app |
+| **Cách đo** | Pilot có nhóm đối chứng, so tỷ lệ bị phí trễ và tổng phí | Pilot đo số ca trễ tránh được, tổn thất gốc, phí trễ và chi phí thu hồi của đối tác. | Số người dùng hoạt động, giữ chân D30 | Tỷ lệ hũ đệm đạt mục tiêu sau 6 tháng |
 
 - **Câu nói:** *"K4 đặt 10%, khoảng một nửa mức thử nghiệm AFM đo được, vì ví đã có nhắc hạn sẵn. Mọi KPI đo bằng pilot có nhóm đối chứng; phần thu theo kết quả ở slide 4 chỉ tính khi số đo đạt."*
 - **Không nói:** "Yofina giảm 21–24% nợ quá hạn" (đó là số của thử nghiệm khác); "mọi bên đều thắng" (G-02); con số tiết kiệm CSKH (H-02).
@@ -174,15 +174,15 @@ Ba khối ngang, mỗi khối: **số rất to**, một dòng nói số đó ngh
 
 | | Khối 1: Người dùng | Khối 2: Bên cho vay | Khối 3: MoMo |
 |---|---|---|---|
-| **Số lớn** | **≥ 10%** | **2% < 7,2%** | **300.000** |
-| **Nghĩa là** | Giảm số người dùng trả sau bị phí trễ hạn, tổng phí không tăng (K4, K4-R) | Bên cho vay hòa vốn khi chỉ khoảng 2% ca trễ mất gốc; nợ xấu tài chính tiêu dùng Việt Nam là 7,2%, nên **giảm trễ hạn là có lời** (K9) | Người dùng trả sau dùng Yofina sau 12 tháng, tức 15% của khoảng 2 triệu người dùng Ví Trả Sau (K1) |
-| **Mốc so sánh** | Thử nghiệm ngẫu nhiên trên trả sau: nhắc hạn giảm **21–24%** (tuổi trung bình 29) | Indonesia 2,36–3,12%; Malaysia 6% → 3,2% | Quản Lý Chi Tiêu MoMo khoảng 10% người dùng; Erica 35% sau 7 năm |
-| **Nguồn** | AFM 2024 [S8] | FiinGroup 2025 [S9], tính toán nhóm [S13] | CafeF 11/2026 [S6], Bank of America [S7] |
+| **Số lớn** | **≥ 10%** | **≈ 2%** | **300.000** |
+| **Nghĩa là** | Mục tiêu giảm số người dùng trả sau bị phí trễ hạn, với tổng phí không tăng (K4, K4-R). | Tỷ lệ ca trễ mất gốc cần để hòa vốn khi tránh trễ hạn bậc đầu, theo kịch bản giả định (K9). | Mục tiêu người dùng trả sau dùng Yofina sau 12 tháng, tức 15% của khoảng 2 triệu người dùng Ví Trả Sau (K1). |
+| **Mốc so sánh** | Thử nghiệm ngẫu nhiên trên trả sau: nhắc hạn giảm **21–24%** (tuổi trung bình 29) | Dư nợ 1,5 triệu ₫, phí trễ 78.750 ₫ và chi phí thu hồi giả định 50.000 ₫. Đo lại với dữ liệu đối tác trong pilot. | Quản Lý Chi Tiêu MoMo khoảng 10% người dùng; Erica 35% sau 7 năm |
+| **Nguồn** | AFM 2024 [S8] | Tính toán của nhóm [S13] | CafeF 11/2026 [S6], Bank of America [S7] |
 
-- **Dòng tiêu đề:** *"Tác động đo được của Yofina"*.
+- **Dòng tiêu đề:** *"Yofina đặt mục tiêu gì cho pilot?"*
 - **Dòng chân slide:** *"Mục tiêu đo bằng pilot có nhóm đối chứng. Phần thu theo kết quả (slide 4) chỉ tính khi số đo đạt."*
 - **Thiết kế:** số to khoảng gấp 3 cỡ chữ thường, cùng màu nhấn với cột Yofina ở slide 2; dòng mốc so sánh chữ nhỏ, xám. Không thêm biểu đồ: ba số đã đủ nặng.
-- **Câu nói:** *"Với người dùng, mục tiêu là giảm ít nhất 10% số người bị phí trễ, khoảng một nửa mức thử nghiệm AFM đo được, vì ví đã có nhắc hạn sẵn. Với bên cho vay, chỉ cần 2% ca trễ mất gốc là đã hòa vốn, trong khi nợ xấu ngành là 7,2%. Với MoMo, đó là 300.000 người dùng trả sau sau một năm."*
+- **Câu nói:** *"Mục tiêu là giảm ít nhất 10% số người bị phí trễ và đạt 300.000 người dùng trả sau sau một năm. Với bên cho vay, ví dụ trễ bậc đầu cho điểm hòa vốn khoảng 2% số ca trễ mất gốc. Pilot cần đo chi phí và tổn thất thực tế của đối tác để kiểm chứng."*
 - **Không nói:** "Yofina giảm 21–24%" (số của thử nghiệm khác); 300.000 là số đã có (đây là mục tiêu); K10 và K3 để ở D7.
 
 ## Slide 10. Kết
@@ -201,7 +201,7 @@ Ba khối ngang, mỗi khối: **số rất to**, một dòng nói số đó ngh
 | D2 | Bảy mô hình kinh doanh đã cân nhắc và giá có sàn ([06 mục 3c, 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)) | Giám khảo hỏi vì sao chọn M2 → M7 → M4, hoặc "bên cho vay không ký thì sao" |
 | D3 | Tác động lên 6 bên liên quan | Hỏi về bên cho vay, CSKH, cơ quan quản lý ([10](10-tac-dong-stakeholder.md)) |
 | D4 | Số liệu khu vực (Indonesia, Malaysia) | Hỏi "giảm trễ hạn có làm được không" ([01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511)) |
-| D6 | Hũ theo nhu cầu bền vững (trang chi tiết, trước là slide 4) | Giám khảo hỏi về cơ cấu hũ, tỷ lệ 42/33/25, thứ tự ưu tiên. Nội dung: năm khối ở [14 mục 4](14-ke-hoach-hu-ben-vung-loi-dan-slide.md#4-trang-slide-hũ-theo-nhu-cầu-bền-vững); giữ cột "Đang hoàn thiện" nếu #66 chưa xong |
+| D6 | Hũ theo nhu cầu bền vững (trang chi tiết, trước là slide 4) | Giám khảo hỏi về cơ cấu hũ, tỷ lệ 42/33/25 và thứ tự ưu tiên. Dùng [14 mục 4](14-ke-hoach-hu-ben-vung-loi-dan-slide.md#4-trang-slide-hũ-theo-nhu-cầu-bền-vững) và ghi rõ các phần quỹ đệm, quỹ dồn còn trong lộ trình. |
 | D7 | Bảng KPI đầy đủ (trước là phương án A của slide 9): KPI, mốc so sánh, cách đo cho bốn bên | Giám khảo hỏi K3, K10 hoặc cách đo từng KPI |
 | D5 | Giới hạn đã biết | Chủ động nói trước: phí trễ hạn chưa có trong sổ cái, FR14, BR-79, BR-80 ở lộ trình, đọc ảnh thật 9/11, dải vàng của thẻ và what-if còn lệch (#30), lần mở đầu khoảng 22 giây khi Aurora ngủ |
 
@@ -225,7 +225,7 @@ Ba khối ngang, mỗi khối: **số rất to**, một dòng nói số đó ngh
 | 6 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
 | 7 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
 | 8 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
-| 9 | B: ba con số lớn | BA 02/12 | ≥ 10% · 2% < 7,2% · 300.000; bảng đầy đủ thành D7 |
+| 9 | B: ba con số lớn | BA 02/12 | ≥ 10% và 300.000 là mục tiêu. Khoảng 2% là điểm hòa vốn của kịch bản giả định. Bảng đầy đủ ở D7. |
 | 10 | Technical quyết | Technical | BA giao 02/12 |
 
 ## Bảng nguồn cho mọi số trên slide
@@ -246,7 +246,7 @@ Mã [S…] dùng trong slide 9. **Số công nghệ, thời gian chạy, hạ t�
 | S10 | Nợ xấu trả sau Indonesia: ngân hàng 2,36%, công ty tài chính 3,09–3,12% | 9 | OJK, qua [Kontan](https://keuangan.kontan.co.id/news/npf-paylater-perusahaan-pembiayaan-membaik-jadi-309-per-juni-2026) | 06–09/2026 | Công khai, cao (số cơ quan quản lý) | [01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511) |
 | S11 | Nợ trả sau quá hạn Malaysia 6% (03/2023) → 3,2% (12/2025) | 9 | [Bank Negara Malaysia, FSR 2H2025](https://www.bnm.gov.my/publications/fsr2025h2/ch1b) | 2026 | Công khai, cao (ngân hàng trung ương) | [01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511) |
 | S12 | Giữ chân D30 app tài chính 7% (UXCam), 11,6% (Adjust) | 9 | [UXCam](https://uxcam.com/blog/mobile-app-retention-benchmarks/); [Panto, dẫn Adjust](https://www.getpanto.ai/blog/mobile-app-retention-statistics) | 2026 | Công khai, trung bình (blog nhà cung cấp) | [08 mục 3.3](08-kpi-kinh-doanh.md#33-k3-giữ-chân-d30-từ-15) |
-| S13 | Hòa vốn khoảng 2% ca trễ mất gốc; giá trị khoảng 2.000 ₫/người/tháng khi trễ hạn giảm 1 điểm | 9 | Công thức của nhóm, tham số từ S9 | — | **Tính toán, có giả định** (dư nợ 2 triệu, giảm 1 điểm) | [08 mục 3.8](08-kpi-kinh-doanh.md#38-k9-roi-của-đối-tác-tính-bằng-điểm-hòa-vốn), [11 mục 5a](11-can-bang-chi-phi-va-loi-ich.md#5a-khi-chưa-lấy-được-số-của-đối-tác-bổ-sung-2411) |
+| S13 | Hòa vốn khoảng 2% số ca trễ mất gốc trong kịch bản phí trễ bậc đầu | 9 | (78.750 ₫ phí trễ − 50.000 ₫ chi phí thu hồi) ÷ 1.500.000 ₫ dư nợ ≈ 1,9% | — | **Tính toán theo kịch bản giả định**, chờ số đối tác | [Mô hình hòa vốn](11-can-bang-chi-phi-va-loi-ich.md#5-bên-cho-vay-có-lời-ròng-không-điểm-hòa-vốn) |
 | S14 | Báo trước trung vị 13 ngày; "cạn trước lương" đúng 0,82; ±3 ngày 0,57; sai số thấp hơn khoảng 40% (pinball khoảng 0,6 lần; technical xác nhận 01/12) | 7, 9 | [backtest-final](../research/backtest-final.md), [backtest-phase-2](../research/backtest-phase-2.md) | 25/11/2026 | **Đo nội bộ** trên dữ liệu tổng hợp | [08 mục 3.5](08-kpi-kinh-doanh.md#35-k5-cảnh-báo-trước-ít-nhất-7-ngày-đúng-từ-70) |
 | S15 | Phân hũ đúng 92%, phải hỏi 17,4% (ví demo) | 7 | Đo trên ví `minh` | 27/11/2026 | **Đo nội bộ**, chỉ cho ví demo (J-01) | [13 T-08](13-tien-do-technical.md) |
 | S16 | Kiểm tra trước khi chi p50 177 ms, p95 474 ms; K2 khoảng 4 giây; 13 ca tấn công token (spike 21/11); golden v40 36/38, 14/16; đối kháng ⏳ | 7, 8 | HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71), [eval-report](../research/eval-report.md), [ADR-0002](../decisions/0002-xac-nhan-truoc-khi-ghi.md) | 01/12/2026; đối kháng ⏳ RC 2/12 | **Đo nội bộ** | [04](04-non-functional-requirements.md) NFR-02 |

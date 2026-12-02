@@ -29,7 +29,7 @@ Ký hiệu: ✅ đạt (có bằng chứng) · ◐ chạy được nhưng còn t
 | FR3 | Dự báo theo hũ | ✅ | Backtest: pinball bằng 0,64 lần mốc so sánh; độ phủ khoảng 80% là 0,79–0,82 ([backtest](../research/backtest-phase-2.md)) | K5 (25/11, [#26](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/26)): báo trước trung vị 13 ngày; đúng ±3 ngày 0,57 (chưa đạt 0,70), đúng "cạn trước lương" 0,82; hơn hai baseline. Ví 3 hũ: dải của hũ gộp Chi hằng ngày phủ thừa (0,865 ở 120 ngày) |
 | FR4 | Nghĩa vụ | ✅ | Đóng phase 2 | C-07 chốt 26/11 (hũ trả theo một quy tắc chung) |
 | FR5 | What-if | ✅ | Golden 31/31, đủ 6 loại kịch bản; ép lỗi model 6/6; có khối lập luận (luồng K) | Trọn câu 30,3 giây (v33), 20,6 giây (v32) và 28,1 giây (v31) trên app 26/11, 37,9 giây lúc mới thêm lập luận 25/11 (NFR-03 mục tiêu 8 giây); lập luận có lúc nói khác bản đã lưu |
-| FR6 | Kiểm tra trước khi quẹt | ◐ | p95 282 ms (mục tiêu 2 giây) | **Dải "sát" (vàng) hẹp và định nghĩa khác BR-36**: hai ngưỡng đều = 0, nên ca hũ Hóa đơn của demo ra "hụt" thay vì "vàng" (C-02); từ 26/11 Hóa đơn gộp vào Nghĩa vụ, ca tương ứng ra "sát" hoặc "hụt" |
+| FR6 | Kiểm tra trước khi quẹt | ◐ | Dải Sát theo C-02 đã lên v40. REST p95 474 ms (mục tiêu dưới 2 giây) | Thẻ và what-if còn lệch trạng thái với cùng một khoản chi. [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) |
 | FR7 | Điểm chống chịu | ✅ | `minh` 33/100, 4 thành phần; "Mất việc 2 tháng" 33 → 13, trụ 31 ngày. 26/11 trên app (ví demo 8 hũ, Runtime v31): 29 → 12, trụ 26 ngày (ví 7 hũ rạng sáng: 25 ngày) | Kỹ thuật đã chọn 4 thành phần (xem C-06) |
 | FR8 | Lộ trình | ✅ | Golden phase 4 14/14, đối kháng 12/12; lập trong chat 20–26 giây | `period_end` tính theo hôm nay, chưa theo ngày lương |
 | FR9 | Nạp ảnh, CSV | ◐ | CSV 50/50; chống trùng; nạp chứng từ ngoại tệ quy đổi VND | OCR ảnh thật 9/11 (v25), r08 đạt ở v26, dự kiến 10/11; chốt ở lượt RC (Q9) |
@@ -195,9 +195,9 @@ Runtime đang chạy: **v39** (golden G3 35/38, G4 13/14, không ca nào lùi so
 | Chỉ số | Số đo | Mục tiêu | NFR |
 |---|---|---|---|
 | Kiểm tra trước khi chi (REST) | **p50 177 ms, p95 474 ms** (v40, 01/12); qua chat xong 4,0–4,4 giây | p95 < 2 giây | NFR-02 ✅ |
-| What-if trọn câu | **p50 21,5 giây, p95 32,4 giây** (v40, 46 lượt); khối dự báo đầu 5,3–8,9 giây | p95 < 8 giây | NFR-03 ✗ |
-| Lần mở đầu khi Aurora ngủ (min 0, ngủ sau 10 phút) | **22,2 giây** (01/12), có dòng báo chờ và tự thử lại | — | NFR-18 (BA xem lại) |
-| Tài khoản mới tới dự báo đầu tiên (K2) | **khoảng 4 giây** (1 lần đo, 01/12) | < 2 phút | K2 ✅ |
+| What-if (phiên ấm) | **p50 21,5 giây, p95 32,4 giây** trọn câu (v40, 46 lượt). Khối dự báo đầu đo được khoảng 5,3–8,9 giây | p95 khối đầu < 8 giây, p95 trọn câu < 30 giây | NFR-03: trọn câu chưa đạt, khối đầu còn thiếu p95 |
+| Lần mở đầu khi Aurora ngủ (min 0, ngủ sau 10 phút) | **22,2 giây** (01/12), có dòng báo chờ và tự thử lại | < 30 giây, có báo chờ và tự thử lại | NFR-18 đạt trong lượt đo đã ghi |
+| Từ lúc tạo hồ sơ đến dự báo đầu tiên | **Khoảng 4 giây** (1 lần đo, 01/12) | K2 đo < 2 phút kể từ lúc bắt đầu onboarding | Chờ đo đủ hành trình K2 |
 | Lập lộ trình trong chat | **p50 23,9 giây, p90 36,6 giây** (v40, 9 lượt); cảnh 4 bản đề xuất sau khoảng 40–49 giây kể từ lúc nạp CSV | khoảng 30 giây | — ◐ |
 | Số khớp tool (NumericGrounding) | 100% golden phase 3; 91,7% golden phase 5 | 100% | NFR-07 ◐ |
 | Dự báo so với mốc so sánh | pinball **khoảng 0,6 lần** seasonal naive (0,62 và 0,60 sau ACI; 0,64 là cột trước điểm gãy), tức sai số thấp hơn khoảng 40% | < 1 | NFR-10 ✅ |

@@ -5,7 +5,7 @@
 
 ## 1. Ý chính cần người nghe nhớ
 
-**"Ứng dụng thông thường chia tiền theo danh mục chi. Yofina chia tiền theo nhu cầu bền vững: tiền để tiêu, tiền phải trả, tiền không được đụng và tiền để dành có hạn, rồi giữ đúng thứ tự ưu tiên giữa chúng."**
+**"Minh xác nhận chia lương theo tỷ lệ đã thiết lập. Khi chi tiêu đổi, Yofina đề xuất lộ trình mới để cân đối nghĩa vụ, quỹ đệm và mục tiêu. Minh xem lời giải thích rồi chọn phiên bản sẽ dùng."**
 
 ## 2. Câu chuyện của Minh (dùng cho cảnh 1 và cảnh 4)
 
@@ -26,7 +26,9 @@ Câu kể: *"Minh không thiếu ý thức tiết kiệm: Minh có hũ Du lịch
 
 ### Bản chốt (02/12)
 
-> "Hai tuần qua Minh ăn ngoài nhiều hơn hẳn, chi Ăn uống gần gấp đôi mức thường. Yofina thấy mức chi mới đã giữ hai tuần và lập lộ trình mới theo **thứ tự bền vững**: nghĩa vụ trước, rồi quỹ đệm, rồi mới tới mục tiêu. Khoản bù [362.000 ₫, đọc trên màn] cho tiền ăn lấy từ **một hũ chi tiêu không thiết yếu**, **không đụng tới quỹ Dự phòng**. Yofina cho Minh xem cách mình cân nhắc, và Minh tự quyết dùng bản mới hay giữ bản cũ."
+> “Hai tuần qua Minh ăn ngoài nhiều hơn. Yofina thấy mức chi thay đổi và đề xuất lộ trình mới. Trong lượt này, lộ trình bù tiền ăn từ một hũ chi tiêu khác và giữ nguyên quỹ Dự phòng. Minh xem cách Yofina cân nhắc rồi tự quyết dùng bản mới hay giữ bản cũ.”
+
+Chỉ dùng câu về khoản bù và Dự phòng khi khớp kết quả trên màn. Đọc số tiền, mục tiêu và hạn theo lượt quay.
 
 Hai bản dưới đây là bản soạn trước khi có kết quả #66, **không dùng nữa**:
 
