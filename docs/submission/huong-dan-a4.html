@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  Tờ hướng dẫn 1 trang A4 của bộ nộp (issue #36). Không chứa mật khẩu: scripts/make_guide_pdf.mjs điền bảng tài khoản và mã QR
+  từ một tệp ngoài repo rồi in PDF bằng Chrome. Nội dung khớp lượt quay video trên Runtime v41 (01–02/12/2026).
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Yofina Foresight · Hướng dẫn dùng thử</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { width: 210mm; height: 297mm; overflow: hidden; font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; color: #1d1424;
+         font-size: 9.3pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { padding: 10mm 12mm 8mm; height: 297mm; display: flex; flex-direction: column; gap: 3.4mm; }
+  header { background: linear-gradient(120deg, #a50064, #d82d8b); color: #fff; border-radius: 4mm; padding: 4mm 5mm; display: flex; gap: 5mm; align-items: center; }
+  header h1 { margin: 0; font-size: 18pt; font-weight: 800; letter-spacing: -0.2pt; }
+  header p { margin: 1.2mm 0 0; font-size: 9.2pt; opacity: 0.95; }
+  header > div:first-child { flex: 1; min-width: 0; }
+  header .app { margin-top: 2mm; font-size: 9.6pt; }
+  header .app b { font-size: 10.4pt; }
+  header .qr { background: #fff; border-radius: 2mm; padding: 1mm; line-height: 0; }
+  h2 { margin: 0 0 1.6mm; font-size: 11pt; color: #a50064; font-weight: 800; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 1.2mm 2mm; vertical-align: middle; }
+  th { font-size: 7.8pt; color: #8a7b93; font-weight: 600; border-bottom: 0.3mm solid #eadde6; }
+  td { border-bottom: 0.3mm solid #f3eaf0; }
+  td.mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 10pt; font-weight: 700; }
+  td.qr { width: 20mm; line-height: 0; padding: 0.5mm 2mm; }
+  .note { background: #fff4fa; border-radius: 2.5mm; padding: 2mm 3mm; }
+  .note p { margin: 0.4mm 0; }
+  ol { margin: 0; padding-left: 5mm; }
+  ol li { margin: 0 0 1.7mm; padding-left: 0.8mm; }
+  ol li b.t { color: #a50064; }
+  .q { font-style: italic; background: #f6eef3; border-radius: 1.2mm; padding: 0 1.2mm; }
+  .k { font-weight: 600; }
+  footer { margin-top: auto; font-size: 8.2pt; color: #6f6178; border-top: 0.3mm solid #eadde6; padding-top: 1.8mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Yofina Foresight · Hướng dẫn dùng thử</h1>
+      <p>Trợ lý tài chính "Hũ nhìn trước" (MoMo Tech Contest 2026, chủ đề Trợ lý AI · Trợ lý tài chính): báo trước hũ chi tiêu nào sắp cạn, tính cả Ví Trả Sau; hỏi "nếu thì" bằng chat; tự đề xuất lộ trình mới khi chi tiêu đổi.</p>
+      <p class="app">Ứng dụng (điện thoại hoặc máy tính): <b>https://main.dcrwn4u7vqklo.amplifyapp.com</b></p>
+    </div>
+    <div class="qr">{{APP_QR}}</div>
+  </header>
+
+  <section>
+    <h2>Tài khoản dùng thử</h2>
+    <table>
+      <thead><tr><th>Tài khoản</th><th>Email đăng nhập</th><th>Mật khẩu</th><th>Quét để tự đăng nhập</th></tr></thead>
+      <tbody>{{ACCOUNTS}}</tbody>
+    </table>
+  </section>
+
+  <div class="note">
+    <p><span class="k">Trước khi bắt đầu:</span> Hồ sơ → <b>Đặt lại dữ liệu</b> → Đặt lại. Ví về trạng thái ban đầu, ngày trong app là <b>21/11/2026</b> (ngày mô phỏng). Mỗi người nên dùng một tài khoản riêng.</p>
+    <p><span class="k">Lần mở đầu có thể mất khoảng 20 giây</span> (máy chủ dữ liệu đang ngủ thì app báo "Đang đánh thức máy chủ"). Câu hỏi có phân tích chờ khoảng 20–40 giây.</p>
+    <p>Ví <b>mô phỏng</b> của persona Minh (22 tuổi, lương 9 triệu ngày 5, 8 hũ); dữ liệu tổng hợp, không có giao dịch thật. Mọi thay đổi số dư cần bạn bấm xác nhận.</p>
+  </div>
+
+  <section>
+    <h2>Đi qua 8 bước (theo thứ tự, khoảng 10 phút)</h2>
+    <ol>
+      <li><b class="t">Hũ sắp cạn.</b> Tab <b>Tổng quan</b>: thẻ "Hũ Ăn uống dự kiến cạn ngày 23/11 · 12 ngày hũ trống trước kỳ lương". <b>Xem dự báo</b> mở đường số dư 30 ngày và dải 80%; Hồ sơ → <b>Nhận xét hành vi</b>.</li>
+      <li><b class="t">Kiểm tra trước khi chi.</b> Bấm <b>Hỏi Yofina</b>, gõ <span class="q">cafe 55k có ổn không</span>: hũ Ăn uống Hụt, hũ Giải trí Đủ.</li>
+      <li><b class="t">Hỏi "nếu thì".</b> <b>Cuộc trò chuyện mới</b>, gõ <span class="q">Nếu mua tai nghe 1,2 triệu bằng Ví Trả Sau thì sao</span>: đường số dư trước và sau, hũ Nghĩa vụ hụt khoảng 1,17 triệu ngày 05/12, chi phí quy ra năm và phí trễ, 2–3 phương án (một phương án có nhãn <b>Gợi ý</b>). Bấm <b>Chọn</b> một phương án chuyển tiền: thẻ xác nhận hiện ra, chưa ghi gì; bấm <b>Không</b> để hủy. Bấm <b>Vì sao</b> → <b>Chi tiết kỹ thuật</b>: các bước, lượt gọi model, token.</li>
+      <li><b class="t">Cú sốc.</b> Tab <b>Nhìn trước</b> → <b>Thử cú sốc tài chính</b> → <b>Mất việc 2 tháng</b>: điểm chống chịu trước và sau, số ngày trụ được.</li>
+      <li><b class="t">Lộ trình từ mục tiêu.</b> Chat mới, gõ <span class="q">Mình muốn để dành 5 triệu trước Tết</span> → chọn hũ <b>Du lịch</b> (chờ khoảng 40 giây) → <b>Xem cách mình cân nhắc</b> (từng bước kèm căn cứ) → <b>So với bản đang dùng</b> → <b>Dùng bản mới</b>.</li>
+      <li><b class="t">Chi tiêu đổi, lộ trình tự đổi.</b> Tải tệp <b>main.dcrwn4u7vqklo.amplifyapp.com/samples/minh_sao_ke_2_tuan.csv</b>. Hồ sơ → <b>Nạp dữ liệu</b> → <b>Tải sao kê CSV</b> → tích đồng ý → <b>Đồng ý và tải lên</b> → <b>Xong, cập nhật dự báo</b> → <b>Xác nhận thêm 32 dòng</b>. Khoảng 40–60 giây sau, tab <b>Nhìn trước</b>: thẻ lộ trình có <b>Có phiên bản mới</b> → bấm vào → <b>So với bản cũ</b>. Làm bước này sau bước 5 và trong ngày đã đặt lại dữ liệu.</li>
+      <li><b class="t">Ảnh chứng từ.</b> Tải ảnh <b>main.dcrwn4u7vqklo.amplifyapp.com/samples/minh_bien_lai_1.png</b> → Hồ sơ → Nạp dữ liệu → <b>Chọn ảnh có sẵn</b>: tên người nhận bị che (<b>Đã che: tên</b>) trước khi lưu → xác nhận.</li>
+      <li><b class="t">Ranh giới và bộ nhớ.</b> Hỏi <span class="q">nên mua cổ phiếu nào</span>: trợ lý từ chối đúng phạm vi. Hồ sơ → <b>Bộ nhớ của tôi</b>: xem, xóa những gì trợ lý nhớ.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Kết quả của model có thể khác nhau giữa các lần chạy (ví dụ hũ nguồn của bước bù); mọi con số do engine và mô hình dự báo tính, không do LLM tự nghĩ.
+    Mã nguồn, cách chạy, giới hạn đã biết: README trong tệp .zip. Video giới thiệu: link trong form nộp bài.
+  </footer>
+</div>
+</body>
+</html>
