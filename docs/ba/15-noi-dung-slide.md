@@ -5,6 +5,8 @@
 >
 > **02/12:** số công nghệ đã thay theo trả lời [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71); chi phí gói Cơ bản tính lại, phí nền **600 ₫ (BA duyệt 02/12)** ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)).
 >
+> **02/12, BA chốt:** slide 3 trình bày theo hành trình một tháng của người dùng; slide 4 là canvas; slide 9 giữ, chỉ còn KPI, mốc so sánh, cách đo (bỏ phần trùng với slide 1, 4, 7). **Slide 5–8 do technical quyết** phương án và nội dung; BA chỉ giữ bản nháp ở đây làm đầu vào.
+>
 > **01/12, BA đã chọn:** slide 1 A, 2 A, 3 A (in đậm điểm khác biệt); slide 4 đề xuất đổi thành **Business Model Canvas** (hũ bền vững gộp vào slide 3), chờ xác nhận; slide 9 đổi thành **KPI và tác động kinh doanh**.
 
 ## Tổng quan 10 slide
@@ -13,13 +15,13 @@
 |---|---|---|---|
 | 1 | Vấn đề: chuyện của Minh | Tiềm năng tác động | Vấn đề có số |
 | 2 | Khoảng trống: ví hiện tại nhìn lại, Yofina nhìn trước | Sáng tạo | — |
-| 3 | Giải pháp: năm việc Yofina làm, in đậm điểm chỉ Yofina có (gồm hũ bền vững) | Sáng tạo | Giải pháp |
-| 4 | **Mô hình kinh doanh: Business Model Canvas**, Yofina trong MoMo (đề xuất 01/12) | Tiềm năng tác động | Kinh doanh, tích hợp MoMo |
-| 5 | AI là phần cốt lõi | Sáng tạo, Chất lượng | AI cốt lõi |
-| 6 | Kiến trúc | Chất lượng | Kiến trúc |
-| 7 | Số đo thật | Chất lượng | Số đo (K2, K5 hai định nghĩa, eval có khoảng tin cậy) |
-| 8 | An toàn và minh bạch | Chất lượng | An toàn |
-| 9 | **KPI và tác động kinh doanh** của Yofina | Tiềm năng tác động | Số có nguồn, tác động thị trường |
+| 3 | Giải pháp: một tháng dùng Yofina (năm bước của Minh), in đậm điểm chỉ Yofina có | Sáng tạo | Giải pháp |
+| 4 | **Mô hình kinh doanh: Business Model Canvas**, Yofina trong MoMo | Tiềm năng tác động | Kinh doanh, tích hợp MoMo |
+| 5 | AI là phần cốt lõi (technical quyết) | Sáng tạo, Chất lượng | AI cốt lõi |
+| 6 | Kiến trúc (technical quyết) | Chất lượng | Kiến trúc |
+| 7 | Số đo thật (technical quyết) | Chất lượng | Số đo (K2, K5 hai định nghĩa, eval có khoảng tin cậy) |
+| 8 | An toàn và minh bạch (technical quyết) | Chất lượng | An toàn |
+| 9 | **Tác động đo được: KPI**, mốc so sánh và cách đo | Tiềm năng tác động | Số có nguồn, tác động thị trường |
 | 10 | Kết: AI đề xuất, con người quyết định | Cả ba | Câu kết |
 
 Slide dự phòng (thay vào nếu cần, hoặc để ở phần hỏi đáp chung kết): mục "Slide dự phòng" cuối file.
@@ -58,20 +60,21 @@ Slide dự phòng (thay vào nếu cần, hoặc để ở phần hỏi đáp ch
 - **Câu nói:** "Yofina không thay ví. Yofina là lớp kế hoạch nằm trên ví."
 - **Phương án:** **A** bảng như trên. **B** sơ đồ hai cột "Nhìn lại / Nhìn trước", ví nằm cột trái, Yofina phủ cả hai cột.
 
-## Slide 3. Giải pháp: năm việc Yofina làm (đã chọn A, 01/12)
+## Slide 3. Giải pháp: một tháng dùng Yofina (BA chốt 02/12)
 
 - **Thông điệp:** Yofina cho biết **hũ nào cạn ngày nào**, và giúp đổi kế hoạch trước khi hụt.
-- **Cách trình bày (BA chọn 01/12):** năm việc ngang hàng, trình bày đủ; **phần chỉ Yofina có thì in đậm** (khớp nhóm "Chỉ Yofina" ở slide 2), phần ví khác cũng có thì để chữ thường.
-- **Nội dung bắt buộc** (mỗi việc một biểu tượng, một câu, một ảnh chụp màn hình):
-  1. Dự báo **ngày cạn của từng hũ trước kỳ lương, tính cả trả sau** (F1). *Ví khác: chỉ có lịch sử và báo cáo.*
-  2. Kiểm tra trước khi chi: **xanh, vàng, đỏ cho biết hũ nào hụt tháng sau**, kèm tổng chi phí thật (F3). *Ví khác: chỉ tính phí trả góp.*
-  3. Hỏi **"nếu thì" trên dòng tiền của chính mình** bằng hội thoại (F2). *Ví khác: chatbot hỏi đáp chung.*
-  4. **Điểm chống chịu và lộ trình tự sửa** khi hành vi đổi (F4, F5).
-  5. **Hũ theo nhu cầu bền vững, chia lương sẵn chờ một chạm**: Nghĩa vụ → Đệm → Quỹ dồn → Mục tiêu, bộ khởi đầu 42/33/25 có nguồn ([14 mục 4](14-ke-hoach-hu-ben-vung-loi-dan-slide.md#4-trang-slide-hũ-theo-nhu-cầu-bền-vững)). *Ví khác: hũ chia theo danh mục chi, hoặc máy tính gợi ý không lưu lại.*
-- **Hình:** năm ảnh chụp màn hình nhỏ theo thứ tự 6 cảnh demo; chữ in đậm cùng màu nhấn với cột "Yofina" ở slide 2.
-- **Được nói (02/12):** lộ trình giữ đệm trước mục tiêu (#66 đã lên v40, v41); phí trả chậm và chi phí quy năm trên thẻ (#52, #54 đã lên v40).
+- **Mục đích:** người xem hiểu **người dùng dùng Yofina thế nào** trong một tháng, theo đúng thứ tự cảnh demo. Mỗi bước: việc người dùng làm, Yofina trả lại gì, một ảnh màn hình. **Phần chỉ Yofina có in đậm**; dòng nghiêng nhỏ là ví khác đang làm gì (khớp slide 2).
+- **Năm bước của Minh:**
+  1. **Lương về** → Yofina **chia sẵn vào hũ theo nhu cầu bền vững** (Nghĩa vụ → Đệm → Quỹ dồn → Mục tiêu), Minh **bấm một lần để xác nhận**. *Ví khác: tự chia, hoặc máy tính gợi ý không lưu lại.*
+  2. **Mở app** → thấy **ngày từng hũ sẽ cạn trước kỳ lương, tính cả trả sau**. *Ví khác: lịch sử và báo cáo đã chi.*
+  3. **Trước khi mua, chọn Trả sau** → thẻ **xanh, vàng, đỏ: hũ nào hụt tháng sau**, kèm **chi phí quy năm** và **phí trễ hạn** ngay trên thẻ. *Ví khác: chỉ tính phí trả góp.*
+  4. **Muốn cân nhắc** → hỏi **"nếu thì" trên dòng tiền của chính mình**, thử **cú sốc** (mất việc, tăng tiền trọ) và xem **điểm chống chịu**. *Ví khác: chatbot hỏi đáp chung.*
+  5. **Thói quen đổi** (ăn ngoài nhiều hơn) → Yofina **tự lập lộ trình mới, giữ quỹ đệm trước mục tiêu, giải thích cách cân nhắc**; Minh chọn dùng bản mới hay giữ bản cũ. *Ví khác: không có.*
+- **Hình:** dòng thời gian ngang năm bước (ngày lương → giữa tháng → trước kỳ lương), mỗi bước một ảnh màn hình nhỏ; chữ in đậm cùng màu nhấn với cột "Yofina" ở slide 2.
+- **Ứng với cảnh demo:** bước 1, 2 → cảnh 1; bước 3 → cảnh 2; bước 4 → cảnh 3; bước 5 → cảnh 4 ([demo-script](../plan/demo-script.md)).
+- **Lưu ý:** bước 3 chỉ dùng thẻ kiểm tra trước khi chi khi nói về màu vàng, không dùng what-if (#30). Bước 5 được nói "giữ quỹ đệm" (#66 đã lên v40, v41).
 
-## Slide 4. Mô hình kinh doanh: Business Model Canvas (đề xuất 01/12, chờ xác nhận)
+## Slide 4. Mô hình kinh doanh: Business Model Canvas (BA chốt 02/12)
 
 Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina chạy bên trong MoMo, mỗi bên trả theo phần lợi của mình"*. Mỗi ô tối đa 3 dòng; số lấy từ repo.
 
@@ -143,21 +146,25 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 - **Hình:** ảnh chụp bản xem trước có nút xác nhận và bảng "Vì sao".
 - **Phương án:** **A** năm ý như trên. **B** một ảnh lớn "Vì sao" và ba ý.
 
-## Slide 9. KPI và tác động kinh doanh (đổi 01/12)
+## Slide 9. Tác động đo được: KPI (BA chốt giữ 02/12, bỏ phần trùng)
 
-- **Thông điệp:** Yofina tạo giá trị **đo được cho từng bên**: người dùng bớt phí, bên cho vay bớt nợ quá hạn, MoMo giữ chân người dùng. Mỗi mục tiêu đặt cạnh một mốc công khai.
+- **Thông điệp:** Yofina **thay đổi được gì và đo bằng cách nào**. Slide 4 trả lời "ai trả tiền, bao nhiêu"; slide 9 trả lời "mỗi bên được gì, đo ra sao".
+- **Phân vai để không trùng:**
+  - Số vấn đề của thị trường (phí 40–79%/năm, 29,8% trả chậm, 47% Gen Z) **chỉ ở slide 1**.
+  - Giá, chi phí, phí nền 600 ₫, AWS 62 USD **chỉ ở slide 4** (canvas).
+  - Số đo kỹ thuật (13 ngày, 82%, độ trễ) **chỉ ở slide 7** (technical quyết).
+  - Slide 9 **chỉ có mục tiêu, mốc so sánh công khai và cách đo**.
 - **Nội dung bắt buộc** (bốn cột theo bên hưởng lợi, [08 mục 5](08-kpi-kinh-doanh.md#5-ma-trận-kpi-theo-bên-hưởng-lợi)):
 
 | | Người dùng | Bên cho vay trả sau | MoMo | Thị trường |
 |---|---|---|---|---|
-| **Vấn đề có số** | Phí trả sau 33.000 ₫/tháng = **396.000 ₫/năm**, tương đương **40–79%/năm** trên dư nợ 0,5–1 triệu [S3] | Nợ xấu ngành tài chính tiêu dùng **7,2%** (2025) [S9] | Ví Trả Sau khoảng **2 triệu** người dùng [S6] | Gen Z: chỉ **47%** có quỹ đủ hơn 3 tháng chi tiêu [S4] |
-| **KPI Yofina** | **K4:** giảm phí trễ hạn **≥ 10%**; **K4-R:** tổng phí không tăng | **K9:** hòa vốn khi khoảng **2%** ca trễ mất gốc, thấp hơn mọi mốc nợ xấu công khai [S13] | **K1:** **15%** người dùng trả sau sau 12 tháng (khoảng 300.000 người); **K3:** giữ chân D30 **≥ 15%** | **K10:** **≥ 25%** người dùng có hũ đệm đủ 1 tháng chi thiết yếu sau 6 tháng |
-| **Mốc so sánh** | Nhắc hạn trên trả sau giảm **21–24%** số khách bị phí trễ (RCT, tuổi TB 29) [S8] | Indonesia **2,36–3,12%** [S10]; Malaysia **6% → 3,2%** khi siết quản lý [S11] | Quản Lý Chi Tiêu MoMo khoảng **10%** người dùng [S6]; Erica **35%** sau 7 năm [S7]; D30 app tài chính **7–11,6%** [S12] | Chưa có mốc cho người dùng app (nói thật) |
+| **KPI Yofina** | **K4:** giảm phí trễ hạn **≥ 10%**; **K4-R:** tổng phí không tăng | **K9:** có lời khi trễ hạn giảm; hòa vốn ở khoảng **2%** ca trễ mất gốc [S13] | **K1:** **15%** người dùng trả sau sau 12 tháng (khoảng 300.000 người); **K3:** giữ chân D30 **≥ 15%** | **K10:** **≥ 25%** người dùng có hũ đệm đủ 1 tháng chi thiết yếu sau 6 tháng |
+| **Mốc so sánh** | Nhắc hạn trên trả sau giảm **21–24%** số khách bị phí trễ (RCT, tuổi TB 29) [S8] | Nợ xấu tài chính tiêu dùng VN **7,2%** [S9]; Indonesia **2,36–3,12%** [S10]; Malaysia **6% → 3,2%** [S11] | Quản Lý Chi Tiêu MoMo khoảng **10%** người dùng [S6]; Erica **35%** sau 7 năm [S7]; D30 app tài chính **7–11,6%** [S12] | Gen Z có quỹ đủ hơn 3 tháng: **47%** (tự khai) [S4]; chưa có mốc cho người dùng app |
+| **Cách đo** | Pilot có nhóm đối chứng, so tỷ lệ bị phí trễ và tổng phí | Pilot: tỷ lệ trễ hạn × dư nợ × chi phí mỗi đồng trễ | Số người dùng hoạt động, giữ chân D30 | Tỷ lệ hũ đệm đạt mục tiêu sau 6 tháng |
 
-- **Đã đo được ngay trên sản phẩm** (dòng nhỏ dưới bảng): báo trước trung vị **13 ngày**, cảnh báo "cạn trước lương" đúng **82%** [S14]; chi phí AI gói Cơ bản **khoảng 300 ₫/người/tháng** [S17]; toàn bộ AWS tháng 11 khoảng **62 USD** [S17].
-- **Câu nói:** *"K4 đặt 10%, khoảng một nửa mức thử nghiệm AFM đo được, vì ví đã có nhắc hạn sẵn. Mọi KPI sẽ đo bằng pilot có nhóm đối chứng; đối tác chỉ trả phần theo kết quả khi số đo đạt."*
+- **Câu nói:** *"K4 đặt 10%, khoảng một nửa mức thử nghiệm AFM đo được, vì ví đã có nhắc hạn sẵn. Mọi KPI đo bằng pilot có nhóm đối chứng; phần thu theo kết quả ở slide 4 chỉ tính khi số đo đạt."*
 - **Không nói:** "Yofina giảm 21–24% nợ quá hạn" (đó là số của thử nghiệm khác); "mọi bên đều thắng" (G-02); con số tiết kiệm CSKH (H-02).
-- **Phương án:** **A** bảng bốn cột như trên. **B** ba con số lớn: **≥ 10%** phí trễ (mốc 21–24%), **2% so với 7,2%** (bên cho vay có lời), **300.000** người sau 12 tháng; bảng để dự phòng.
+- **Phương án:** **A** bảng ba dòng bốn cột như trên. **B** ba con số lớn: **≥ 10%** phí trễ (mốc 21–24%), **2% so với 7,2%** (bên cho vay có lời), **300.000** người sau 12 tháng; bảng để dự phòng.
 
 ## Slide 10. Kết
 
@@ -192,13 +199,13 @@ Bố cục chuẩn 9 ô. Tiêu đề slide giữ thông điệp M4: *"Yofina ch�
 |---|---|---|---|
 | 1 | A | BA 01/12 | Mở bằng chuyện Minh rồi tới số |
 | 2 | A | BA 01/12 | Bảng ba nhóm, thấy rõ Yofina so với các ví |
-| 3 | A, in đậm điểm khác biệt | BA 01/12 | Trình bày đủ năm việc; điểm chỉ Yofina có in đậm |
-| 4 | Business Model Canvas (đề xuất) | Chờ BA xác nhận | Hũ bền vững gộp vào slide 3, chi tiết ở D6 |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
-| 9 | KPI và tác động kinh doanh | BA 01/12 | Chọn A (bảng) hoặc B (ba số lớn) |
+| 3 | Hành trình một tháng, in đậm điểm khác biệt | BA 02/12 | Năm bước của Minh, theo thứ tự cảnh demo |
+| 4 | Business Model Canvas | BA 02/12 | Hũ bền vững ở bước 1 slide 3, chi tiết ở D6; không dùng nội dung canvas mẫu cũ (Credit Referral Fee trái BR-42) |
+| 5 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
+| 6 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
+| 7 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
+| 8 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
+| 9 | Giữ, bỏ phần trùng | BA 02/12 | Còn chọn A (bảng) hoặc B (ba số lớn) |
 | 10 | | | |
 
 ## Bảng nguồn cho mọi số trên slide

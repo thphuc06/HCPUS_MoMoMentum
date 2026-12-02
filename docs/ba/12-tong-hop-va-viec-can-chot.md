@@ -79,7 +79,7 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 |---|---|---|---|---|
 | NFR-31 | Bật CloudWatch Transaction Search (có phí) | Không bật; màn trace đọc từ `audit_events` đã đủ cho demo | Chủ dự án | Còn treo trong HANDOFF |
 | NFR-34 | Mức ngân sách AWS mỗi tháng | Chốt một con số để đặt cảnh báo | Chủ dự án | — |
-| NFR | Nới NFR-01 (lượt đầu phiên lạnh lên 3 giây); duyệt NFR-18, 23, 24, 28, 30, 37, 41, 43, 44 | Duyệt theo đề xuất trong file 04 | Kỹ thuật | — |
+| NFR-01, 03, 18 | Chỉ tiêu độ trễ và Aurora | **BA duyệt 02/12**: NFR-01 event đầu dưới 1,5 giây phiên ấm; NFR-03 khối đầu dưới 8 giây, trọn câu dưới 30 giây (p95 32,4 giây, chưa đạt); NFR-18 chấp nhận Aurora min 0, lần đầu dưới 30 giây có dòng báo (22,2 giây). Các NFR khác (23, 24, 28, 30, 37, 41, 43, 44) theo đề xuất file 04 | BA | Đã chốt |
 
 ### 2.2 Trước 1/12 (số kinh doanh [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), nháp slide [#37](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/37))
 

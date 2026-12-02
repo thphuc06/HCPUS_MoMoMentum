@@ -34,7 +34,7 @@
 
 ## B. Chỉ tiêu NFR lệch quyết định của chủ dự án
 
-> **BA đang xem lại** (30/11); chưa đưa vào issue technical.
+> **BA duyệt 02/12** theo đề xuất B1–B3, số đo v40 lấy từ #71; chỉ tiêu mới ở [04](04-non-functional-requirements.md) NFR-01, 03, 18. Tiêu đề #35 ("0,5 ACU") technical tự sửa khi làm #35.
 
 | # | NFR của BA | Thực tế | Mức | Ai sửa | Đề xuất |
 |---|---|---|---|---|---|
