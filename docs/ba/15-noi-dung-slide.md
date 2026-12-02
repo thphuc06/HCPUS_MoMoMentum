@@ -5,6 +5,8 @@
 >
 > **02/12:** số công nghệ đã thay theo trả lời [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71); chi phí gói Cơ bản tính lại, phí nền **600 ₫ (BA duyệt 02/12)** ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)).
 >
+> **02/12, chốt để dựng slide:** slide 10 do technical quyết. Slide 7, 8 **dựng tạm bằng số đang có** (v40, HANDOFF 01/12, #71); số RC (#34) về thì technical thay. Canvas slide 4 **dựng theo bảng 9 ô trong file này**.
+>
 > **02/12, BA chốt:** slide 3 trình bày theo hành trình một tháng của người dùng; slide 4 là canvas; slide 9 giữ, chỉ còn KPI, mốc so sánh, cách đo (bỏ phần trùng với slide 1, 4, 7). **Slide 5–8 do technical quyết** phương án và nội dung; BA chỉ giữ bản nháp ở đây làm đầu vào.
 >
 > **01/12, BA đã chọn:** slide 1 A, 2 A, 3 A (in đậm điểm khác biệt); slide 4 đề xuất đổi thành **Business Model Canvas** (hũ bền vững gộp vào slide 3), chờ xác nhận; slide 9 đổi thành **KPI và tác động kinh doanh**.
@@ -22,7 +24,7 @@
 | 7 | Số đo thật (technical quyết) | Chất lượng | Số đo (K2, K5 hai định nghĩa, eval có khoảng tin cậy) |
 | 8 | An toàn và minh bạch (technical quyết) | Chất lượng | An toàn |
 | 9 | **Tác động đo được: KPI**, mốc so sánh và cách đo | Tiềm năng tác động | Số có nguồn, tác động thị trường |
-| 10 | Kết: AI đề xuất, con người quyết định | Cả ba | Câu kết |
+| 10 | Kết: AI đề xuất, con người quyết định (technical quyết) | Cả ba | Câu kết |
 
 Slide dự phòng (thay vào nếu cần, hoặc để ở phần hỏi đáp chung kết): mục "Slide dự phòng" cuối file.
 
@@ -224,7 +226,7 @@ Ba khối ngang, mỗi khối: **số rất to**, một dòng nói số đó ngh
 | 7 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
 | 8 | Technical quyết | Technical | Nháp BA ở trên chỉ là đầu vào |
 | 9 | B: ba con số lớn | BA 02/12 | ≥ 10% · 2% < 7,2% · 300.000; bảng đầy đủ thành D7 |
-| 10 | | | |
+| 10 | Technical quyết | Technical | BA giao 02/12 |
 
 ## Bảng nguồn cho mọi số trên slide
 
