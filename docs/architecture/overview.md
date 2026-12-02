@@ -44,17 +44,34 @@ Bảng đầy đủ, có cột "vì sao" và nguồn: [ADR-0004](../decisions/00
 
 ## Kiến trúc AWS (§8)
 
-**Sơ đồ hiện hành — cập nhật 02/12/2026, đối chiếu code/CDK tại `6682e7d`, bản v2 đã được chủ dự án duyệt.** Đây là sơ đồ implementation, không phải kết quả kiểm kê trực tiếp tài nguyên AWS.
+**Sơ đồ hiện hành — bản tiếng Anh v4, cập nhật 02/12/2026, đối chiếu code/CDK tại `fa7bf15`.** Đây là sơ đồ implementation, không phải kết quả kiểm kê trực tiếp tài nguyên AWS.
 
-[![Kiến trúc AWS Yofina Foresight](yofina-aws-architecture.png)](yofina-aws-architecture.svg)
+[![Yofina Foresight AWS architecture](yofina-aws-architecture.png)](yofina-aws-architecture.svg)
 
 Mở hoặc tải: [PNG](yofina-aws-architecture.png) · [SVG vector](yofina-aws-architecture.svg).
 
-- Chat đi thẳng AgentCore Runtime; các màn không cần LLM dùng API Gateway HTTP API. Frontend là React + Vite SPA trên Amplify Hosting.
-- Guardrails kiểm đầu vào và văn bản đầu ra. Khối UI do code dựng; sơ đồ gộp Composer và kiểm đầu ra để dễ đọc, không có nghĩa Guardrails kiểm kết quả tool hay số liệu trong khối UI.
-- Gateway xác thực JWT, interceptor ghi đè `user_id`, Cedar kiểm quyền trước khi gọi tool. Sáu nhóm tool dùng ba Lambda: `ledger`/`planner`/`knowledge`/`audit` dùng chung Lambda ledger; `forecast` và `ingest` dùng Lambda riêng.
-- Dự báo và mô phỏng dùng numpy + scipy đóng ZIP; dữ liệu tài chính đi qua RDS Data API vào Aurora PostgreSQL Serverless v2. Các đường sự kiện, batch đêm và nạp tệp được thể hiện riêng.
-- Icon dịch vụ lấy từ [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/); Guardrails, Cedar, Router và Scheduler dùng biểu tượng thành phần minh họa. Icon được nhúng trong SVG.
+Phần trên thể hiện luồng gọi và phụ thuộc chính; bốn hàng dưới tách riêng từng luồng nền. Aurora và EventBridge lặp lại ở các hàng là cùng tài nguyên dùng chung, không phải các deployment khác nhau. Nét đứt thể hiện phụ thuộc hỗ trợ; sơ đồ lược bỏ đường phản hồi và các liên kết vận hành phụ.
+
+- **Chat** gọi thẳng AgentCore Runtime qua AG-UI/SSE. Router, planner, verifier là các vai trong harness do code điều phối. Bedrock, AgentCore Memory và Guardrails là dịch vụ phụ thuộc trong vùng logic “Agent layer”, không nằm bên trong Runtime.
+- **Guardrails**: code chạy kiểm đầu vào song song với router; đầu ra kiểm văn bản trước khi phát. Không kiểm số liệu trong khối UI/tool result bằng Guardrails. Vì vậy sơ đồ thể hiện phụ thuộc, không vẽ chuỗi Guardrails → router như các bước chạy tuần tự.
+- **REST** có ba backend: ledger cho ví, giao dịch, lộ trình và xác nhận; forecast cho `/affordability`, `/resilience*`, `/profile/behavior`; ingest API cho upload permit, tiến độ, duyệt và chốt dữ liệu. Các route dùng JWT Cognito.
+- **MCP**: Gateway xác thực JWT → interceptor ghi đè `user_id` → Cedar kiểm quyền → Lambda. Sáu nhóm tool dùng ba backend: `ledger`/`planner`/`knowledge`/`audit` dùng chung ledger; `forecast` và `ingest` dùng backend riêng.
+- **Nạp tệp**: browser lấy presigned POST từ ingest API rồi tải thẳng lên S3. S3 ObjectCreated → SQS → ingest worker phân tích/phân loại và lưu dòng chờ duyệt; chốt giao dịch qua ingest API sau xác nhận. Worker nằm trong luồng xử lý, không nằm trong tầng lưu trữ.
+- **Dự báo / lộ trình**: hai queue riêng nhận sự kiện từ cùng `yofina-bus`; `yofina-on-transaction` cập nhật dự báo, `yofina-roadmap-regen` tạo lộ trình đề xuất. Pipeline đêm dùng Scheduler → Step Functions → forecast batch theo từng người dùng.
+
+Đối chiếu tại các điểm triển khai:
+
+| Luồng | Nguồn code/CDK |
+|---|---|
+| Router, Memory, Guardrails đầu vào/đầu ra | [turn.py](../../agent/src/yofina_agent/turn.py) (`flow`, `classify_guarded`, `check_output`) |
+| REST ledger và forecast | [tools-stack.ts](../../infra-cdk/lib/tools-stack.ts) (`routes`, `forecastRoutes`) |
+| Gateway, interceptor, Cedar, mapping tool | [agent-stack.ts](../../infra-cdk/lib/agent-stack.ts) |
+| Upload trực tiếp S3 | [upload.ts](../../frontend/src/features/ingest/upload.ts) (`uploadToS3`) |
+| API nạp, S3 → SQS → worker | [ingest-stack.ts](../../infra-cdk/lib/ingest-stack.ts) |
+| Sự kiện dự báo và pipeline đêm | [forecast-pipeline.ts](../../infra-cdk/lib/forecast-pipeline.ts) |
+| Trigger và queue sinh lại lộ trình | [roadmap-regen.ts](../../infra-cdk/lib/roadmap-regen.ts) (`ROADMAP_TRIGGERS`) |
+
+Icon dịch vụ lấy từ [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/); Guardrails, Cedar và Scheduler dùng biểu tượng thành phần minh họa. SVG nhúng icon, không phụ thuộc URL ảnh ngoài. Đã kiểm ảnh render và giao cắt chữ–đường nối/chữ–icon ở tọa độ xuất.
 
 Hạ tầng tự viết bằng CDK; khung FAST chỉ để tham khảo — xem [project-structure.md](project-structure.md). Bảy stack ở `ap-southeast-1`: `YofinaFoundation`, `YofinaData`, `YofinaIdentity`, `YofinaFrontend`, `YofinaTools`, `YofinaAgent`, `YofinaIngest` ([khai báo CDK](../../infra-cdk/bin/yofina.ts), [danh mục tài nguyên](../aws-resources.md)). Không đưa WAF, Knowledge Bases, AgentCore Evaluations, CloudTrail hay khóa KMS riêng vào sơ đồ triển khai; lý do và khác biệt với proposal ở [ADR-0004](../decisions/0004-lech-so-voi-proposal.md).
 

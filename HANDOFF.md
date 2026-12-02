@@ -35,7 +35,7 @@ Cập nhật **01/12 tối**. Runtime **v41** đang phục vụ qua endpoint DEF
 
 ## Ghi chú mở
 
-- **Architecture**: sơ đồ AWS v2 đã duyệt ngày 02/12, bản [PNG và SVG](docs/architecture/overview.md#kiến-trúc-aws-8) theo code/CDK `6682e7d`; đã thay sơ đồ AWS cũ trong overview. Các ghi chú spike còn nhãn lịch sử cần đồng bộ riêng.
+- **Architecture**: [PNG và SVG tiếng Anh v4](docs/architecture/overview.md#kiến-trúc-aws-8), đối chiếu code/CDK `fa7bf15` ngày 02/12; sửa REST forecast, upload trực tiếp S3, staging trước duyệt và tách queue dự báo/lộ trình. Đã kiểm ảnh và giao cắt chữ–đường nối/icon. Ghi chú spike lịch sử phía dưới overview cần đồng bộ riêng.
 
 - **#47 ngoài v40**: cổng planner thật không đạt (`buffer_to_jars` sau lọc rỗng; log tìm `input.sketch` nên thiếu giá trị thô). Giảm thiểu: **xóa bộ nhớ tài khoản giám khảo mỗi sáng** tới chung kết.
 - **Mô tả Guardrail có chuỗi `?`** (`infra-cdk/lib/guardrail.ts`, #45): cố ý khớp bản CloudFormation đang lưu để không thay `GuardrailVersion`. Sau 03/12 tìm gốc lỗi mã hóa (bản template lưu có `?` ở mọi ký tự tiếng Việt: Gateway target, Memory, biến ledger).
