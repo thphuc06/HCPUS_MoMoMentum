@@ -1,6 +1,6 @@
 # video/: video demo Yofina (Remotion)
 
-Video demo ≤ 3 phút cho bài nộp (issue #38, mục I3 của [phase 6](../docs/plan/phases/phase-6-danh-gia-dong-goi.md)). Bản cuối 27/11/2026 dài 2:58, mp4 ở Drive (không đưa vào repo).
+Video demo ≤ 3 phút cho bài nộp (issue #38, mục I3 của [phase 6](../docs/plan/phases/phase-6-danh-gia-dong-goi.md)). Bản nộp 02/12/2026: quay lại cả 8 cảnh trên Runtime v41, dài 2:59,6, −16,24 LUFS, mp4 ở Drive (không đưa vào repo); số trên màn ở `public/rec/REPORT.md` (local), lời dẫn ở `narration.md`. Bản 27/11 dài 2:58 đã thay.
 
 Bản chỉnh storytelling tối 27/11: `out/yofina-demo-story-v2-final.mp4` (local). Cột trái theo tình huống → hệ quả → lựa chọn của Minh; `StoryPanel.tsx` đồng bộ từng nhịp với mốc clip nguồn. Nhãn dịch chỉ hiện một dòng phụ. Giữ clip, số liệu và giọng đọc đã duyệt. `Soundtrack.tsx` thêm nền electronic nguyên bản được tổng hợp cục bộ bằng `scripts/music.py` (88 BPM, không dùng sample hay dịch vụ ngoài); tự hạ nhạc dưới lời và fade đầu/cuối. File WAV được tạo lại, không commit: chạy `uv run python scripts/music.py` trong thư mục này trước khi render. Bản gốc vẫn ở `out/yofina-demo.mp4`.
 

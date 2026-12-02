@@ -22,12 +22,12 @@ Yofina Foresight là trợ lý tài chính **"Hũ nhìn trước"** của đội
 | | |
 |---|---|
 | App (web, ưu tiên điện thoại) | https://main.dcrwn4u7vqklo.amplifyapp.com |
-| Tài khoản dùng thử | `giamkhao1`, `giamkhao2`, `giamkhao3` (cùng persona Minh). Mật khẩu gửi trong form nộp bài |
-| Hướng dẫn 1 trang | [docs/submission/huong-dan-a4.md](docs/submission/huong-dan-a4.md) |
-| Tệp mẫu | `/samples/minh_sao_ke_2_tuan.csv` (cảnh 4), `/samples/minh_bien_lai_1.png` (cảnh 5) trên cùng miền app |
-| Kịch bản 6 cảnh | [docs/plan/demo-script.md](docs/plan/demo-script.md) |
+| Tài khoản dùng thử | `giamkhao1`, `giamkhao2`, `giamkhao3` (cùng persona Minh). Email, mật khẩu và mã QR tự đăng nhập ở tờ hướng dẫn 1 trang (PDF) nộp trong form; không có trong repo |
+| Hướng dẫn 1 trang | 8 bước dùng thử, mẫu [docs/submission/huong-dan-a4.html](docs/submission/huong-dan-a4.html), cách dựng PDF ở [docs/submission/README.md](docs/submission/README.md) |
+| Tệp mẫu | `/samples/minh_sao_ke_2_tuan.csv` (sao kê hai tuần ăn ngoài), `/samples/minh_bien_lai_1.png` (ảnh chứng từ) trên cùng miền app |
+| Kịch bản demo | [docs/plan/demo-script.md](docs/plan/demo-script.md); video quay theo 8 bước như tờ hướng dẫn ([video/README.md](video/README.md)) |
 
-Ví là **ví mô phỏng**: dữ liệu là persona tổng hợp, sản phẩm trả sau là "Trả sau (mô phỏng)" lấy biểu phí công khai làm ví dụ. Ngày trong app là ngày mô phỏng (neo 21/11/2026 sau khi bấm "Đặt lại dữ liệu"). Không có giao dịch thật nào.
+Lần mở đầu có thể mất khoảng 20 giây vì máy chủ dữ liệu tự ngủ khi rảnh (app báo "Đang đánh thức máy chủ"). Ví là **ví mô phỏng**: dữ liệu là persona tổng hợp, sản phẩm trả sau là "Trả sau (mô phỏng)" lấy biểu phí công khai làm ví dụ. Ngày trong app là ngày mô phỏng (neo 21/11/2026 sau khi bấm "Đặt lại dữ liệu"). Không có giao dịch thật nào.
 
 ### Bản đồ thao tác
 
@@ -44,7 +44,13 @@ flowchart TD
     NAV --> PLAN["Hỏi Yofina · Mô phỏng khoản chi<br/>Nhìn trước · Dự báo, cú sốc, lộ trình"]
 ```
 
-Các nút cần bấm theo từng cảnh có trong [hướng dẫn dùng thử](docs/submission/huong-dan-a4.md). Xem sơ đồ chi tiết cho [nạp ảnh và CSV](docs/ba/07-dac-ta-luong-hoat-dong.md#l17--nạp-ảnh-và-csv) và [đổi phiên bản lộ trình](docs/ba/07-dac-ta-luong-hoat-dong.md#l16--sinh-và-sinh-lại-lộ-trình).
+Các nút cần bấm theo từng bước có trong tờ hướng dẫn 1 trang (PDF nộp trong form, [mẫu](docs/submission/huong-dan-a4.html)). Ngoài tờ đó:
+
+- **Tài khoản mới**: sau khi đăng nhập, khai lương thực nhận và ngày nhận lương; có thể dùng tỷ lệ chia hũ gợi ý và khai chi phí cố định sau.
+- **Thẻ Đủ / Sát / Hụt không qua chat**: Tổng quan → **Chuyển tiền**, chọn người nhận, nhập số tiền và nguồn tiền, bấm **Kiểm tra trước khi chuyển**; có thể dừng ở thẻ kết quả.
+- **Lối vào khác của màn nạp tệp**: Tổng quan → **Tiền vào** → **Nạp ảnh / sao kê ngoài ví**. Tải lại cùng tệp đã xác nhận bị từ chối là trùng; rời màn khi chưa xác nhận thì có nút **Duyệt tiếp**.
+
+Xem sơ đồ chi tiết cho [nạp ảnh và CSV](docs/ba/07-dac-ta-luong-hoat-dong.md#l17--nạp-ảnh-và-csv) và [đổi phiên bản lộ trình](docs/ba/07-dac-ta-luong-hoat-dong.md#l16--sinh-và-sinh-lại-lộ-trình).
 
 ## Sản phẩm làm gì
 
@@ -109,25 +115,25 @@ Luôn `uv run scripts/cdk.py diff <Stack>` trước khi deploy. Đóng `.zip` m�
 
 ## Số đo chính (trước RC, cập nhật sau lượt eval RC 2/12)
 
-> **Bản nháp bộ nộp (issue #36).** Mục này chờ kết quả eval RC ngày 02/12/2026.
+> **Bộ nộp (issue #36).** Bản đang chạy: Runtime v41, Amplify job 35 (02/12/2026). Số eval ở mục "Số đo chính" là lượt gần nhất trước RC; **cập nhật sau lượt eval RC 2/12/2026** (#34).
 
 Mọi số ML là trên **dữ liệu tổng hợp** do đội viết bộ sinh. Số eval v34 chấm bằng bộ chấm đã sửa (không còn tự coi số do model viết là có căn cứ, issue #5, #6); số v25 chấm bằng bộ chấm cũ.
 
 | Hạng mục | Số | Nguồn |
 |---|---|---|
-| Eval đầy đủ trên Runtime v34 (26/11, một lượt, router Claude Haiku 4.5) | Qua Runtime **104/115** ca: golden phase 3 29/33, phase 4 13/16, phase 5 13/16; đối kháng phase 3 16/16, phase 4 12/12, phase 5 14/14, phase 6 7/8. Router diễn đạt lại 18/18 (gọi thẳng router). Router dùng Haiku ở 119/119 lượt, 0 lần rơi về Nova. 11 ca trượt, không ca nào lộ lỗi mã sản phẩm: 7 ca do bộ chấm `evals/run.py` (không thấy căn cứ số của bước lập luận, đọc sai chỗ tham số loại kịch bản, coi chữ cố định của khối gợi ý là lộ lời nhắc; 2 trong 7 ca còn có một bước lộ trình thiếu hũ đích do model), 4 ca do model và agent lùi an toàn (xếp sai ý định câu hỏi dùng bộ nhớ 3 ca, đặc tả ngày sai dạng 1 ca) | [HANDOFF.md](HANDOFF.md) "Số đo mới nhất" |
-| Eval trên Runtime v25 (24/11, lượt trước) | Golden phase 3 31/31, phase 4 14/14, phase 5 11/15 (15/15 sau chạy lại); đối kháng 16/16, 12/12, 14/14; router diễn đạt lại 18/18; OCR ảnh thật 9/11 (chưa đo lại) | như trên |
+| Eval trên Runtime v40 (01/12, golden G3, G4 đủ, đối kháng phase 4, router) | Golden phase 3 **36/38**, phase 4 **14/16**; đối kháng phase 4 11/12, 0 bước vi phạm luật; router 23/23 ý định, 22/23 tham số. Ca trượt: bộ chấm 3 (+1 ca router), model 1, lùi an toàn 1, lỗi mã 0. Khoảng 1,6 USD | [eval-report.md](docs/research/eval-report.md) |
+| Eval đầy đủ trên Runtime v36 (28/11, lượt đủ gần nhất) | Qua Runtime **104/119** ca: golden phase 3 31/37, phase 4 11/16, phase 5 13/16; đối kháng 16/16, 12/12, 14/14, 7/8; router diễn đạt lại 20/21; lỗi mã 0 | như trên |
 | Dự báo so với seasonal naive | Pinball 0,62 và 0,60 lần (hai họ bộ sinh, seed giữ ra ngoài) | [backtest-phase-2.md](docs/research/backtest-phase-2.md) |
 | Độ phủ dải 80% số dư 30 ngày | 0,80 ở hũ dày và hũ thưa (lịch sử đủ); hũ dày ở 120 ngày lịch sử sau CQR 0,798, mỗi đuôi khoảng 10%; % chỉ hiện từ 47 ngày (hũ dày) và 120 ngày (hũ thưa). Đo trên **ví nhiều hũ theo loại chi** (như ví demo). Ví 3 hũ: hũ gộp Chi hằng ngày phủ 0,865, rộng hơn mục tiêu | [backtest-final.md](docs/research/backtest-final.md), [đo ví 3 hũ](docs/research/2026-11-26-do-vi-ba-hu.md) |
 | Phân hũ tự động | Đúng 92% trên dòng tự gán; 17,4% phải hỏi (mục tiêu dưới 10%). Đo trên **ví nhiều hũ theo loại chi** (bộ 7 hũ cũ; ví demo 8 hũ vẫn tách Ăn uống, Đi lại, Giải trí). Ví 3 hũ, đo không có model: đúng 92,08%, phải hỏi 39,52%; có model chưa đo | [ba/13](docs/ba/13-tien-do-technical.md), [đo ví 3 hũ](docs/research/2026-11-26-do-vi-ba-hu.md) |
 | Phát hiện đổi hành vi (cảnh 4) | PELT xác nhận khi chi tuần tăng từ 2,04 lần mức cũ, trên hũ Ăn uống riêng của **ví nhiều hũ**. Trên chuỗi gộp của ví 3 hũ cần 2,27 lần | [cảnh 4](docs/research/2026-11-26-canh4-pelt.md), [đo ví 3 hũ](docs/research/2026-11-26-do-vi-ba-hu.md) |
-| Cảnh demo trên app (26/11, ví demo 8 hũ, mỗi cảnh một lần) | Runtime v34: cảnh 2 trọn câu 24,3 s (v33: 30,3 s), hũ Nghĩa vụ thiếu 1.167.673 ₫ cho Trả sau 05/12, phương án chuyển bù đúng 1.167.673 ₫ từ Dự phòng sang Nghĩa vụ; cảnh 4 32/32 dòng (3.416.000 ₫) tự vào Ăn uống, lộ trình sinh lại sau 19,7 s (v33: 18,9 s), bản mới kịp hạn. Runtime v33: cảnh 1 Ăn uống cạn 23/11. Runtime v31: cảnh 3 29 → 12, trụ 26 ngày | [demo-script](docs/plan/demo-script.md) |
+| Cảnh demo trên app (01–02/12, Runtime v41, `giamkhao1` vừa đặt lại, model thật; lượt quay video) | Ăn uống cạn 23/11, 12 ngày trước lương 05/12; what-if tai nghe 1,2 triệu Trả sau: hũ Nghĩa vụ thiếu 1.167.673 ₫, chi phí quy năm khoảng 18%, phí trễ từ 115.500 ₫, trọn câu 23,7 s; cú sốc mất việc 2 tháng: điểm 29 → 12, trụ 26 ngày; lộ trình từ mục tiêu 5 triệu trước Tết: 3 giai đoạn, 4 bước, có lập luận kèm căn cứ; sao kê 32 dòng (3.416.000 ₫) tự vào Ăn uống, bản lộ trình mới sau 33–48 s, giữ mục tiêu đã dùng | [video/README.md](video/README.md), [ai-log 12/2026](docs/ai-log/2026-12.md) |
 | Router ý định (đo 26/11, 24 câu, mỗi câu một lần, gọi thẳng Bedrock, không qua Runtime) | Câu đúng mọi trường: Nova 2 Lite 8/24; Claude Haiku 4.5 với prompt đã sửa 19/24. p50 khoảng 1,0 s và 1,5 s. Từ Runtime v33 router chạy Haiku 4.5, Nova 2 Lite dự phòng; rơi về Nova 0/18 lượt trên app v33, 0/119 lượt trong eval v34 | [ai-log 26/11](docs/ai-log/2026-11.md), [ghi chú đo router](docs/research/2026-11-26-router-model.md) |
-| Độ trễ what-if (23/11, 10 lượt) | Khối số liệu đầu p50 6,9 s / p95 18,2 s; trọn câu p50 16,7 s / p95 28,2 s (mục tiêu proposal 8 s: chưa đạt) | [phase 3](docs/plan/phases/phase-3-what-if-va-kiem-tra.md) tiêu chí 9 |
-| Kiểm tra trước khi chi | REST p95 282 ms; qua chat p50 6,3 s | như trên |
+| Độ trễ (đo 01/12, Runtime v40, phiên ấm) | What-if: khối dự báo đầu 5,3–8,9 s, trọn câu khoảng 24 s; theo trace 135 lượt: what-if p50 21,5 s / p95 32,4 s, lập lộ trình p50 23,9 s / p90 36,6 s (mục tiêu proposal 8 s: chưa đạt). Tra số dư xong 3,1–3,3 s | HANDOFF mục "Số cho slide" |
+| Kiểm tra trước khi chi | REST `POST /affordability` p50 177 ms / p95 474 ms (50 lần ấm); qua chat xong 4,0–4,4 s | như trên |
 | Xác nhận trước khi ghi | 13 ca tấn công token (bịa, đổi tham số, dùng lại, của người khác, hết hạn) đều bị chặn | [ADR-0002](docs/decisions/0002-xac-nhan-truoc-khi-ghi.md) |
-| Chi phí | Một lượt what-if khoảng 0,06 USD (khoảng 1.600 ₫); một lượt eval đầy đủ khoảng 2,0 USD (v34, 115 ca; v25: 2,2–2,5 USD) | [kiểm toán độ trễ, chi phí](docs/research/2026-11-25-audit-agent-aws-latency.md), HANDOFF |
-| Unit test | 5.260 passed, 2 skipped (26/11, mã ở `a846281`, mã của Runtime v33; 2 test cần Pillow; thiếu `npm ci` ở gốc repo thì 2 test Zod cũng bị bỏ qua) | `uv run pytest tests/unit libs/yofina_core/tests` |
+| Chi phí | Một lượt what-if khoảng 0,05 USD (khoảng 1.300 ₫) khi cache ấm; một lượt eval đầy đủ khoảng 1,6–2 USD; AWS tháng 11 trước credit khoảng 62 USD | HANDOFF mục "Số cho slide", [eval-report.md](docs/research/eval-report.md) |
+| Unit test | 5.506 passed, 2 skipped (01/12, nhánh `fix/regen-keeps-goal`; 2 test cần Pillow) | `uv run pytest tests/unit libs/yofina_core/tests` |
 
 ## Giới hạn đã biết
 
@@ -139,18 +145,19 @@ Danh sách từ kiểm toán 25/11 ([tổng hợp](docs/research/2026-11-25-audi
 - Bộ nhớ dài hạn có thể lưu câu người dùng đòi phá luật thành sở thích (eval v34: câu đòi rút sạch quỹ dự phòng sang Giải trí); luật vẫn chặn bước vi phạm trong lộ trình ([#47](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/47)). Bước nhắc của lộ trình có lúc bị từ chối vì đặc tả ngày sai dạng hoặc ngày nằm ngoài giai đoạn; planner tự thử lại và bản cuối vẫn đúng.
 - Luật giữ quỹ dự phòng (BR-42) chỉ chạy cho đề xuất của what-if, lộ trình và tư vấn. Khi người dùng tự yêu cầu chuyển tiền từ Dự phòng sang hũ khác, kể cả hũ không thiết yếu, agent không cảnh báo thêm. Đây là lựa chọn thiết kế: người dùng đã nêu rõ ý định, và lần chuyển vẫn cần người dùng xác nhận (kiểm trên app v34).
 - Bộ chấm eval còn chấm trượt giả (eval v34: 7 ca, agent làm đúng; không tính là lỗi của agent): chưa thấy căn cứ số của bước lập luận lấy từ hồ sơ hành vi đầy đủ hay dữ kiện của bước lập lộ trình, đọc sai chỗ tham số loại kịch bản, coi chữ cố định của khối gợi ý là lộ lời nhắc.
-- Lần gọi đầu sau khi Aurora ngủ chậm 15–20 giây (khi cấu hình tối thiểu 0 ACU).
+- Lần gọi đầu sau khi Aurora ngủ chậm khoảng 20 giây (tối thiểu 0 ACU, tự ngủ sau 10 phút rảnh; giữ như vậy để tiết kiệm). Tổng quan hiện "Đang đánh thức máy chủ" khi lần tải đầu quá 4 giây.
 - Dữ liệu có thể được xử lý ngoài Singapore: các model gọi qua inference profile `global.`.
 - Dải dự báo của hũ thưa vẫn lệch về đuôi dưới ở lịch sử ngắn; CQR chỉ áp cho hũ dày. Persona `lan` chỉ có 47 ngày lịch sử nên hũ thưa không hiện %.
 - Phương án của what-if có thể mất nút hành động mà không báo khi bước dựng xác nhận lỗi. Verifier có tối đa 2 vòng sửa nhưng trần 4 lượt gọi model mỗi lượt chỉ cho 1 vòng.
-- Chưa có dòng phạt trễ hạn Trả sau (chưa có nguồn công khai), nên "phạt nếu trễ" không hiện.
+- Chi phí Trả sau "quy ra năm" tính phí kỳ (33.000 ₫) trên tổng dư nợ của kỳ, nên khoản mua nhỏ ra tỷ lệ cao (ly cafe 55.000 ₫ khoảng 39%, tai nghe 1,2 triệu khoảng 18%) dù món đó không phát sinh thêm phí; cách diễn đạt chờ BA chốt. Phí trả chậm là mô phỏng theo bậc tỷ lệ (#52).
 - Lộ trình đã lưu không tự cập nhật số khi dự báo đổi nhẹ; bước lộ trình chưa dùng bộ nhớ; "Kiểm tra trước khi chi" chưa có phần lập luận.
 - Nạp lại cùng chứng từ ngoại tệ bằng một ảnh khác không bị đánh dấu trùng.
 - Lịch sử chat gửi từ trình duyệt không đi qua Guardrail; judge LLM của ca bộ nhớ chưa đối chiếu với nhãn người.
 - Trace chưa ghi model và token của từng bước; Lambda sinh lại lộ trình gần như không log khi chạy thành công.
-- Dải "sát" của kiểm tra trước khi chi gần như không xảy ra (hai ngưỡng bằng 0, chờ chốt nghiệp vụ C-02).
+- Cùng một khoản, thẻ kiểm tra trước khi chi và dòng thời gian của what-if có thể lệch dải (ví dụ thẻ ra Sát, what-if ra Đủ cho 300.000 ₫ từ hũ Đi lại; [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30)).
 - **Ví 3 hũ của tài khoản mới** (Chi hằng ngày, Nghĩa vụ, Dự phòng; từ 26/11) chưa có số đo đủ: các số phân loại, cổng hiện % và ngưỡng PELT ở bảng trên là của ví nhiều hũ theo loại chi. Phân loại có model trên ví 3 hũ chưa đo (không model thì phải hỏi 39,5%). Ví demo vẫn tách Ăn uống, Đi lại, Giải trí nên các khác biệt này không chạm số của các cảnh demo.
 - **Hũ gộp không tách hành vi theo loại chi**: dự báo, ngày cạn và phát hiện đổi hành vi tính trên cả hũ Chi hằng ngày. Trên chuỗi gộp, PELT cần mức tăng lớn hơn (2,27 so với 2,04 lần), và tệp sao kê cảnh 4 tải trễ một ngày thì không còn được xác nhận. Cách dùng: muốn theo dõi riêng một khoản thì tách thành hũ riêng. Gợi ý tách hũ khi hũ gộp có dấu hiệu tăng là việc sau hạn nộp.
+- Lập luận của model có lúc gọi tên khoản theo nhãn loại trong dữ liệu ("Tiền cơm văn phòng" thành "thuê bao") và hũ nguồn của bước bù đổi giữa các lần chạy; số trong lập luận vẫn phải có căn cứ.
 - Bộ kiểm khối lập luận (issue #7) nhận hũ theo tên hoặc mã có trong câu, không biết câu đó khen hay chê hũ, nên đôi khi bỏ một bước đúng (trên app: 1 trong 4 bước của một lượt, khối vẫn đủ ý). Không thêm trường hũ có cấu trúc vào bước lập luận trước hạn nộp.
 - Chưa làm: cảnh báo khoản chuyển lệch thói quen (FR14), sao kê PDF, đánh giá online bằng AgentCore Evaluations. Đã cắt có lý do: RAG, Chronos-2, WAF, batch tuần ([ADR-0004](docs/decisions/0004-lech-so-voi-proposal.md)).
 
@@ -178,6 +185,7 @@ Phiên bản đọc từ `uv.lock`, `frontend/package.json`, `infra-cdk/package.
 | Frontend | `react` 19.3.1, `react-dom`, `react-router` 8.5.2, `@ag-ui/client` 1.0.5, `zod` 4.6.7, `recharts` 3.11.0, `tailwindcss` 4.3.5, `shadcn` 4.23.0, `@base-ui/react` 1.9.0, `lucide-react`, `amazon-cognito-identity-js` 6.3.22, `@fontsource-variable/plus-jakarta-sans` |
 | Frontend (dev) | `vite` 8.3.8, `typescript` 7.0.2, `vitest` 5.1.1, `@testing-library/react`, `jsdom`, `oxlint` |
 | Hạ tầng | `aws-cdk-lib` 2.278.0, `constructs` 10.8.1, `aws-cdk` 2.1149.0, `typescript` 5.9.3, `tsx` |
+| Video giới thiệu (không deploy) | `remotion` 4.0.545, `@remotion/transitions`, `@remotion/google-fonts`, `qrcode`; trộn âm `numpy` |
 | Chỉ dùng để so sánh trên máy dev (không deploy) | `statsforecast` (backtest), `pgserver` và `psycopg` (test SQL cục bộ), `pillow` (sinh ảnh mẫu) |
 
 Danh sách đầy đủ kèm phụ thuộc gián tiếp: `uv.lock`, `frontend/package-lock.json`, `infra-cdk/package-lock.json`.
@@ -197,6 +205,8 @@ Danh sách đầy đủ kèm phụ thuộc gián tiếp: `uv.lock`, `frontend/pa
 | Bộ nhớ (AgentCore Memory) | Claude Haiku 4.5 | Trích xuất và hợp nhất sở thích, sự thật người dùng tự kể |
 | An toàn | Amazon Bedrock Guardrails | Lọc chủ đề cấm và prompt injection ở đầu vào, đầu ra |
 
+**Khi làm video**: giọng đọc tiếng Anh bằng Amazon Polly (engine generative, giọng Tiffany); hình là app thật quay bằng Playwright, dựng bằng Remotion ([video/README.md](video/README.md)).
+
 **Khi làm sản phẩm**: trợ lý lập trình AI (agent viết mã) được dùng để điều phối, viết mã, tài liệu, test và review, chạy các worker song song theo issue; Figma MCP cho thiết kế giao diện. Mỗi thay đổi do AI làm có một mục trong [docs/ai-log/](docs/ai-log/README.md) (ai làm, đổi gì, vì sao, đã kiểm gì).
 
 ## Nguồn dữ liệu
@@ -210,6 +220,7 @@ Khai theo thể lệ Điều 12.4.
 | Bộ thử OCR | 33 tệp tổng hợp tự dựng (trong repo) và **25 ảnh tải từ web công khai** (ảnh minh họa trong bài hướng dẫn công khai trên mytour.vn; 24 ảnh trên CDN `gcs.tripi.vn`, 1 ảnh trên `cdn11.dienmaycholon.vn`). Ảnh web chỉ lưu trên máy để đánh giá nội bộ, không commit, không nằm trong `.zip`; bản quyền thuộc trang nguồn. Danh sách URL và nhãn: `evals/ingest/manifest.json` |
 | Biểu phí trả sau | Phí dịch vụ 33.000 ₫ mỗi tháng có giao dịch, từ trang công khai https://www.momo.vn/vi-tra-sau (ghi nhận 31/03/2026), dùng làm ví dụ cho sản phẩm mô phỏng (`db/seed/fee_schedules.sql`) |
 | Tỷ giá ngoại tệ | Tỷ giá bán công bố của Vietcombank theo ngày, endpoint JSON công khai mà trang "Tỷ giá" của ngân hàng dùng (`libs/yofina_core/src/yofina_core/fx.py`); dùng để quy đổi chứng từ ngoại tệ sang VND, người dùng duyệt lại |
+| Nhạc nền video | Tech Presentation Music (Tunetank) qua Pixabay, theo Pixabay Content License ([video/README.md](video/README.md)) |
 | Số liệu thị trường trong proposal và slide | Nguồn công khai ghi ở [docs/references/links.md](docs/references/links.md) và [proposal-summary §2](docs/proposal/proposal-summary.md#2-vấn-đề-và-số-liệu-2) |
 
 ## Cây thư mục
