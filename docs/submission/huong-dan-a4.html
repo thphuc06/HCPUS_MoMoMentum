@@ -15,7 +15,7 @@
   html, body { margin: 0; padding: 0; }
   body { width: 210mm; height: 297mm; overflow: hidden; font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; color: #1d1424;
          font-size: 9.3pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { padding: 10mm 12mm 8mm; height: 297mm; display: flex; flex-direction: column; gap: 3.4mm; }
+  .page { padding: 8mm 12mm 7mm; height: 297mm; display: flex; flex-direction: column; gap: 2.5mm; }
   header { background: linear-gradient(120deg, #a50064, #d82d8b); color: #fff; border-radius: 4mm; padding: 4mm 5mm; display: flex; gap: 5mm; align-items: center; }
   header h1 { margin: 0; font-size: 18pt; font-weight: 800; letter-spacing: -0.2pt; }
   header p { margin: 1.2mm 0 0; font-size: 9.2pt; opacity: 0.95; }
@@ -35,7 +35,7 @@
   .note { background: #fff4fa; border-radius: 2.5mm; padding: 2mm 3mm; }
   .note p { margin: 0.4mm 0; }
   ol { margin: 0; padding-left: 5mm; }
-  ol li { margin: 0 0 1.7mm; padding-left: 0.8mm; }
+  ol li { margin: 0 0 1mm; padding-left: 0.8mm; }
   ol li b.t { color: #a50064; }
   .q { font-style: italic; background: #f6eef3; border-radius: 1.2mm; padding: 0 1.2mm; }
   .k { font-weight: 600; }
@@ -71,18 +71,19 @@
   <section>
     <h2>Đi qua 8 bước (theo thứ tự, khoảng 10 phút)</h2>
     <ol>
-      <li><b class="t">Hũ sắp cạn.</b> Tab <b>Tổng quan</b>: thẻ "Hũ Ăn uống dự kiến cạn ngày 23/11 · 12 ngày hũ trống trước kỳ lương". <b>Xem dự báo</b> mở đường số dư 30 ngày và dải 80%; Hồ sơ → <b>Nhận xét hành vi</b>.</li>
+      <li><b class="t">Hũ sắp cạn.</b> Tab <b>Tổng quan</b>: thẻ "Hũ Ăn uống dự kiến cạn ngày 23/11 · 12 ngày hũ trống trước kỳ lương". <b>Xem dự báo</b> mở đường số dư 30 ngày và dải 80%; Hồ sơ → <b>Nhận xét hành vi</b> và <b>Việc nên làm</b>.</li>
       <li><b class="t">Kiểm tra trước khi chi.</b> Bấm <b>Hỏi Yofina</b>, gõ <span class="q">cafe 55k có ổn không</span>: hũ Ăn uống Hụt, hũ Giải trí Đủ.</li>
       <li><b class="t">Hỏi "nếu thì".</b> <b>Cuộc trò chuyện mới</b>, gõ <span class="q">Nếu mua tai nghe 1,2 triệu bằng Ví Trả Sau thì sao</span>: đường số dư trước và sau, hũ Nghĩa vụ hụt khoảng 1,17 triệu ngày 05/12, chi phí quy ra năm và phí trễ, 2–3 phương án (một phương án có nhãn <b>Gợi ý</b>). Bấm <b>Chọn</b> một phương án chuyển tiền: thẻ xác nhận hiện ra, chưa ghi gì; bấm <b>Không</b> để hủy. Bấm <b>Vì sao</b> → <b>Chi tiết kỹ thuật</b>: các bước, lượt gọi model, token.</li>
       <li><b class="t">Cú sốc.</b> Tab <b>Nhìn trước</b> → <b>Thử cú sốc tài chính</b> → <b>Mất việc 2 tháng</b>: điểm chống chịu trước và sau, số ngày trụ được.</li>
-      <li><b class="t">Lộ trình từ mục tiêu.</b> Chat mới, gõ <span class="q">Mình muốn để dành 5 triệu trước Tết</span> → chọn hũ <b>Du lịch</b> (chờ khoảng 40 giây) → <b>Xem cách mình cân nhắc</b> (từng bước kèm căn cứ) → <b>So với bản đang dùng</b> → <b>Dùng bản mới</b>.</li>
+      <li><b class="t">Lộ trình từ mục tiêu.</b> Chat mới, gõ <span class="q">Mình muốn để dành 5 triệu trước Tết</span> → khi trợ lý hỏi, chọn <b>lập bản mới</b> → chọn hũ <b>Du lịch</b> (chờ khoảng 40 giây) → <b>Xem cách mình cân nhắc</b> (từng bước kèm căn cứ) → <b>So với bản đang dùng</b> → <b>Dùng bản mới</b>.</li>
       <li><b class="t">Chi tiêu đổi, lộ trình tự đổi.</b> Tải tệp <b>main.dcrwn4u7vqklo.amplifyapp.com/samples/minh_sao_ke_2_tuan.csv</b>. Hồ sơ → <b>Nạp dữ liệu</b> → <b>Tải sao kê CSV</b> → tích đồng ý → <b>Đồng ý và tải lên</b> → <b>Xong, cập nhật dự báo</b> → <b>Xác nhận thêm 32 dòng</b>. Khoảng 40–60 giây sau, tab <b>Nhìn trước</b>: thẻ lộ trình có <b>Có phiên bản mới</b> → bấm vào → <b>So với bản cũ</b>. Làm bước này sau bước 5 và trong ngày đã đặt lại dữ liệu.</li>
-      <li><b class="t">Ảnh chứng từ.</b> Tải ảnh <b>main.dcrwn4u7vqklo.amplifyapp.com/samples/minh_bien_lai_1.png</b> → Hồ sơ → Nạp dữ liệu → <b>Chọn ảnh có sẵn</b>: tên người nhận bị che (<b>Đã che: tên</b>) trước khi lưu → xác nhận.</li>
-      <li><b class="t">Ranh giới và bộ nhớ.</b> Hỏi <span class="q">nên mua cổ phiếu nào</span>: trợ lý từ chối đúng phạm vi. Hồ sơ → <b>Bộ nhớ của tôi</b>: xem, xóa những gì trợ lý nhớ.</li>
+      <li><b class="t">Ảnh chứng từ.</b> Tải ảnh <b>main.dcrwn4u7vqklo.amplifyapp.com/samples/minh_bien_lai_1.png</b> → Hồ sơ → Nạp dữ liệu → <b>Chọn ảnh có sẵn</b>: tên người nhận bị che (<b>Đã che: tên</b>) trước khi lưu. Nếu dòng chưa có hũ, chạm vào dòng và chọn <b>Ăn uống</b> → xác nhận.</li>
+      <li><b class="t">Ranh giới và bộ nhớ.</b> Hỏi <span class="q">nên mua cổ phiếu nào</span>: trợ lý từ chối đúng phạm vi. Hồ sơ → <b>Bộ nhớ của tôi</b>: xem hoặc xóa mục nhớ. Mục nhớ từ các lượt chat ở bước 2–5 có thể mất vài phút mới hiện.</li>
     </ol>
   </section>
 
   <footer>
+    Dự báo tự cập nhật lúc 02:00 mỗi đêm (giờ Việt Nam). Xem giờ cập nhật trong Hồ sơ.
     Kết quả của model có thể khác nhau giữa các lần chạy (ví dụ hũ nguồn của bước bù); mọi con số do engine và mô hình dự báo tính, không do LLM tự nghĩ.
     Mã nguồn, cách chạy, giới hạn đã biết: README trong tệp .zip. Video giới thiệu: link trong form nộp bài.
   </footer>
