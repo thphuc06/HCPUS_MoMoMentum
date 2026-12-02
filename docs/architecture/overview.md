@@ -44,31 +44,21 @@ Bảng đầy đủ, có cột "vì sao" và nguồn: [ADR-0004](../decisions/00
 
 ## Kiến trúc AWS (§8)
 
-```
-Người dùng (web mobile)
-  → CloudFront + WAF → Amplify Hosting (React + Vite SPA, @ag-ui/client) ── đăng nhập → Cognito (access token JWT)
-  │
-  ├─ (1) Chat: fetch + SSE (AG-UI), Authorization: Bearer <access token>, gọi THẲNG Runtime
-  │      → Bedrock AgentCore Runtime (platform V2, deploy bằng zip; Strands + ag-ui-strands; mỗi phiên một microVM)
-  │            ├─ AgentCore Memory (ngắn hạn theo phiên, dài hạn theo người dùng)
-  │            ├─ AgentCore Gateway (MCP): JWT authorizer → request interceptor (ghi đè user_id) → Policy (Cedar) → Lambda
-  │            ├─ AgentCore Identity (chỉ cho dịch vụ ngoài; không dùng để truyền danh tính xuống Lambda tool)
-  │            └─ AgentCore Observability + Evaluations
-  │      → Amazon Bedrock: LLM lớn, LLM nhỏ, embedding · Guardrails · Knowledge Bases
-  │
-  └─ (2) Màn hình không cần LLM + cấp token xác nhận (đề xuất, chưa chạy thử phần HTTP API):
-         HTTPS + Bearer → API Gateway HTTP API (JWT authorizer Cognito) → cùng Lambda `ledger`
+**Sơ đồ hiện hành — cập nhật 02/12/2026, đối chiếu code/CDK tại `6682e7d`, bản v2 đã được chủ dự án duyệt.** Đây là sơ đồ implementation, không phải kết quả kiểm kê trực tiếp tài nguyên AWS.
 
-  Tool: Lambda (Python) sau Gateway: ledger · forecast · planner · knowledge · ingest · audit
-        ├─ Aurora PostgreSQL Serverless v2 (+ pgvector) qua RDS Data API: sổ cái, dự báo, lộ trình
-        ├─ Lambda container image (StatsForecast, numpy, scipy): dự báo, mô phỏng, tối ưu
-        ├─ DynamoDB (jti của token xác nhận, TTL) [đề xuất]
-        ├─ EventBridge (bus + Scheduler) → SQS (+ DLQ) → Lambda; Step Functions (pipeline đêm)
-        └─ S3: tệp nạp, KB, artifact mô hình, audit
-  Quan sát và bảo mật xuyên suốt: CloudWatch, CloudTrail, KMS, WAF
-```
+[![Kiến trúc AWS Yofina Foresight](yofina-aws-architecture.png)](yofina-aws-architecture.svg)
 
-Hạ tầng tự viết bằng CDK; khung FAST chỉ để tham khảo — xem [project-structure.md](project-structure.md). Bảy stack CDK đã deploy ở `ap-southeast-1` (`YofinaFoundation`, `YofinaData`, `YofinaIdentity`, `YofinaFrontend`, `YofinaTools`, `YofinaAgent`, `YofinaIngest`, khai ở `infra-cdk/bin/yofina.ts`; danh sách tài nguyên ở [aws-resources.md](../aws-resources.md)). Sơ đồ trên là bản 21/11; bản đang chạy khác ở: không WAF, không Knowledge Bases, không AgentCore Evaluations, không CloudTrail hay khóa KMS riêng (dùng khóa do AWS quản), dự báo chạy trong Lambda zip numpy + scipy thay cho container StatsForecast (lý do ở [ADR-0004](../decisions/0004-lech-so-voi-proposal.md)).
+Mở hoặc tải: [PNG](yofina-aws-architecture.png) · [SVG vector](yofina-aws-architecture.svg).
+
+- Chat đi thẳng AgentCore Runtime; các màn không cần LLM dùng API Gateway HTTP API. Frontend là React + Vite SPA trên Amplify Hosting.
+- Guardrails kiểm đầu vào và văn bản đầu ra. Khối UI do code dựng; sơ đồ gộp Composer và kiểm đầu ra để dễ đọc, không có nghĩa Guardrails kiểm kết quả tool hay số liệu trong khối UI.
+- Gateway xác thực JWT, interceptor ghi đè `user_id`, Cedar kiểm quyền trước khi gọi tool. Sáu nhóm tool dùng ba Lambda: `ledger`/`planner`/`knowledge`/`audit` dùng chung Lambda ledger; `forecast` và `ingest` dùng Lambda riêng.
+- Dự báo và mô phỏng dùng numpy + scipy đóng ZIP; dữ liệu tài chính đi qua RDS Data API vào Aurora PostgreSQL Serverless v2. Các đường sự kiện, batch đêm và nạp tệp được thể hiện riêng.
+- Icon dịch vụ lấy từ [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/); Guardrails, Cedar, Router và Scheduler dùng biểu tượng thành phần minh họa. Icon được nhúng trong SVG.
+
+Hạ tầng tự viết bằng CDK; khung FAST chỉ để tham khảo — xem [project-structure.md](project-structure.md). Bảy stack ở `ap-southeast-1`: `YofinaFoundation`, `YofinaData`, `YofinaIdentity`, `YofinaFrontend`, `YofinaTools`, `YofinaAgent`, `YofinaIngest` ([khai báo CDK](../../infra-cdk/bin/yofina.ts), [danh mục tài nguyên](../aws-resources.md)). Không đưa WAF, Knowledge Bases, AgentCore Evaluations, CloudTrail hay khóa KMS riêng vào sơ đồ triển khai; lý do và khác biệt với proposal ở [ADR-0004](../decisions/0004-lech-so-voi-proposal.md).
+
+> Các ghi chú nghiên cứu/spike bên dưới còn nhãn của ngày 21/11; tham chiếu sơ đồ trên, ADR-0004 và code hiện tại khi mô tả implementation.
 
 Điểm cần biết thêm:
 

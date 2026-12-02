@@ -5,6 +5,7 @@
 | Hiểu sản phẩm và proposal nhanh | [proposal/proposal-summary.md](proposal/proposal-summary.md) (PDF gốc: [proposal/Proposal-Yofina-Foresight.pdf](proposal/Proposal-Yofina-Foresight.pdf)) |
 | Thư mục nào chứa gì, FAST (chỉ tham khảo) | [architecture/project-structure.md](architecture/project-structure.md) |
 | Kiến trúc AWS, 3 nhịp chạy, harness 6 tầng, tool, dữ liệu | [architecture/overview.md](architecture/overview.md) |
+| Sơ đồ AWS hiện hành (bản duyệt 02/12) | [PNG](architecture/yofina-aws-architecture.png) · [SVG](architecture/yofina-aws-architecture.svg) |
 | FR/NFR, MVP vs mở rộng | [requirements/requirements.md](requirements/requirements.md) |
 | Bộ tài liệu BA: bối cảnh thị trường và pain point, BC/BR, FR chi tiết, NFR đo được, AC | [ba/README.md](ba/README.md) |
 | Câu hỏi chưa chốt | [requirements/open-questions.md](requirements/open-questions.md) |
