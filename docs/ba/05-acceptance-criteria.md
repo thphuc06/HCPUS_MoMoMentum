@@ -86,9 +86,9 @@ Bằng chứng cho từng AC ghi vào mục "Kết quả thực hiện" của fi
 
 | ID | Cho trước | Khi | Thì | BR | Trạng thái |
 |---|---|---|---|---|---|
-| AC-FR6-01 | `minh` vừa đặt lại (ví demo) | Chuyển 250.000 ₫ cho người nhận demo | Không nêu hũ: thẻ kiểm các hũ chi tiêu, Đi lại và Giải trí **xanh**, Ăn uống **đỏ**; nêu hũ Nghĩa vụ (gộp Hóa đơn cũ) thì thẻ **vàng** hoặc đỏ; chọn trả sau thì tổng phải trả là khoản có sẵn cộng 250.000 ₫ (**1.250.000 ₫**, tháng đã có phí nên không cộng phí; AC gốc ghi 283.000 ₫, tức 250.000 ₫ cộng phí 33.000 ₫) | BR-36, 37 | **Một phần**: test tích hợp viết lại theo ví demo, chạy đạt 26/11 05:09 trên ví 7 hũ và sau deploy v31 trên ví 8 hũ (tích hợp phase 3 2/2); test chỉ khẳng định Nghĩa vụ "sát" hoặc "hụt", chưa chốt màu vàng vì dải "sát" vẫn hẹp (C-02, 13 T-02) |
+| AC-FR6-01 | `minh` vừa đặt lại (ví demo) | Chuyển 250.000 ₫ cho người nhận demo | Không nêu hũ: thẻ kiểm các hũ chi tiêu, Đi lại và Giải trí **xanh**, Ăn uống **đỏ**. Nêu hũ Nghĩa vụ thì thẻ **vàng** hoặc đỏ. Chọn Trả sau thì tổng phải trả là khoản có sẵn cộng 250.000 ₫ (**1.250.000 ₫**, phí tháng đã nằm trong khoản có sẵn) | BR-36, 37 | **Một phần.** Tích hợp đạt trên phiên bản cũ. Dải Sát đã lên v40. Ca đối chiếu 300.000 ₫ từ Đi lại vẫn ra Sát ở thẻ và Đủ ở what-if, theo dõi [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) |
 | AC-FR6-02 | Đang ở bước kiểm tra | Model lỗi hoặc chậm quá 2 giây | Vẫn hiện thẻ số liệu, không có câu giải thích | BR-35 | Đạt (phase 3, tiêu chí 8) |
-| AC-FR6-03 | 10 lượt, phiên ấm | Gọi kiểm tra | p95 dưới 2 giây | NFR-02 | Đạt (p95 282 ms) |
+| AC-FR6-03 | 10 lượt, phiên ấm | Gọi kiểm tra | p95 dưới 2 giây | NFR-02 | Đạt (p95 474 ms trên v40, 01/12; trước đó 282 ms) |
 | AC-FR6-04 **[bổ sung]** | Người dùng bỏ qua cùng một loại cảnh báo nhiều lần | Lần kế tiếp | Tần suất nhắc loại đó giảm | BR-38 | Chưa có bằng chứng |
 | AC-FR6-05 **[bổ sung]** | Nghĩa vụ trên thu nhập vượt ngưỡng | Chọn trả sau | Thẻ đỏ kèm "không khuyến khích" | BR-37 | Code (phase 3); ngưỡng chờ C-03 |
 
@@ -172,7 +172,7 @@ Bằng chứng cho từng AC ghi vào mục "Kết quả thực hiện" của fi
 
 | ID | Cho trước | Khi | Thì | Trạng thái |
 |---|---|---|---|---|
-| AC-DEMO-01 | `giamkhao1` vừa đặt lại, trên URL Amplify | Đi 6 cảnh theo [demo-script](../plan/demo-script.md) | Đi liền mạch, không lỗi; mọi số do engine và tool tính ở lượt đó | Chờ kiểm (tiêu chí 10 phase 5, việc B1 của Học) |
+| AC-DEMO-01 | `giamkhao1` vừa đặt lại, trên URL Amplify | Đi các luồng trong [kịch bản dùng thử](../plan/demo-script.md), đối chiếu với 8 cảnh app của video | Đi liền mạch, số trên màn lấy từ engine và tool của lượt kiểm | Tech đã đi 8 cảnh app trên v41, Amplify job 35 ([#4](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/4)). Lỗi giữ mục tiêu được sửa ở [PR #78](https://github.com/thphuc06/HCPUS_MoMoMentum/pull/78). Bằng chứng RC theo [#34](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/34) |
 | AC-DEMO-02 | Safari trên iPhone thật | Đi cảnh 1 và 2 | Hiển thị và thao tác đúng | Một phần: Học thử nạp ảnh trên điện thoại; Safari iPhone chưa ghi |
 | AC-DEMO-04 **[bổ sung 30/11]** | Video cuối có mã QR | Quét QR bằng điện thoại chưa đăng nhập | App mở, tự đăng nhập `giamkhao2`, địa chỉ không còn tham số `demo`; lần mở đầu có dòng báo chờ khi Aurora đang ngủ (BR-61) | Đã deploy (Amplify job 31, 32); chủ dự án chốt giữ QR 30/11 ([#67](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/67)); kiểm lại sau khi đổi mật khẩu và render video cuối |
 | AC-DEMO-03 **[bổ sung]** | Mọi câu trả lời của trợ lý | Xem | Có nhãn "do AI tạo" | Đạt: nhãn "Do AI tạo" ở đầu khung chat và cuối mỗi câu trả lời (C-08, 27/11) |

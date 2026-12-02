@@ -1,8 +1,21 @@
 # Yofina Foresight
 
-Trợ lý tài chính **"Hũ nhìn trước"** cho **MoMo Tech Contest 2026**, chủ đề **Trợ lý AI · Trợ lý tài chính**. Người dùng là người trẻ 18–30 tuổi nhận lương theo tháng và có dùng mua trước trả sau. Yofina dự báo từng hũ chi tiêu sẽ cạn vào ngày nào (tính cả Ví Trả Sau, khoản vay, hóa đơn định kỳ), cho hỏi "nếu thì" bằng chat, kiểm tra trước khi chi, và tự đề xuất lộ trình mới khi chi tiêu lệch khỏi thói quen.
+**Biết hũ nào sắp cạn trước kỳ lương.** Yofina dự báo số dư từng hũ có tính cả hóa đơn, khoản vay và Ví Trả Sau. Bạn có thể thử một khoản mua trước khi quyết định và xem lộ trình mới khi chi tiêu thay đổi.
 
-> **Bộ nộp (issue #36).** Bản đang chạy: Runtime v41, Amplify job 35 (02/12/2026). Số eval ở mục "Số đo chính" là lượt gần nhất trước RC; **cập nhật sau lượt eval RC 2/12/2026** (#34).
+Yofina Foresight là trợ lý tài chính **"Hũ nhìn trước"** của đội tại **MoMo Tech Contest 2026** (chủ đề Trợ lý AI · Trợ lý tài chính), dành cho người trẻ 18–30 tuổi nhận lương theo tháng và có dùng mua trước trả sau.
+
+[**Mở ứng dụng**](https://main.dcrwn4u7vqklo.amplifyapp.com) · [Thông tin dùng thử](#dùng-thử) · [Bản đồ thao tác](#bản-đồ-thao-tác)
+
+## Yofina qua ba màn hình
+
+| Hũ nào sắp cạn? | Mua bây giờ thì sao? | Kế hoạch đổi thế nào? |
+|---|---|---|
+| ![Chi tiết hũ Ăn uống với đường số dư dự báo, ngày cạn và ngày nhận lương](docs/research/ui-round1/jar-detail-gonnha-sang.png) | ![Hỏi Yofina hiển thị nghĩa vụ sắp đến hạn và các phương án trước khi mua bằng Trả sau](docs/research/ui-round1/chat-can-nhac-tuvan-sang.png) | ![Lộ trình thích ứng cho thấy phiên bản đang dùng, thông báo phiên bản mới và từng bước cần làm](docs/research/ui-round1/roadmap-light.png) |
+| Xem số dư dự báo 30 ngày và biết hũ nào có thể cạn trước kỳ lương. | Thử mua bằng Trả sau để xem khoản phải trả, hũ có thể hụt và các phương án như hoãn mua. | Khi thói quen chi tiêu đổi, xem Yofina đề xuất bước nào và chọn dùng bản mới hay giữ bản cũ. |
+
+*Ảnh chụp giao diện với dữ liệu mẫu. Các số trong ảnh có thể khác khi dùng thử.*
+
+[Xem đủ 7 tính năng của Yofina](#sản-phẩm-làm-gì).
 
 ## Dùng thử
 
@@ -15,6 +28,29 @@ Trợ lý tài chính **"Hũ nhìn trước"** cho **MoMo Tech Contest 2026**, c
 | Kịch bản demo | [docs/plan/demo-script.md](docs/plan/demo-script.md); video quay theo 8 bước như tờ hướng dẫn ([video/README.md](video/README.md)) |
 
 Lần mở đầu có thể mất khoảng 20 giây vì máy chủ dữ liệu tự ngủ khi rảnh (app báo "Đang đánh thức máy chủ"). Ví là **ví mô phỏng**: dữ liệu là persona tổng hợp, sản phẩm trả sau là "Trả sau (mô phỏng)" lấy biểu phí công khai làm ví dụ. Ngày trong app là ngày mô phỏng (neo 21/11/2026 sau khi bấm "Đặt lại dữ liệu"). Không có giao dịch thật nào.
+
+### Bản đồ thao tác
+
+```mermaid
+flowchart TD
+    accTitle: Bản đồ thao tác Yofina
+    accDescr: Từ đăng nhập, tài khoản mới khai lương và thiết lập hũ. Tài khoản đã thiết lập hoặc demo vào Tổng quan. Thanh điều hướng có Tổng quan, Hũ, Hỏi Yofina, Nhìn trước và Hồ sơ.
+    LOGIN([Đăng nhập]) --> ACCOUNT{Ví mới?}
+    ACCOUNT -- "Tài khoản mới" --> SETUP["Khai lương và ngày nhận<br/>Xem cách chia hũ"]
+    ACCOUNT -- "Ví đã thiết lập hoặc demo" --> HOME["Mở Tổng quan"]
+    SETUP --> HOME
+    HOME --> NAV["Chọn mục ở thanh dưới"]
+    NAV --> WALLET["Tổng quan · Chuyển tiền, nạp tệp<br/>Hũ · Xem số dư từng hũ<br/>Hồ sơ · Bộ nhớ, đặt lại demo"]
+    NAV --> PLAN["Hỏi Yofina · Mô phỏng khoản chi<br/>Nhìn trước · Dự báo, cú sốc, lộ trình"]
+```
+
+Các nút cần bấm theo từng bước có trong tờ hướng dẫn 1 trang (PDF nộp trong form, [mẫu](docs/submission/huong-dan-a4.html)). Ngoài tờ đó:
+
+- **Tài khoản mới**: sau khi đăng nhập, khai lương thực nhận và ngày nhận lương; có thể dùng tỷ lệ chia hũ gợi ý và khai chi phí cố định sau.
+- **Thẻ Đủ / Sát / Hụt không qua chat**: Tổng quan → **Chuyển tiền**, chọn người nhận, nhập số tiền và nguồn tiền, bấm **Kiểm tra trước khi chuyển**; có thể dừng ở thẻ kết quả.
+- **Lối vào khác của màn nạp tệp**: Tổng quan → **Tiền vào** → **Nạp ảnh / sao kê ngoài ví**. Tải lại cùng tệp đã xác nhận bị từ chối là trùng; rời màn khi chưa xác nhận thì có nút **Duyệt tiếp**.
+
+Xem sơ đồ chi tiết cho [nạp ảnh và CSV](docs/ba/07-dac-ta-luong-hoat-dong.md#l17--nạp-ảnh-và-csv) và [đổi phiên bản lộ trình](docs/ba/07-dac-ta-luong-hoat-dong.md#l16--sinh-và-sinh-lại-lộ-trình).
 
 ## Sản phẩm làm gì
 
@@ -78,6 +114,8 @@ npm run build --prefix frontend && uv run scripts/deploy_frontend.py frontend/di
 Luôn `uv run scripts/cdk.py diff <Stack>` trước khi deploy. Đóng `.zip` mã nguồn cho bộ nộp: `uv run python scripts/make_submission_zip.py --out ..\yofina-source.zip` (quét bí mật trước, chỉ nén tệp đã commit).
 
 ## Số đo chính (trước RC, cập nhật sau lượt eval RC 2/12)
+
+> **Bộ nộp (issue #36).** Bản đang chạy: Runtime v41, Amplify job 35 (02/12/2026). Số eval ở mục "Số đo chính" là lượt gần nhất trước RC; **cập nhật sau lượt eval RC 2/12/2026** (#34).
 
 Mọi số ML là trên **dữ liệu tổng hợp** do đội viết bộ sinh. Số eval v34 chấm bằng bộ chấm đã sửa (không còn tự coi số do model viết là có căn cứ, issue #5, #6); số v25 chấm bằng bộ chấm cũ.
 

@@ -445,7 +445,7 @@ flowchart TD
     HITL --> MEM
 ```
 
-Giới hạn: mỗi lượt tối đa 4 lượt gọi model (1 router + 2 planner + 1 diễn giải); trọn câu p95 dưới 8 giây.
+Giới hạn: mỗi lượt tối đa 4 lượt gọi model (1 router + 2 planner + 1 diễn giải). NFR-03 đã duyệt mốc p95 dưới 8 giây cho khối dự báo đầu và dưới 30 giây cho trọn câu. Trên v40, p95 trọn câu là 32,4 giây. Khối đầu đo được khoảng 5,3–8,9 giây, còn thiếu p95. [NFR-03](04-non-functional-requirements.md#1-hiệu-năng-và-độ-trễ)
 
 ### L14 — Kiểm tra trước khi quẹt
 
@@ -474,31 +474,49 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    TX["Giao dịch chi chưa có hũ"] --> S0{"Bước 0: loại giao dịch rõ?<br/>(hóa đơn, nạp ĐT, QR cửa hàng)"}
-    S0 -- Có --> ASG["Gán hũ"]
-    S0 -- Không --> S1{"Bước 1: có luật<br/>của người dùng?"}
-    S1 -- Có --> ASG
-    S1 -- Không --> S2["Bước 2: tìm giao dịch tương tự<br/>đã có nhãn (embedding)"]
-    S2 --> S3["Bước 3: model nhỏ<br/>(lời nhắn, số tiền, giờ, tín hiệu lặp lại)"]
-    S3 --> CONF{"Độ tin cậy"}
-    CONF -- "≥ 0,9" --> ASG
-    CONF -- "0,6 đến < 0,9" --> REV["Gán + đưa vào 'Xem lại'"]
-    CONF -- "< 0,6" --> WORTH{"Đáng hỏi?<br/>(đủ lớn hoặc sẽ lặp lại)"}
-    WORTH -- Không --> OTHER["Hũ 'Khác', không hỏi<br/>(không làm, #28)"]
-    WORTH -- Có --> UNC["Chưa phân loại -> hỏi gộp 1 lần/ngày,<br/>mỗi khoản 2 gợi ý"]
-    REV & UNC --> FIX["Người dùng sửa:<br/>'chỉ lần này' hoặc 'luôn luôn cho người này'"]
-    FIX --> RULE["Tạo luật -> lần sau đi thẳng bước 1"]
-    ASG & REV --> UPD["Cập nhật số dư hũ -> L09"]
+    TX["Giao dịch chi chưa có hũ"] --> RULE{"Có luật “luôn luôn” của người dùng?"}
+    RULE -- "Có" --> ASG["Gán hũ"]
+    RULE -- "Không" --> MAP{"Bảng tra có hũ phù hợp?"}
+    MAP -- "Có" --> CONF{"Độ tin cậy theo ngưỡng cấu hình"}
+    MAP -- "Không" --> EMB["Tìm giao dịch tương tự có nhãn"]
+    EMB --> HIGH{"Đã đạt ngưỡng tự gán?"}
+    HIGH -- "Có" --> CONF
+    HIGH -- "Chưa" --> MODEL["Gọi model nhỏ, kết hợp tín hiệu có sẵn"]
+    MODEL --> CONF
+    CONF -- "≥ 0,91" --> ASG
+    CONF -- "0,65 đến dưới 0,91" --> REV["Gán và đưa vào Xem lại"]
+    CONF -- "Dưới 0,65" --> UNC["Chưa phân loại<br/>Hỏi gộp, tối đa hai gợi ý mỗi khoản"]
+    REV --> FIX["Người dùng sửa hũ"]
+    UNC --> FIX
+    FIX -- "Chọn luôn luôn" --> SAVE["Lưu luật cho lần sau"]
+    ASG --> UPD["Cập nhật số dư hũ và dự báo"]
+    REV --> UPD
 ```
 
-- Bước 0 chọn hũ theo `yofina_core.wallet.transaction_jar` (26/11): ví có hũ riêng khớp loại giao dịch thì hũ riêng nhận (ví demo: Ăn uống, Đi lại, Giải trí, Du lịch); không có thì vào Chi hằng ngày (khoản chi) hoặc Nghĩa vụ (hóa đơn, thuê bao). Bốn loại `bnpl_purchase`, `transfer_person`, `qr_other`, `other_expense` không có hũ mặc định nên đi tiếp sang bước 1–3 trên mọi ví ([đo ví 3 hũ](../research/2026-11-26-do-vi-ba-hu.md)).
-- Nhánh hũ "Khác": **không làm** (chủ dự án chốt 26/11, issue #28 đóng; BR-18). Khoản nhỏ một lần đi theo ngưỡng tin cậy như mọi khoản.
+- Bảng tra dùng `yofina_core.wallet.transaction_jar` sau khi xét luật của người dùng. Ví có hũ riêng khớp loại giao dịch thì dùng hũ riêng. Nếu thiếu hũ riêng, dùng Chi hằng ngày cho khoản chi hoặc Nghĩa vụ cho hóa đơn, thuê bao. Bốn loại `bnpl_purchase`, `transfer_person`, `qr_other`, `other_expense` đi tiếp tới embedding hoặc model nhỏ nếu thiếu luật. [Đo ví 3 hũ](../research/2026-11-26-do-vi-ba-hu.md)
+- Sơ đồ dùng ngưỡng mặc định. Ngưỡng tự gán có thể tăng theo người nhận. Giao dịch chi từ hũ được đưa vào hỏi gộp nếu hũ đích không đủ số dư. Bộ hũ mặc định và ví demo hiện hành không có hũ “Khác” (BR-18). [Mã phân loại](../../pipelines/classify/yofina_classify/pipeline.py)
 
 ### L16 — Sinh và sinh lại lộ trình
 
+Trong tab **Nhìn trước**, tìm mục **Lộ trình thích ứng**. Nếu chưa có bản nào, bấm **Lập lộ trình**. Khi có đề xuất, mở thẻ lộ trình rồi bấm **Có phiên bản mới** để vào màn **So với bản cũ**. Màn này hiển thị các bước thêm, bỏ hoặc đổi, kèm **Xem cách mình cân nhắc** nếu bản mới có lập luận.
+
 ```mermaid
 flowchart TD
-    TRG["Kích hoạt: onboarding xong, lệch dự báo kéo dài 2 tuần,<br/>đổi mục tiêu/thu nhập, người dùng yêu cầu"] --> CTX["Gom ngữ cảnh: mục tiêu, dự báo, nghĩa vụ,<br/>hồ sơ hành vi, điểm yếu chống chịu, sở thích"]
+    accTitle: So sánh phiên bản và duyệt từng bước lộ trình
+    OPEN["Nhìn trước → Lộ trình thích ứng"] --> PROPOSAL["Có phiên bản mới"]
+    PROPOSAL --> COMPARE["So với bản cũ"]
+    COMPARE -- "Dùng bản mới" --> ACTIVE["Về lộ trình đang dùng"]
+    COMPARE -- "Giữ bản cũ" --> KEEP["Gửi lựa chọn<br/>Có thể ghi thêm lý do"] --> ACTIVE
+    ACTIVE --> REVIEW["Chấp nhận, sửa hoặc từ chối từng bước"]
+    REVIEW -- "Bước đã chấp nhận có hành động đổi số dư" --> EXECUTE["Thực hiện → xem trước → xác nhận"]
+```
+
+**Cách hệ thống lập bản mới**
+
+```mermaid
+flowchart TD
+    accTitle: Cách hệ thống lập bản lộ trình mới
+    TRG["Yêu cầu lập lộ trình, thay đổi hồ sơ<br/>hoặc phát hiện đổi hành vi"] --> CTX["Gom mục tiêu, dự báo, nghĩa vụ,<br/>hồ sơ hành vi, điểm chống chịu và sở thích"]
     CTX --> RA["Roadmap Agent phác thảo giai đoạn"]
     RA --> LP{"optimize_allocation (LP)<br/>có nghiệm?"}
     LP -- Không --> RLX["Nới ràng buộc mềm 1 lần"] --> LP2{"Có nghiệm?"}
@@ -508,31 +526,43 @@ flowchart TD
     SUI -- "Vi phạm, còn lượt" --> RA
     SUI -- "Vi phạm, hết lượt" --> DROP["Bỏ hành động vi phạm"] --> OUT
     SUI -- Đạt --> OUT["Lộ trình + lý do từng bước"]
-    OUT --> REVIEW{"Người dùng duyệt TỪNG BƯỚC"}
-    REVIEW -- "Chấp nhận bước có đổi số dư" --> L06c["L06: xác nhận -> token"]
-    REVIEW -- Sửa --> VER["Lưu phiên bản mới, không sinh lại toàn bộ"]
-    REVIEW -- "Từ chối hết" --> WHY["Hỏi 1 câu lý do -> bộ nhớ"]
+    OUT --> HAS_ACTIVE{"Đã có lộ trình đang dùng?"}
+    HAS_ACTIVE -- "Chưa" --> ACTIVE["Lưu làm bản đang dùng"]
+    HAS_ACTIVE -- "Có" --> PROPOSED["Lưu bản đề xuất<br/>Hiện Có phiên bản mới"]
 ```
+
+Sửa một bước sẽ lưu phiên bản mới với bước đã sửa. Khi bấm **Chấp nhận**, hệ thống chỉ cập nhật trạng thái bước. Bước có giao dịch đi qua **Thực hiện** và **Xác nhận thực hiện** theo luồng ghi L04.
 
 Khoản chi lớn đơn lẻ (ngoại lai) **không** kích hoạt sinh lại lộ trình; chỉ điều chỉnh dự báo của kỳ này.
 
 ### L17 — Nạp ảnh và CSV
 
+Từ **Tổng quan → Tiền vào → Nạp ảnh / sao kê ngoài ví**, chọn ảnh hoặc CSV. Nếu rời màn lúc tệp đang chờ duyệt, bạn có thể trở lại màn nạp và bấm **Duyệt tiếp**. Nếu tệp đã được nạp và xác nhận, ứng dụng báo trùng.
+
 ```mermaid
 flowchart TD
-    UP["Đồng ý nguồn -> tải tệp"] --> S3["S3 + SQS -> job nền, hiện tiến độ"]
-    S3 --> TYPE{"Loại tệp"}
-    TYPE -- Ảnh --> VIS["Model đọc ảnh -> JSON"]
-    TYPE -- CSV --> CSV["Parser + model ánh xạ tên cột"]
-    TYPE -- Khác --> ERR["Lỗi rõ, gợi ý định dạng"]
-    VIS & CSV --> NORM["Chuẩn hóa + CHE thông tin định danh<br/>(nội dung tệp chỉ là dữ liệu)"]
-    NORM --> DUP["Chống trùng với sổ cái"]
-    DUP --> CLS["Phân loại 3 bước (L15)"]
-    CLS --> RC{"Độ tin cậy từng dòng"}
-    RC -- Cao --> ADD["Thêm vào sổ cái"]
-    RC -- Thấp --> QUEUE["Hàng chờ: người dùng duyệt từng dòng"]
-    ADD & QUEUE --> COV["Cập nhật điểm độ phủ -> tính lại dự báo"]
+    accTitle: Nạp ảnh hoặc CSV và xác nhận các dòng ngoài ví
+    PICK["Chọn ảnh hoặc sao kê CSV"] --> CONSENT{"Đã đồng ý cho nguồn tệp?"}
+    CONSENT -- "Chưa" --> ALLOW["Đồng ý và tải lên"] --> UPLOAD
+    CONSENT -- "Rồi" --> UPLOAD["Tải lên S3, xử lý nền qua SQS<br/>Ứng dụng hiện tiến độ"]
+    UPLOAD --> TYPE{"Loại tệp"}
+    TYPE -- "Ảnh" --> IMAGE["Model đọc ảnh"]
+    TYPE -- "CSV" --> CSV["Đọc và ánh xạ cột sao kê"]
+    IMAGE --> PREP["Chuẩn hóa, che thông tin định danh,<br/>kiểm tra trùng và gợi ý hũ"]
+    CSV --> PREP
+    PREP --> REVIEW["Duyệt dòng, đổi hũ nếu cần<br/>Dòng tin cậy cao được chọn sẵn"]
+    REVIEW --> CHOSEN{"Có dòng được chọn?"}
+    CHOSEN -- "Có" --> PREVIEW["Xong, cập nhật dự báo<br/>Xem trước các dòng thêm và bỏ"]
+    PREVIEW -- "Quay lại sửa" --> REVIEW
+    PREVIEW --> CONFIRM["Xác nhận thêm N dòng"]
+    CONFIRM --> ADD["Ghi các dòng đã chọn vào lịch sử ngoài ví"]
+    ADD --> FORECAST["Đo độ phủ và tính lại dự báo<br/>Số dư hũ giữ nguyên"]
+    CHOSEN -- "Không" --> SKIP["Bỏ qua tất cả các dòng"]
+    SKIP --> SKIP_CONFIRM["Xác nhận bỏ N dòng"]
+    SKIP_CONFIRM --> DONE["Kết thúc lần nạp"]
 ```
+
+Sau khi thêm các dòng đã xác nhận, ứng dụng cập nhật độ phủ dữ liệu và xếp lịch tính lại dự báo.
 
 ### L18 — Nhắc chủ động
 
@@ -621,7 +651,7 @@ stateDiagram-v2
 
 | Mức | Nghĩa | Ở đâu trong Yofina |
 |---|---|---|
-| **Human-in-the-loop** (con người duyệt **trước** khi hệ thống hành động) | Hệ thống dừng lại; không có xác nhận thì không làm | **Mọi thay đổi số dư và hồ sơ** (L04, L06): chuyển hũ, chi tiêu, trả sau, chia lương, sửa hồ sơ. Duyệt **từng bước** lộ trình (L16). Dòng nạp tin cậy thấp (L17). Khoản phân loại tin cậy thấp đáng hỏi (L15) |
+| **Human-in-the-loop** (con người duyệt **trước** khi hệ thống hành động) | Hệ thống dừng lại; không có xác nhận thì không làm | **Mọi thay đổi số dư và hồ sơ** (L04, L06): chuyển hũ, chi tiêu, trả sau, chia lương, sửa hồ sơ. Chọn phiên bản lộ trình và duyệt từng bước (L16). Xác nhận các dòng nạp đã chọn (L17). Khoản phân loại tin cậy thấp đáng hỏi (L15) |
 | **Human-on-the-loop** (hệ thống tự làm, con người giám sát và sửa được) | Làm trước, người dùng xem lại và sửa sau | Phân loại tin cậy trung bình: tự gán + danh sách "Xem lại" (L15). Thẻ chủ động và bản tin, có "Ít nhắc loại này" (L18). Lộ trình tự sinh lại nhưng chờ duyệt (L16). Đội `ops` xem trace (FR15) |
 | **Human-out-of-the-loop** (tự động hoàn toàn) | Không cần con người, vì không đổi tiền và có thể kiểm lại | Dự báo đêm và theo sự kiện (L09, L10); router chọn ý định; phân loại tin cậy cao; Verifier kiểm số và luật; chuyển sang chế độ suy giảm (L11) |
 
@@ -661,3 +691,5 @@ Ngoài việc duyệt, người dùng còn **dạy** hệ thống qua các vòng
 | 8 | Phân hũ 4 bước + 3 mức tin cậy | Flowchart | L15 | Slide phân loại |
 | 9 | Vòng đời đề nghị, lương, nghĩa vụ | State | Mục 5 | Tài liệu kỹ thuật |
 | 10 | Hành trình người dùng theo 6 cảnh demo | User journey | [demo-script](../plan/demo-script.md) | Video, slide mở đầu |
+
+Người mới có thể bắt đầu từ [bản đồ thao tác trên README](../../README.md#bản-đồ-thao-tác).
