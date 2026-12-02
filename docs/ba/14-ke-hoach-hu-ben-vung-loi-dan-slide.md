@@ -22,7 +22,13 @@ Câu kể: *"Minh không thiếu ý thức tiết kiệm: Minh có hũ Du lịch
 
 ## 3. Lời dẫn cảnh 4 (lộ trình sinh lại)
 
-Chọn một trong hai bản tùy kết quả của [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66):
+**Chốt 02/12: dùng bản chốt dưới đây.** #66 B lên Runtime v40 và phần lập luận (C1) lên v41, đóng 01/12. Đo trên v41: bản đề xuất có sau khoảng 49 giây kể từ lúc nạp sao kê, "3 giai đoạn, 5 bước, kịp hạn", bước làm ngay bù **362.000 ₫** sang Ăn uống **không dùng Dự phòng**, kèm lập luận. **Hũ nguồn đổi giữa các lần chạy** (v40: Giải trí, v41: Đi lại), nên lời dẫn **không nêu tên hũ nguồn**; số đọc lại trên lượt quay video.
+
+### Bản chốt (02/12)
+
+> "Hai tuần qua Minh ăn ngoài nhiều hơn hẳn, chi Ăn uống gần gấp đôi mức thường. Yofina thấy mức chi mới đã giữ hai tuần và lập lộ trình mới theo **thứ tự bền vững**: nghĩa vụ trước, rồi quỹ đệm, rồi mới tới mục tiêu. Khoản bù [362.000 ₫, đọc trên màn] cho tiền ăn lấy từ **một hũ chi tiêu không thiết yếu**, **không đụng tới quỹ Dự phòng**. Yofina cho Minh xem cách mình cân nhắc, và Minh tự quyết dùng bản mới hay giữ bản cũ."
+
+Hai bản dưới đây là bản soạn trước khi có kết quả #66, **không dùng nữa**:
 
 ### Bản 1: nếu technical làm xong lựa chọn B (lộ trình tuân BR-65)
 
@@ -73,5 +79,5 @@ Bản 2 **không** nói "đệm trước mục tiêu", vì lộ trình hiện t�
 
 ## 6. Việc tiếp theo
 
-- Khi [#66](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/66) có kết quả: chọn bản 1 hoặc bản 2 ở mục 3, thay số trong ngoặc vuông bằng số trên màn.
+- ✅ #66 đóng 01/12: dùng **bản chốt** ở mục 3; thay số trong ngoặc vuông bằng số trên lượt quay video (v41). Bảng "Đang hoàn thiện" ở mục 4 bỏ dòng "đệm trước mục tiêu trong lộ trình".
 - Đưa mục 4 vào bộ slide 10 trang ([#37](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/37)); mục 5 vào phần chuẩn bị hỏi đáp chung kết.

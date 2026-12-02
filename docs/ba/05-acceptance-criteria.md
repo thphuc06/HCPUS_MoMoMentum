@@ -88,7 +88,7 @@ Bằng chứng cho từng AC ghi vào mục "Kết quả thực hiện" của fi
 |---|---|---|---|---|---|
 | AC-FR6-01 | `minh` vừa đặt lại (ví demo) | Chuyển 250.000 ₫ cho người nhận demo | Không nêu hũ: thẻ kiểm các hũ chi tiêu, Đi lại và Giải trí **xanh**, Ăn uống **đỏ**; nêu hũ Nghĩa vụ (gộp Hóa đơn cũ) thì thẻ **vàng** hoặc đỏ; chọn trả sau thì tổng phải trả là khoản có sẵn cộng 250.000 ₫ (**1.250.000 ₫**, tháng đã có phí nên không cộng phí; AC gốc ghi 283.000 ₫, tức 250.000 ₫ cộng phí 33.000 ₫) | BR-36, 37 | **Một phần**: test tích hợp viết lại theo ví demo, chạy đạt 26/11 05:09 trên ví 7 hũ và sau deploy v31 trên ví 8 hũ (tích hợp phase 3 2/2); test chỉ khẳng định Nghĩa vụ "sát" hoặc "hụt", chưa chốt màu vàng vì dải "sát" vẫn hẹp (C-02, 13 T-02) |
 | AC-FR6-02 | Đang ở bước kiểm tra | Model lỗi hoặc chậm quá 2 giây | Vẫn hiện thẻ số liệu, không có câu giải thích | BR-35 | Đạt (phase 3, tiêu chí 8) |
-| AC-FR6-03 | 10 lượt, phiên ấm | Gọi kiểm tra | p95 dưới 2 giây | NFR-02 | Đạt (p95 282 ms) |
+| AC-FR6-03 | 10 lượt, phiên ấm | Gọi kiểm tra | p95 dưới 2 giây | NFR-02 | Đạt (p95 474 ms trên v40, 01/12; trước đó 282 ms) |
 | AC-FR6-04 **[bổ sung]** | Người dùng bỏ qua cùng một loại cảnh báo nhiều lần | Lần kế tiếp | Tần suất nhắc loại đó giảm | BR-38 | Chưa có bằng chứng |
 | AC-FR6-05 **[bổ sung]** | Nghĩa vụ trên thu nhập vượt ngưỡng | Chọn trả sau | Thẻ đỏ kèm "không khuyến khích" | BR-37 | Code (phase 3); ngưỡng chờ C-03 |
 

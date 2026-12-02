@@ -15,9 +15,9 @@
 
 | ID | Yêu cầu | Chỉ tiêu | Cách đo | Hiện trạng | Trạng thái |
 |---|---|---|---|---|---|
-| NFR-01 | Chữ hoặc khối đầu tiên của câu trả lời hiện nhanh | Dưới **1,5 giây** (phiên ấm) | Đo từ lúc gửi tới event đầu, 10 lượt | Phiên ấm 0,34 giây; **phiên lạnh trung vị 2,04 giây** | Ấm: Đạt. Lạnh: Chưa đạt. Đề xuất: làm nóng phiên khi mở màn chat, hiện tiến độ cho lượt đầu, nới chỉ tiêu lượt đầu còn 3 giây (cần quyết) |
-| NFR-02 | Kiểm tra trước khi quẹt (FR6) | p95 dưới **2 giây** | `POST /affordability`, 10 lượt, phiên ấm | p50 191 ms, p95 282 ms (`scripts/measure_phase3.py`, 23/11) | Đạt |
-| NFR-03 | What-if trọn câu (FR5) | p95 dưới **8 giây** | 10 lượt, phiên ấm | Trọn câu p50 16,7 giây, p95 28,2 giây; khối đầu p50 6,9 giây (23/11) | **Chưa đạt** |
+| NFR-01 | Chữ hoặc khối đầu tiên của câu trả lời hiện nhanh | Dưới **1,5 giây** (phiên ấm) | Đo từ lúc gửi tới event đầu, 10 lượt | **v40 (01/12):** event đầu 0,4–0,6 giây; **khối đầu** 2,4–2,6 giây (tra số dư), 3,0–3,2 giây (kiểm tra trước khi chi); làm nóng phiên khoảng 2 giây (HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)). Cũ: phiên ấm 0,34 giây, lạnh 2,04 giây | Ấm: Đạt. Lạnh: Chưa đạt. Đề xuất: làm nóng phiên khi mở màn chat, hiện tiến độ cho lượt đầu, nới chỉ tiêu lượt đầu còn 3 giây (cần quyết) |
+| NFR-02 | Kiểm tra trước khi quẹt (FR6) | p95 dưới **2 giây** | `POST /affordability`, 10 lượt, phiên ấm | **v40 (01/12):** p50 177 ms, **p95 474 ms** (50 lần ấm, sau #30, #52, #54; HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)). Cũ: p95 282 ms (23/11) | Đạt |
+| NFR-03 | What-if trọn câu (FR5) | p95 dưới **8 giây** | 10 lượt, phiên ấm | **v40 (01/12):** trọn câu p50 21,5 giây, **p95 32,4 giây** (46 lượt theo trace); khối dự báo đầu 5,3–8,9 giây (HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)). Cũ: p95 28,2 giây (23/11) | **Chưa đạt** |
 | NFR-04 | Màn Tổng quan tải dữ liệu | p95 dưới **300 ms** đo từ Lambda | Log thời gian của `app_get_overview` | Đang gộp thành một lệnh gọi (migration 0007) | Chưa ghi số (tiêu chí 10 phase 2) |
 | NFR-05 | Dự báo cập nhật sau giao dịch | Dưới **1 phút** từ lúc ghi | Integration test | Backend báo dự báo mới có sau 3–4 giây | Đạt theo báo cáo, chờ kiểm trên trình duyệt |
 | NFR-06 | Batch đêm | Xong cho mọi tài khoản demo trước 06:00 | Step Functions `yofina-nightly` | Monte Carlo 7 hũ × 10.000 đường khoảng 0,65 giây mỗi người dùng. *Đề xuất 24/11:* bộ hũ mẫu có tới 9 hũ (BR-70, **hoãn 26/11**), nhưng hũ đệm và dài hạn không chạy Monte Carlo (BR-73), nên số hũ cần mô phỏng gần như không tăng; cần đo lại khi đổi bộ hũ (từ 26/11: tài khoản mới 3 hũ, ví demo của `minh` 8 hũ) | Chưa ghi số trọn batch |
@@ -53,7 +53,7 @@
 | NFR-15 | LLM lỗi vẫn có kết quả | What-if và kiểm tra trước khi quẹt vẫn trả thẻ số khi ép lỗi model (trần về 0, sai model id) | Test ép lỗi | `test_degraded_live.py` 6/6 (phase 3) | Đạt |
 | NFR-16 | Sự kiện không tính hai lần | Gửi trùng sự kiện: số dư và dự báo không đổi lần hai | Integration test | Idempotent theo `event_id` (DynamoDB), DLQ có alarm | Đạt theo test, chờ soát tiêu chí 9 phase 2 |
 | NFR-17 | Luồng stream đứt hoặc rỗng | UI coi là lỗi và cho thử lại | Test frontend | Đã biết Runtime trả HTTP 200 rỗng khi lỗi | Chưa kiểm hết |
-| NFR-18 | Sẵn sàng trong thời gian chấm | App và API phản hồi trong khung chấm; Aurora **không được tự tắt** | Health check thủ công trước ngày chấm | Aurora 0,5 ACU chạy liên tục | Đề xuất: checklist trước chấm ở phase 6 |
+| NFR-18 | Sẵn sàng trong thời gian chấm | App và API phản hồi trong khung chấm; Aurora **không được tự tắt** | Health check thủ công trước ngày chấm | **Aurora min 0** (chủ dự án chốt 29/11): tự ngủ sau **10 phút** không có truy vấn; lần gọi đầu sau khi ngủ **22,2 giây** (01/12); frontend báo "Hệ thống đang khởi động" và tự thử lại (HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)). Chỉ tiêu chờ BA xem lại | Đề xuất: checklist trước chấm ở phase 6 |
 
 ## 6. Bảo mật
 

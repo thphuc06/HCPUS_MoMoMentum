@@ -204,6 +204,44 @@ Nhóm chọn đi theo ba giai đoạn ở trên. Lý do: có nguồn thu từ g�
 
 > **Bản nháp cho [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), chủ dự án chọn 01/12:** kết hợp phí cố định và phần theo kết quả để **không lỗ phí nền tảng ở giai đoạn nào**. Mục này giữ lộ trình M2 → M7 → M4 (I-01), chỉ thêm **sàn giá** vào từng giai đoạn. Trang tích hợp ở [17](17-yofina-trong-momo.md).
 
+### Tính lại 02/12 sau trả lời của technical ([#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)) — **BA duyệt 02/12: phí nền 600 ₫**
+
+Technical nhắc hai chỗ tính thiếu: (1) gói Cơ bản chưa cộng **bước model nhỏ khi phân hũ** (khoảng 17% giao dịch) và **embedding cho mọi giao dịch**; (2) hạ tầng chưa gồm AgentCore Runtime (chỉ dùng cho chat, nên chỉ ảnh hưởng gói Thông minh). Đọc mã: bước model gọi **mỗi giao dịch một lần** (`pipelines/classify/yofina_classify/llm_step.py`, vai `small` = Nova 2 Lite, `max_tokens` 256).
+
+| Khoản gói Cơ bản mỗi người/tháng | Cách tính | Số |
+|---|---|---|
+| 4 bản tóm tắt hành vi | Như mục 3b | 105 ₫ |
+| Bước model khi phân hũ | Khoảng 85 giao dịch/tháng (ví `minh`: 334 giao dịch trong 120 ngày) × 17% ≈ 15 lời gọi × 0,0003–0,0005 USD (600–1.000 token vào, khoảng 50 token ra, giá Nova 2 Lite chưa chắc) | **khoảng 120–195 ₫** [giả định số token] |
+| Embedding mọi giao dịch | 85 × khoảng 40 token × 0,10 USD/1M | khoảng 9 ₫ |
+| **Chi phí AI, cận trên** | | **khoảng 310 ₫** |
+| Hạ tầng | Như dưới (Aurora; không có AgentCore vì gói Cơ bản không chat) | khoảng 100 ₫ [giả định] |
+| **Tổng chi phí** | | **khoảng 410 ₫** |
+| **Sàn giá (biên 30%)** | 410 ÷ 0,7 | **khoảng 585 ₫** |
+
+**Hệ quả:** phí nền 300 ₫ của bản 01/12 **thấp hơn chi phí** (lỗ khoảng 110 ₫/người); 500 ₫ chỉ lời khoảng 18%. **Chốt 02/12 (BA duyệt): phí nền 600 ₫/người hoạt động cho cả pilot và năm đầu** (biên khoảng 32%), vẫn thấp hơn nhiều giá trị bên cho vay nhận được (khoảng 2.000 ₫/người, K9).
+
+**Gói Thông minh tính lại** (what-if đo trên v40 khoảng 1.300–1.500 ₫, lấy cận trên): 8 what-if × 1.500 = 12.000 ₫; 20 tra cứu × 79 = 1.580 ₫; 10 phiên Runtime × 79 = 790 ₫; 2 ảnh × 263 = 526 ₫; cộng phần Cơ bản 310 ₫ ⇒ **khoảng 15.200 ₫**, cộng hạ tầng khoảng 15.300 ₫. Giá 19.000 ₫ vẫn có lời, biên khoảng 19% (chưa làm tối ưu).
+
+**Năm đầu (300.000 người, 9.000 gói Thông minh), theo số mới:**
+
+| | Đủ ba bên | Bên cho vay không ký |
+|---|---|---|
+| Ví: 600 ₫ × 300.000 | 180 triệu ₫ | 180 triệu ₫ |
+| Bên cho vay: 1.000 ₫ × 300.000 | 300 triệu ₫ | 0 |
+| Gói Thông minh: 19.000 ₫ × 9.000 | 171 triệu ₫ | 171 triệu ₫ |
+| R2, R6 | 25 triệu ₫ | 25 triệu ₫ |
+| **Doanh thu** | **676 triệu ₫** | **376 triệu ₫** |
+| Chi phí AI: 310 ₫ × 300.000 + (15.200 − 310) ₫ × 9.000 | khoảng 227 triệu ₫ | khoảng 227 triệu ₫ |
+| Hạ tầng [giả định] | 30 triệu ₫ | 30 triệu ₫ |
+| **Lãi gộp** | **khoảng 419 triệu ₫ (62%)** | **khoảng 119 triệu ₫ (32%)** |
+
+- **Pilot 20.000 người:** thu cố định 12 triệu ₫/tháng, chi phí khoảng 8,2 triệu ₫.
+- **Chi phí AI trên doanh thu khoảng 34%**, vượt K7 (≤ 15%) khi lấy cận trên và chưa tối ưu. Cách hạ: khi tích hợp, dùng danh mục giao dịch của MoMo làm tín hiệu để ít giao dịch phải tới model; tối ưu what-if (#23, #24) hoặc đổi Analyst sang model rẻ hơn (mục 3b).
+- **Số thật để đối chiếu:** AWS tháng 11 khoảng **62 USD** cho cả dự án, gồm phát triển và eval, khoảng 1.576 lượt chat thật.
+- **Cần đo để bỏ chữ "giả định":** số token mỗi lời gọi phân hũ (log `yofina.llm` vai `small`), số giao dịch mỗi người trên dữ liệu thật.
+
+> Các bảng "Sàn giá", "Giá theo giai đoạn" và ví dụ năm đầu ngay dưới là **bản 01/12**, giữ để so; số mới ở trên.
+
 ### Nguyên tắc
 
 1. **Phần cố định (phí nền) luôn ≥ sàn**, tức tự bù đủ chi phí AI và hạ tầng của gói Cơ bản cho mọi người dùng hoạt động. Bên cho vay không trả đồng nào thì Yofina vẫn không lỗ.
