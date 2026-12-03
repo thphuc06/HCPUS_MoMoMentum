@@ -8,10 +8,23 @@
 
 ## Yofina qua ba màn hình
 
-| Hũ nào sắp cạn? | Mua bây giờ thì sao? | Kế hoạch đổi thế nào? |
-|---|---|---|
-| ![Chi tiết hũ Ăn uống với đường số dư dự báo, ngày cạn và ngày nhận lương](docs/research/ui-round1/jar-detail-gonnha-sang.png) | ![Hỏi Yofina hiển thị nghĩa vụ sắp đến hạn và các phương án trước khi mua bằng Trả sau](docs/research/ui-round1/chat-can-nhac-tuvan-sang.png) | ![Lộ trình thích ứng cho thấy phiên bản đang dùng, thông báo phiên bản mới và từng bước cần làm](docs/research/ui-round1/roadmap-light.png) |
-| Số dư dự báo 30 ngày và ngày hũ có thể cạn. | Khoản phải trả, hũ có thể hụt và các phương án như hoãn mua. | Bước mới được đề xuất; bạn chọn dùng bản mới hay giữ bản cũ. |
+<table>
+  <tr>
+    <th width="33%">Hũ nào sắp cạn?</th>
+    <th width="33%">Mua bây giờ thì sao?</th>
+    <th width="33%">Kế hoạch đổi thế nào?</th>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="docs/research/ui-round1/jar-detail-gonnha-sang.png" width="240" alt="Chi tiết hũ Ăn uống với đường số dư dự báo, ngày cạn và ngày nhận lương"></td>
+    <td width="33%" align="center"><img src="docs/research/ui-round1/chat-can-nhac-tuvan-sang.png" width="240" alt="Hỏi Yofina hiển thị nghĩa vụ sắp đến hạn và các phương án trước khi mua bằng Trả sau"></td>
+    <td width="33%" align="center"><img src="docs/research/ui-round1/roadmap-light.png" width="240" alt="Lộ trình thích ứng cho thấy phiên bản đang dùng, thông báo phiên bản mới và từng bước cần làm"></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">Số dư dự báo 30 ngày và ngày hũ có thể cạn.</td>
+    <td width="33%" valign="top">Khoản phải trả, hũ có thể hụt và các phương án như hoãn mua.</td>
+    <td width="33%" valign="top">Bước mới được đề xuất; bạn chọn dùng bản mới hay giữ bản cũ.</td>
+  </tr>
+</table>
 
 *Ảnh chụp giao diện với dữ liệu mẫu. Số trong ảnh có thể khác khi dùng thử.*
 
