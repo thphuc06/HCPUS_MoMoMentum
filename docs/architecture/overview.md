@@ -26,7 +26,7 @@ Bảng đầy đủ, có cột "vì sao" và nguồn: [ADR-0004](../decisions/00
 | Cedar ép `user_id`; Identity truyền danh tính (§8, §9) | Interceptor ghi đè `user_id` từ JWT + Cedar; Identity không dùng cho tool Lambda | [Danh tính](#danh-tính-xuống-tool) |
 | Cedar cho tool ghi chạy khi tham số có cờ xác nhận (§9) | Token xác nhận dùng một lần do server cấp; Cedar là lớp phụ, chốt ở [ADR-0002](../decisions/0002-xac-nhan-truoc-khi-ghi.md) | [Xác nhận](#xác-nhận-trước-khi-ghi-đề-xuất-chưa-chốt) |
 | Composer trả một JSON duy nhất (§9) | Khối UI phát bằng `ACTIVITY_SNAPSHOT` từ tool; JSON gộp giữ làm bản ghi lượt | [Khối UI](#khối-ui) |
-| Sonnet 5.5 / Haiku 5.5 | Sonnet 4.6 và Kimi K3 (vai lớn), Nova 2 Lite và Haiku 4.5 (vai nhỏ; router chạy Haiku 4.5 trước, Nova 2 Lite dự phòng từ 26/11), Cohere Embed Multilingual v3; chốt 21/11, cấu hình ở `libs/yofina_core/src/yofina_core/llm_defaults.json` | [Model](#model-đề-xuất-chưa-chốt) |
+| Sonnet 5.5 / Haiku 5.5 | Sonnet 4.6 và Kimi K3 (vai lớn), Nova 2 Lite và Haiku 4.5 (vai nhỏ; router chạy Haiku 4.5 trước, Nova 2 Lite dự phòng từ 26/11), Cohere Embed Multilingual v3; chốt 21/11, cấu hình ở `libs/yofina_core/src/yofina_core/llm_defaults.json` | [Model](#model-đang-dùng) |
 | Chronos-2 "MVP nếu kịp" (§14) | Hurdle tự viết trong Lambda zip (numpy, scipy); Chronos-2 ngoài MVP (chốt 21/11); StatsForecast chỉ chạy trên máy để so backtest | [ML](#ml-kết-quả-đã-đo) |
 | Bedrock Data Automation, Automated Reasoning, SageMaker | Bỏ (chốt 21/11) | [Bỏ và hoãn](#bỏ-và-hoãn) |
 | Graph của Strands cho F3 (§9) | Code tuần tự có timeout | [Harness](#agentic-harness-6-tầng-9) |

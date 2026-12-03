@@ -146,7 +146,7 @@ Mọi số trên màn hình đi từ Aurora qua REST hoặc tool; `npm run check
 
 ### Quyết định hợp đồng phase 2
 
-Viết ngày 2026-11-22 bởi subagent làm "Bước 0 — Hợp đồng" (Claude Sonnet 5.5). Bốn luồng sau (A sổ cái và REST, B ML, C pipeline và tool forecast, D frontend) đọc mục này cùng [contracts/README.md](../../../contracts/README.md#phase-2-ví-mô-phỏng-và-dự-báo), [db/README.md](../../../db/README.md#schema-phase-2-0005-và-0006) và [ml/README.md](../../../ml/README.md#giao-diện). Mọi mục dưới đây là lựa chọn tự chốt (người điều phối đổi được khi duyệt); lý do ghi kèm. Migration 0005, 0006 và seed **chưa chạy trên Aurora**. (Mục "Bước 0" ở trên ghi "Migration `0002`" vì viết trước khi phase 1 dùng 0002 tới 0004; migration thật là `0005_wallet.sql` và `0006_forecast.sql`.)
+Viết ngày 2026-11-22 bởi subagent làm "Bước 0 — Hợp đồng" (Claude Sonnet 5.5). Bốn luồng sau (A sổ cái và REST, B ML, C pipeline và tool forecast, D frontend) đọc mục này cùng [contracts/README.md](../../../contracts/README.md#phase-2-ví-mô-phỏng-và-dự-báo), [db/README.md](../../../db/README.md#schema-phase-2-0005-0006-và-0007) và [ml/README.md](../../../ml/README.md#giao-diện). Mọi mục dưới đây là lựa chọn tự chốt (người điều phối đổi được khi duyệt); lý do ghi kèm. Migration 0005, 0006 và seed **chưa chạy trên Aurora**. (Mục "Bước 0" ở trên ghi "Migration `0002`" vì viết trước khi phase 1 dùng 0002 tới 0004; migration thật là `0005_wallet.sql` và `0006_forecast.sql`.)
 
 **Dữ liệu**
 

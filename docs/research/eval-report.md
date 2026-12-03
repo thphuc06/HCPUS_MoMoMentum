@@ -52,7 +52,7 @@ Mỗi ô độ trễ ghi **p50 / p95 theo ms**. Event đầu là `RUN_STARTED`, 
 
 ### Phân hũ và giới hạn đã biết
 
-- Tập kiểm ví nhiều hũ ngày 23/11 có **92,0% đúng trên dòng đã gán (127/138)**, **17,4% phải hỏi (29/167)**, **43,1% vào Xem lại (72/167)**. Đây là số đo phân hũ có sẵn dùng cho bộ nộp. [Nhật ký đo phân hũ](../ai-log/2026-11.md#2026-11-23) · [Dữ liệu phân hũ](../../evals/classification/results/classification-live-2026-11-23.json)
+- Tập kiểm ví nhiều hũ ngày 23/11 có **92,0% đúng trên dòng đã gán (127/138)**, **17,4% phải hỏi (29/167)**, **43,1% vào Xem lại (72/167)**. Đây là số đo phân hũ có sẵn dùng cho bộ nộp. [Nhật ký đo phân hũ](../ai-log/2026-11.md) · [Dữ liệu phân hũ](../../evals/classification/results/classification-live-2026-11-23.json)
 - #30 ghi nhận thẻ **Sát** và dòng thời gian what-if **Đủ** cho cùng khoản chi Đi lại 300.000 ₫ trên v40. Cảnh Trả sau còn ghi nhận hai engine lệch **561 ₫**. [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30#issuecomment-7304373467) · [Handoff](../../HANDOFF.md)
 - #7 ghi nhận lập luận nói hũ Nghĩa vụ đủ tiền, trong khi bản lưu có bước bù **132.047 ₫** trên v40. [#7](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/7#issuecomment-7304931590)
 - #47 ghi nhận Memory lưu yêu cầu đã bị luật chặn thành sở thích. Giảm thiểu bằng cách xóa bộ nhớ tài khoản giám khảo mỗi sáng. Tiêu chí đối kháng của lượt RC này không đo việc trích xuất sở thích ở ca đó. [#47](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/47)

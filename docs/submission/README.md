@@ -5,7 +5,7 @@
 | Thứ | Tệp | Dựng thế nào |
 |---|---|---|
 | Tờ hướng dẫn dùng thử, 1 trang A4, PDF | mẫu `huong-dan-a4.html` (không có mật khẩu) | `scripts/make_guide_pdf.mjs`, mục dưới |
-| Slide, tối đa 10 trang, PDF | ngoài repo | nội dung ở [docs/ba/15-noi-dung-slide.md](../ba/15-noi-dung-slide.md), số kỹ thuật ở HANDOFF mục "Số cho slide" |
+| Slide, tối đa 10 trang, PDF | ngoài repo | nội dung ở [docs/ba/15-noi-dung-slide.md](../ba/15-noi-dung-slide.md), số kỹ thuật ở HANDOFF mục "Số kỹ thuật và phép đo trước RC" |
 | Mã nguồn `.zip` (≤ 100 MB), có README | ngoài repo | `uv run python scripts/make_submission_zip.py --out ..\yofina-source.zip` (quét bí mật rồi nén đúng các tệp đã commit; bản 02/12 khoảng 20 MB) |
 | Video ≤ 3 phút, MP4, Google Drive "Bất kỳ ai có đường liên kết – Người xem" | `video/out/yofina-demo-v41-final.mp4` (local) | [video/README.md](../../video/README.md) |
 
@@ -27,7 +27,8 @@
 | Slide 4 | Kịch bản chi phí khi tích hợp, không phải chi phí bản đang chạy | [Chi phí gói Cơ bản](../research/2026-12-02-chi-phi-goi-co-ban.md) |
 | Slide 1, 2, 3, 9, 10 | Không phụ thuộc phiên bản, trừ ảnh màn hình | [Bảng nguồn](../ba/15-noi-dung-slide.md#bảng-nguồn-cho-mọi-số-trên-slide) |
 | Video | Runtime v41; cảnh 5, 6 quay lại sau bản sửa sinh lại lộ trình (PR #78, #79) | [Lời dẫn](../../video/narration.md) |
-| README gốc | RC v41 và lượt quay video; dòng ghi v36, v40 là số cũ có nhãn phiên bản | [Số đo chính](../../README.md#số-đo-chính) |
+| README gốc | RC v41, spike token, backtest; chỉ giữ số chính | [Số đo chính](../../README.md#số-đo-chính) |
+| Bảng số đo và giới hạn đầy đủ | RC v41 và lượt quay video; dòng ghi v36, v40 là số cũ có nhãn phiên bản | [so-do-va-gioi-han.md](so-do-va-gioi-han.md) |
 | Tờ A4 | Các bước theo lượt quay video trên v41 (PR #80, #82) | [Mẫu](huong-dan-a4.html) |
 
 **Cùng một phép đo nhưng số khác nhau, và lý do:**

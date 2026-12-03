@@ -18,6 +18,8 @@
 | Tài nguyên AWS đã tạo | [aws-resources.md](aws-resources.md) |
 | Kịch bản demo | [plan/demo-script.md](plan/demo-script.md) |
 | Bộ hũ mặc định, ví demo, quyết định Q1–Q9 | [plan/default-six-jars-rollout.md](plan/default-six-jars-rollout.md) |
+| Số đo và giới hạn đầy đủ (README gốc chỉ giữ phần chính) | [submission/so-do-va-gioi-han.md](submission/so-do-va-gioi-han.md) |
+| Kết quả eval theo từng lượt | [research/eval-report.md](research/eval-report.md) |
 | Bộ nộp bài: tờ hướng dẫn 1 trang A4 (mẫu HTML, dựng PDF), zip mã nguồn, video | [submission/README.md](submission/README.md) |
 | Cấu hình cho các engineering skill (issue tracker GitHub, nhãn triage, nơi đặt glossary/ADR) | [agents/issue-tracker.md](agents/issue-tracker.md), [agents/triage-labels.md](agents/triage-labels.md), [agents/domain.md](agents/domain.md) |
 | Lịch sử thay đổi của AI | [ai-log/README.md](ai-log/README.md) (log tháng 11: [ai-log/2026-11.md](ai-log/2026-11.md), tháng 12: [ai-log/2026-12.md](ai-log/2026-12.md)) |

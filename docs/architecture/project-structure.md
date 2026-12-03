@@ -1,60 +1,20 @@
 # Cấu trúc thư mục dự án
 
-Scaffold ngày 2026-11-21 (cập nhật cùng ngày khi bước 0 của phase 1 thêm `contracts/`, `libs/` và workspace uv). Khung FAST của AWS **chỉ dùng để tham khảo**, không kéo về (xem mục cuối).
+Scaffold ngày 2026-11-21; phần cây thư mục cập nhật 03/12/2026. Khung FAST của AWS **chỉ dùng để tham khảo**, không kéo về (xem mục cuối).
 
 ## Cây thư mục
 
-```
-c:\moMo
-├── CLAUDE.md                  chỉ mục cho AI agent
-├── HANDOFF.md                 ảnh chụp trạng thái hiện tại (ghi đè cuối mỗi phiên)
-├── README.md
-├── .gitignore
-├── docs/
-│   ├── README.md              chỉ mục tài liệu
-│   ├── proposal/              PDF gốc + proposal-summary.md
-│   ├── architecture/          project-structure.md (file này), overview.md
-│   ├── requirements/          requirements.md, open-questions.md
-│   ├── decisions/             ADR (README + template)
-│   ├── references/            links.md, aws-tooling.md
-│   ├── research/              ghi chú tra cứu internet
-│   ├── plan/                  kế hoạch 3 tuần, chia vai, kịch bản demo
-│   └── ai-log/                nhật ký thay đổi của AI (YYYY-MM.md)
-├── contracts/                 hợp đồng: blocks/*.schema.json (khối UI), tools/ (schema tool Gateway), rest/openapi.yaml, fixtures/
-├── libs/
-│   └── yofina_core/           gói Python dùng chung (blocks, money, clock, config, confirm, db, llm, pii)
-├── frontend/                  web app (F1–F7 giao diện, khối UI theo type); src/contracts/ là Zod sinh từ contracts/
-├── infra-cdk/                 AWS CDK (hạ tầng)
-├── agent/                     agent Strands: harness L0–L5
-├── gateway/
-│   ├── policies/              luật Cedar cho AgentCore Policy
-│   └── tools/                 Lambda tool sau AgentCore Gateway (MCP)
-│       ├── ledger/            ledger.*
-│       ├── forecast/          forecast.*
-│       ├── planner/           planner.*
-│       ├── knowledge/         knowledge.*
-│       ├── ingest/            ingest.*
-│       └── audit/             audit.*
-├── ml/                        mô hình dự báo, change point, outlier, tối ưu
-├── pipelines/
-│   ├── event/                 phân hũ tự động, cập nhật tức thời
-│   ├── nightly/               batch 02:00 (F1, F4, F7)
-│   └── weekly/                backtest, hiệu chỉnh, đánh giá, đồng bộ KB
-├── db/
-│   ├── schema/                schema Aurora PostgreSQL (tổng hợp, sẽ có sau)
-│   └── migrations/            0001_core.sql ...; chạy bằng Lambda migrator
-├── data/
-│   └── personas/              bộ sinh dữ liệu tổng hợp 3 persona
-├── knowledge-base/            biểu phí, kiến thức tài chính, luật suitability (RAG)
-├── evals/                     bộ câu chuẩn, evaluator tự viết
-├── spikes/                    bản thử đã chạy 2026-11-21 (không phải code sản phẩm); kết quả ở docs/research/spike-*.md
-├── scripts/                   script triển khai/tiện ích (gen_contracts.mjs sinh Zod từ contracts/)
-├── pyproject.toml, uv.lock    workspace uv (members: libs/*)
-├── package.json               chỉ công cụ hợp đồng (zod); không phải project frontend
-└── tests/
-    ├── unit/
-    └── integration/
-```
+Cây thư mục hiện hành nằm ở [README gốc](../../README.md#cây-thư-mục), chỉ giữ một bản để khỏi lệch. Ngoài cây đó:
+
+| Ở gốc repo | Là gì |
+|---|---|
+| `CLAUDE.md` | Chỉ mục cho AI agent |
+| `HANDOFF.md` | Ảnh chụp trạng thái hiện tại, ghi đè cuối mỗi phiên |
+| `pyproject.toml`, `uv.lock` | Workspace uv (thành viên: `libs/*`, `agent`, `ml`) |
+| `package.json` | Chỉ công cụ hợp đồng (zod); không phải project frontend |
+| `.github/` | CI GitHub Actions, chạy offline |
+
+`pipelines/event/` và `pipelines/nightly/` chỉ có README; mã của hai nhịp ở `pipelines/forecast/`. `pipelines/weekly/` trống (đã cắt, [ADR-0004](../decisions/0004-lech-so-voi-proposal.md)).
 
 ## FAST chỉ để tham khảo
 

@@ -154,7 +154,7 @@ Runtime đang chạy: **v39** (golden G3 35/38, G4 13/14, không ca nào lùi so
 - **26/11:** bộ hũ theo mục đích **đã làm một phần** (#39; trạng thái từng BR ở [02 B2a](02-business-rules.md#b2a-cơ-cấu-hũ-theo-mục-đích-và-giai-đoạn-sống-đề-xuất-2411)). Vẫn chưa có: chi phí trả sau minh bạch (BR-74 đến 76), hỗ trợ trước hạn (BR-77), FR14 (chưa làm, chưa có quyết định bỏ hẳn).
 - **26/11 (issue #39):** đã làm BR-67, BR-69 và một phần BR-63, 65, 66, 73, 78 (3 hũ mặc định, `purpose`, Quỹ dồn, đề xuất tỷ lệ theo kê khai, hũ Nghĩa vụ chung); hoãn BR-64, 68, 70, 71; phần còn lại của BR-63 (bắt buộc mục đích, chặn hũ đệm thứ hai) để sau hạn nộp. BR-72, 74 đến 77 và FR14 vẫn chưa có.
 - **Đề xuất:** không đưa vào demo, trừ **G1** (hiện chi phí trả sau quy ra năm trên thẻ kiểm tra trước khi chi, BR-75) vì làm nhanh được. Phần còn lại ghi là lộ trình sau cuộc thi.
-- **BA chốt trước:** G-01, C-12 (đã đưa vào [12 mục 2.1](12-tong-hop-va-viec-can-chot.md#21-gấp-technical-đang-chờ-chốt-trước-hạn-tính-năng-3011), hạn 30/11).
+- **BA chốt trước:** G-01, C-12 (đã đưa vào [12 mục 2.1](12-tong-hop-va-viec-can-chot.md#21-còn-mở-cập-nhật-0112), hạn 30/11).
 
 **T-08 [Trung bình, trước khi khóa slide] Số phân loại của ví 3 hũ** — BA ghi 26/11 từ [ghi chú đo ví ba hũ](../research/2026-11-26-do-vi-ba-hu.md) của Phúc.
 - **Số đo (tập kiểm 167 dòng):**
