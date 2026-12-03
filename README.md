@@ -4,7 +4,7 @@
 
 Đây là trợ lý tài chính **"Hũ nhìn trước"** của đội tại **MoMo Tech Contest 2026** (chủ đề Trợ lý AI · Trợ lý tài chính), dành cho người trẻ 18–30 tuổi nhận lương theo tháng và có dùng mua trước trả sau.
 
-[**Mở ứng dụng**](https://main.dcrwn4u7vqklo.amplifyapp.com) · [Dùng thử](#dùng-thử) · [Kiến trúc và công nghệ](#kiến-trúc-và-công-nghệ) · [Chạy cục bộ](#chạy-cục-bộ) · [Số đo](#số-đo-chính) · [Giới hạn](#giới-hạn-đã-biết) · [Khai báo theo thể lệ](#khai-báo-theo-thể-lệ)
+[**Mở ứng dụng**](https://main.dcrwn4u7vqklo.amplifyapp.com) · [**Mã nguồn trên GitHub**](https://github.com/thphuc06/HCPUS_MoMoMentum) · [Dùng thử](#dùng-thử) · [Kiến trúc và công nghệ](#kiến-trúc-và-công-nghệ) · [Chạy cục bộ](#chạy-cục-bộ) · [Số đo](#số-đo-chính) · [Giới hạn](#giới-hạn-đã-biết) · [Khai báo theo thể lệ](#khai-báo-theo-thể-lệ)
 
 ## Yofina qua ba màn hình
 
@@ -33,6 +33,7 @@
 | | |
 |---|---|
 | App (web, ưu tiên điện thoại) | https://main.dcrwn4u7vqklo.amplifyapp.com |
+| Mã nguồn (GitHub) | https://github.com/thphuc06/HCPUS_MoMoMentum |
 | Tài khoản | `giamkhao1`, `giamkhao2`, `giamkhao3`, cùng persona Minh. Email, mật khẩu và QR tự đăng nhập ở tờ hướng dẫn PDF nộp trong form, không có trong repo |
 | Hướng dẫn 8 bước | Mẫu [huong-dan-a4.html](docs/submission/huong-dan-a4.html), cách dựng PDF ở [docs/submission](docs/submission/README.md) |
 | Tệp mẫu | [Sao kê hai tuần (CSV)](https://main.dcrwn4u7vqklo.amplifyapp.com/samples/minh_sao_ke_2_tuan.csv), [ảnh chứng từ (PNG)](https://main.dcrwn4u7vqklo.amplifyapp.com/samples/minh_bien_lai_1.png) |
@@ -183,7 +184,7 @@ Khai theo thể lệ (Điều 12.5, 28.1). Phần không liệt kê ở đây đ
 
 | Tài sản | Có từ trước | Dùng thế nào |
 |---|---|---|
-| Một đề xuất kỹ thuật của thành viên đội, có trước cuộc thi | Có | Proposal Yofina dùng lại khoảng một nửa nền kỹ thuật của nó ở mức thiết kế: pipeline phân loại hũ 3 bước, lộ trình thích ứng, suitability và Cedar, audit trail với `trace_id`, số chỉ lấy từ SQL, cổng khởi đầu lạnh. Bảng giữ/đổi/bỏ ở mục 16 của [proposal-summary.md](docs/proposal/proposal-summary.md) |
+| Một đề xuất kỹ thuật của thành viên đội, có trước cuộc thi | Có | Đội tham khảo ở giai đoạn lên ý tưởng |
 | Proposal Yofina Foresight ([PDF](docs/proposal/Proposal-Yofina-Foresight.pdf), bản nháp 20/11/2026) | Viết trước commit đầu tiên | Spec của sản phẩm; tóm tắt ở [proposal-summary.md](docs/proposal/proposal-summary.md) |
 | Khung FAST (Fullstack AgentCore Solution Template), mẫu công khai của AWS | Có | Chỉ đọc để tham khảo, không chép mã ([project-structure.md](docs/architecture/project-structure.md)) |
 | [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), bộ icon công khai của AWS | Có | Vẽ sơ đồ kiến trúc (`docs/architecture/icons/`); icon Guardrails, Cedar và ML engine tự vẽ |
