@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="260" viewBox="0 0 1600 260" role="img" aria-labelledby="title desc">
+<title id="title">Bản đồ thao tác Yofina</title>
+<desc id="desc">Đăng nhập; tài khoản mới thiết lập ví trước. Cả hai vào Tổng quan. Thanh điều hướng có Tổng quan, Hũ, Hỏi Yofina, Nhìn trước và Hồ sơ.</desc>
+<rect width="1600" height="260" fill="#ffffff"/>
+<rect x="12" y="12" width="300" height="236" rx="14" fill="#eef5fd" stroke="#2f74b8" stroke-width="1.5"/>
+<text x="28" y="41" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2f74b8" text-anchor="start">Bắt đầu</text>
+<rect x="26" y="54" width="272" height="62" rx="10" fill="#ffffff" stroke="#cfd8e3" stroke-width="1.5"/>
+<rect x="38" y="66" width="38" height="38" rx="7" fill="#2f74b8" stroke="#2f74b8" stroke-width="0"/>
+<g transform="translate(45.22 73.22) scale(0.9817)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></g>
+<text x="86" y="92" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1f2d3d" text-anchor="start" data-box="26,54,272,62">Đăng nhập</text>
+<polyline points="70,116 70,146" fill="none" stroke="#2f74b8" stroke-width="2.4" stroke-linejoin="round"/><polygon points="70,146 75.3,135.2 64.7,135.2" fill="#2f74b8"/>
+<text x="84" y="137" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#2f74b8" text-anchor="start">Tài khoản mới</text>
+<rect x="26" y="146" width="272" height="90" rx="10" fill="#ffffff" stroke="#cfd8e3" stroke-width="1.5"/>
+<rect x="38" y="158" width="38" height="38" rx="7" fill="#2f74b8" stroke="#2f74b8" stroke-width="0"/>
+<g transform="translate(45.22 165.22) scale(0.9817)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 14h8"/></g>
+<text x="86" y="184" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1f2d3d" text-anchor="start" data-box="26,146,272,90">Thiết lập ví</text>
+<text x="40" y="222" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="26,146,272,90">Khai lương, xem cách chia hũ</text>
+<rect x="410" y="12" width="1178" height="236" rx="14" fill="#f4f0fe" stroke="#7652ba" stroke-width="1.5"/>
+<text x="426" y="41" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#7652ba" text-anchor="start">Thanh điều hướng</text>
+<text x="1572" y="40" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7652ba" text-anchor="end">Mở app vào Tổng quan, đổi mục ở thanh dưới</text>
+<rect x="424" y="54" width="222" height="182" rx="10" fill="#ffffff" stroke="#cfd8e3" stroke-width="1.5"/>
+<rect x="436" y="66" width="38" height="38" rx="7" fill="#7652ba" stroke="#7652ba" stroke-width="0"/>
+<g transform="translate(443.22 73.22) scale(0.9817)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+<text x="484" y="92" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1f2d3d" text-anchor="start" data-box="424,54,222,182">Tổng quan</text>
+<text x="438" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="424,54,222,182">Số dư, việc cần làm</text>
+<text x="438" y="155" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="424,54,222,182">Chuyển tiền và kiểm tra</text>
+<text x="438" y="180" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="424,54,222,182">Tiền vào, nạp tệp</text>
+<text x="438" y="205" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="424,54,222,182">Chuyển giữa các hũ</text>
+<rect x="656" y="54" width="222" height="182" rx="10" fill="#ffffff" stroke="#cfd8e3" stroke-width="1.5"/>
+<rect x="668" y="66" width="38" height="38" rx="7" fill="#7652ba" stroke="#7652ba" stroke-width="0"/>
+<g transform="translate(675.22 73.22) scale(0.9817)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="3.5" rx="1"/><path d="M7 8.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V18a3.5 3.5 0 0 1-3.5 3.5h-3A3.5 3.5 0 0 1 7 18z"/><path d="M7 13h10"/></g>
+<text x="716" y="92" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1f2d3d" text-anchor="start" data-box="656,54,222,182">Hũ</text>
+<text x="670" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="656,54,222,182">Số dư từng hũ</text>
+<text x="670" y="155" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="656,54,222,182">Dự báo 30 ngày</text>
+<text x="670" y="180" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="656,54,222,182">của mỗi hũ</text>
+<text x="670" y="205" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="656,54,222,182">Thêm hoặc sửa hũ</text>
+<rect x="888" y="54" width="222" height="182" rx="10" fill="#fff7fb" stroke="#d0166f" stroke-width="2.5"/>
+<rect x="900" y="66" width="38" height="38" rx="7" fill="#d0166f" stroke="#d0166f" stroke-width="0"/>
+<g transform="translate(907.22 73.22) scale(0.9817)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></g>
+<text x="948" y="92" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#d0166f" text-anchor="start" data-box="888,54,222,182">Hỏi Yofina</text>
+<text x="902" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="888,54,222,182">Hỏi &quot;nếu thì&quot;</text>
+<text x="902" y="155" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="888,54,222,182">Kiểm tra khoản chi</text>
+<text x="902" y="180" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="888,54,222,182">Lập lộ trình</text>
+<text x="902" y="205" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="888,54,222,182">Xem &quot;Vì sao&quot;</text>
+<rect x="1120" y="54" width="222" height="182" rx="10" fill="#ffffff" stroke="#cfd8e3" stroke-width="1.5"/>
+<rect x="1132" y="66" width="38" height="38" rx="7" fill="#7652ba" stroke="#7652ba" stroke-width="0"/>
+<g transform="translate(1139.22 73.22) scale(0.9817)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></g>
+<text x="1180" y="92" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1f2d3d" text-anchor="start" data-box="1120,54,222,182">Nhìn trước</text>
+<text x="1134" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1120,54,222,182">Điểm chống chịu</text>
+<text x="1134" y="155" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1120,54,222,182">Thử cú sốc tài chính</text>
+<text x="1134" y="180" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1120,54,222,182">Lộ trình thích ứng,</text>
+<text x="1134" y="205" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1120,54,222,182">So với bản cũ</text>
+<rect x="1352" y="54" width="222" height="182" rx="10" fill="#ffffff" stroke="#cfd8e3" stroke-width="1.5"/>
+<rect x="1364" y="66" width="38" height="38" rx="7" fill="#7652ba" stroke="#7652ba" stroke-width="0"/>
+<g transform="translate(1371.22 73.22) scale(0.9817)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="1412" y="92" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1f2d3d" text-anchor="start" data-box="1352,54,222,182">Hồ sơ</text>
+<text x="1366" y="130" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1352,54,222,182">Nhận xét hành vi</text>
+<text x="1366" y="155" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1352,54,222,182">Bộ nhớ của tôi</text>
+<text x="1366" y="180" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1352,54,222,182">Nạp dữ liệu</text>
+<text x="1366" y="205" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#5b6b7c" text-anchor="start" data-box="1352,54,222,182">Đặt lại dữ liệu demo</text>
+<polyline points="298,85 424,85" fill="none" stroke="#7652ba" stroke-width="2.4" stroke-linejoin="round"/><polygon points="424,85 413.2,79.7 413.2,90.3" fill="#7652ba"/>
+<text x="361" y="70" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#7652ba" text-anchor="middle">Đã có ví</text>
+<polyline points="298,191 424,191" fill="none" stroke="#7652ba" stroke-width="2.4" stroke-linejoin="round"/><polygon points="424,191 413.2,185.7 413.2,196.3" fill="#7652ba"/>
+<text x="361" y="176" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#7652ba" text-anchor="middle">Xong</text>
+</svg>

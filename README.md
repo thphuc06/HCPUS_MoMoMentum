@@ -4,7 +4,7 @@
 
 Đây là trợ lý tài chính **"Hũ nhìn trước"** của đội tại **MoMo Tech Contest 2026** (chủ đề Trợ lý AI · Trợ lý tài chính), dành cho người trẻ 18–30 tuổi nhận lương theo tháng và có dùng mua trước trả sau.
 
-[**Mở ứng dụng**](https://main.dcrwn4u7vqklo.amplifyapp.com) · [Dùng thử](#dùng-thử) · [Kiến trúc](#kiến-trúc) · [Chạy cục bộ](#chạy-cục-bộ) · [Số đo](#số-đo-chính) · [Giới hạn](#giới-hạn-đã-biết) · [Khai báo theo thể lệ](#khai-báo-theo-thể-lệ)
+[**Mở ứng dụng**](https://main.dcrwn4u7vqklo.amplifyapp.com) · [Dùng thử](#dùng-thử) · [Kiến trúc và công nghệ](#kiến-trúc-và-công-nghệ) · [Chạy cục bộ](#chạy-cục-bộ) · [Số đo](#số-đo-chính) · [Giới hạn](#giới-hạn-đã-biết) · [Khai báo theo thể lệ](#khai-báo-theo-thể-lệ)
 
 ## Yofina qua ba màn hình
 
@@ -31,18 +31,7 @@
 
 ### Bản đồ thao tác
 
-```mermaid
-flowchart TD
-    accTitle: Bản đồ thao tác Yofina
-    accDescr: Từ đăng nhập, tài khoản mới khai lương và thiết lập hũ. Tài khoản đã thiết lập hoặc demo vào Tổng quan. Thanh điều hướng có Tổng quan, Hũ, Hỏi Yofina, Nhìn trước và Hồ sơ.
-    LOGIN([Đăng nhập]) --> ACCOUNT{Ví mới?}
-    ACCOUNT -- "Tài khoản mới" --> SETUP["Khai lương và ngày nhận<br/>Xem cách chia hũ"]
-    ACCOUNT -- "Ví đã thiết lập hoặc demo" --> HOME["Mở Tổng quan"]
-    SETUP --> HOME
-    HOME --> NAV["Chọn mục ở thanh dưới"]
-    NAV --> WALLET["Tổng quan · Chuyển tiền, nạp tệp<br/>Hũ · Xem số dư từng hũ<br/>Hồ sơ · Bộ nhớ, đặt lại demo"]
-    NAV --> PLAN["Hỏi Yofina · Mô phỏng khoản chi<br/>Nhìn trước · Dự báo, cú sốc, lộ trình"]
-```
+[![Bản đồ thao tác: đăng nhập, tài khoản mới thiết lập ví, rồi vào Tổng quan; thanh điều hướng có Tổng quan, Hũ, Hỏi Yofina, Nhìn trước và Hồ sơ](docs/architecture/yofina-user-map.png)](docs/architecture/yofina-user-map.svg)
 
 Ba lối vào nằm ngoài tờ hướng dẫn:
 
@@ -70,7 +59,7 @@ Ba nguyên tắc chạy xuyên suốt:
 2. **Không đổi số dư khi chưa có xác nhận.** Mỗi lần ghi cần người dùng bấm xác nhận, bằng token dùng một lần do server cấp ([ADR-0002](docs/decisions/0002-xac-nhan-truoc-khi-ghi.md)).
 3. **Câu trả lời truy được nguồn.** Bảng "Vì sao" hiện dữ liệu đã dùng, luật đã kiểm, độ tin cậy, thời gian từng bước và mã trace. Màn trace từng bước chỉ mở cho tài khoản vận hành.
 
-## Kiến trúc
+## Kiến trúc và công nghệ
 
 [![Sơ đồ kiến trúc AWS của Yofina Foresight](docs/architecture/yofina-aws-architecture.png)](docs/architecture/yofina-aws-architecture.svg)
 
@@ -173,6 +162,8 @@ Các giới hạn ảnh hưởng nhiều nhất; danh sách đủ ở [so-do-va-
 
 ## Khai báo theo thể lệ
 
+Đề yêu cầu README khai: [cách chạy](#chạy-cục-bộ) ([deploy lại](#deploy-lại)), [công nghệ sử dụng](#kiến-trúc-và-công-nghệ), [tài sản có sẵn](#tài-sản-có-sẵn), [thư viện mã nguồn mở](#thư-viện-mã-nguồn-mở), [công cụ AI đã dùng](#công-cụ-ai-đã-dùng). Mục này có thêm [nguồn dữ liệu](#nguồn-dữ-liệu).
+
 ### Tài sản có sẵn
 
 Khai theo thể lệ (Điều 12.5, 28.1). Phần không liệt kê ở đây được làm trong thời gian cuộc thi; commit đầu tiên của repo lúc 10:15 ngày 21/11/2026.
@@ -182,6 +173,7 @@ Khai theo thể lệ (Điều 12.5, 28.1). Phần không liệt kê ở đây đ
 | Một đề xuất kỹ thuật của thành viên đội, có trước cuộc thi | Có | Proposal Yofina dùng lại khoảng một nửa nền kỹ thuật của nó ở mức thiết kế: pipeline phân loại hũ 3 bước, lộ trình thích ứng, suitability và Cedar, audit trail với `trace_id`, số chỉ lấy từ SQL, cổng khởi đầu lạnh. Bảng giữ/đổi/bỏ ở mục 16 của [proposal-summary.md](docs/proposal/proposal-summary.md) |
 | Proposal Yofina Foresight ([PDF](docs/proposal/Proposal-Yofina-Foresight.pdf), bản nháp 20/11/2026) | Viết trước commit đầu tiên | Spec của sản phẩm; tóm tắt ở [proposal-summary.md](docs/proposal/proposal-summary.md) |
 | Khung FAST (Fullstack AgentCore Solution Template), mẫu công khai của AWS | Có | Chỉ đọc để tham khảo, không chép mã ([project-structure.md](docs/architecture/project-structure.md)) |
+| [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), bộ icon công khai của AWS | Có | Vẽ sơ đồ kiến trúc (`docs/architecture/icons/`); icon Guardrails, Cedar và ML engine tự vẽ |
 
 ### Công cụ AI đã dùng
 
@@ -227,13 +219,13 @@ Phiên bản đọc từ `uv.lock`, `frontend/package.json`, `infra-cdk/package.
 | ML, dự báo | `numpy` 2.5.5, `scipy` 1.18.1, `ruptures` 1.1.10 |
 | Lambda | `pyyaml` 6.0.4, `boto3`/`botocore` 1.44.9 (ghim trong zip ledger) |
 | Test, công cụ Python | `pytest` 9.2.0, `ruff` 0.17.6, `jsonschema` 4.26.0, `openapi-spec-validator` 0.9.0, `httpx` 0.28.1, `pycognito` 2024.5.1, `awscrt` |
-| Frontend | `react` 19.3.1, `react-dom`, `react-router` 8.5.2, `@ag-ui/client` 1.0.5, `zod` 4.6.7, `recharts` 3.11.0, `tailwindcss` 4.3.5, `shadcn` 4.23.0, `@base-ui/react` 1.9.0, `lucide-react`, `amazon-cognito-identity-js` 6.3.22, `@fontsource-variable/plus-jakarta-sans` |
-| Frontend (dev) | `vite` 8.3.8, `typescript` 7.0.2, `vitest` 5.1.1, `@testing-library/react`, `jsdom`, `oxlint` |
+| Frontend | `react` 19.3.1, `react-dom`, `react-router` 8.5.2, `@ag-ui/client` 1.0.5, `zod` 4.6.7, `recharts` 3.11.0, `tailwindcss` 4.3.5, `shadcn` 4.23.0, `@base-ui/react` 1.9.0, `class-variance-authority` 0.7.1, `cn` 0.5.2, `tw-animate-css` 1.4.0, `lucide-react` 1.77.0, `amazon-cognito-identity-js` 6.3.22, `@fontsource-variable/plus-jakarta-sans` |
+| Frontend (dev) | `vite` 8.3.8, `typescript` 7.0.2, `vitest` 5.1.1, `@vitejs/plugin-react`, `@tailwindcss/vite`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`, `oxlint`, `yaml` |
 | Hạ tầng | `aws-cdk-lib` 2.278.0, `constructs` 10.8.1, `aws-cdk` 2.1149.0, `typescript` 5.9.3, `tsx` |
-| Video giới thiệu (không deploy) | `remotion` 4.0.545, `@remotion/transitions`, `@remotion/google-fonts`, `qrcode`; trộn âm `numpy` |
+| Video giới thiệu (không deploy) | `remotion` 4.0.545, `@remotion/cli`, `@remotion/transitions`, `@remotion/google-fonts`, `qrcode`, `eslint`, `prettier`; trộn âm `numpy` |
 | Chỉ dùng để so sánh trên máy dev (không deploy) | `statsforecast` (backtest), `pgserver` và `psycopg` (test SQL cục bộ), `pillow` (sinh ảnh mẫu) |
 
-Danh sách đầy đủ kèm phụ thuộc gián tiếp: `uv.lock`, `frontend/package-lock.json`, `infra-cdk/package-lock.json`.
+Danh sách đầy đủ kèm phụ thuộc gián tiếp: `uv.lock`, `frontend/package-lock.json`, `infra-cdk/package-lock.json`, `video/package-lock.json`, `package-lock.json` (zod cho hợp đồng).
 
 ## Cây thư mục
 
