@@ -13,7 +13,7 @@ Nguồn: proposal §4, §5. Bảng đầy đủ tiêu chí chấp nhận của F
 | FR3 | Dự báo theo hũ (P10/P50/P90, 30 ngày) | F1 | MVP | Làm (phase 2); % hụt chỉ hiện khi đủ lịch sử (47 ngày hũ dày, 120 ngày hũ thưa, #9; đo trên hũ riêng theo loại chi); CQR hiệu chỉnh dải hũ dày, PAV hiệu chỉnh % hụt của hũ thưa (#25). Hũ gộp Chi hằng ngày của ví 3 hũ phủ thừa (0,865) |
 | FR4 | Quản lý nghĩa vụ | nền, F1, F3 | MVP | Làm (phase 2). 26/11: hũ Nghĩa vụ chung cho tiền nhà, hóa đơn, vay, Trả sau; hũ trả theo một quy tắc chung (C-07); hũ Nghĩa vụ liệt kê khoản đến hạn trước kỳ lương |
 | FR5 | What-if hội thoại (≥ 6 loại kịch bản) | F2 | MVP | Làm (phase 3), đủ 6 loại; độ trễ chưa đạt NFR-03 |
-| FR6 | Kiểm tra trước khi quẹt | F3 | MVP | Một phần: chạy (phase 3), nhưng dải "sát" gần như không xảy ra vì hai ngưỡng bằng 0 (chờ C-02) |
+| FR6 | Kiểm tra trước khi quẹt | F3 | MVP | Dải Sát (C-02), phí trả chậm và chi phí quy năm đã lên v40. Thẻ kiểm tra và what-if còn lệch trạng thái với cùng khoản chi. [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) |
 | FR7 | Điểm chống chịu (0–100, 4 thành phần, 3 cú sốc) | F4 | MVP | Làm (phase 4) |
 | FR8 | Lộ trình thích ứng | F5 | MVP | Làm (phase 4); sinh lại do hành vi chạy thật từ tệp sao kê cảnh 4 (#22) |
 | FR9 | Nạp dữ liệu ngoài ví (ảnh chụp + CSV; PDF là mở rộng) | F6 | MVP một phần | Một phần như kế hoạch: CSV và ảnh (phase 5); PDF chưa làm; OCR ảnh thật 9/11 (Runtime v25) |

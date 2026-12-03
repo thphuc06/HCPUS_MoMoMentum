@@ -1,6 +1,6 @@
 # agent/
 
-Agent Strands chạy trên AgentCore Runtime (giao thức AG-UI qua SSE). Phase 1 (luồng D) đã cài: router, đường nhanh một tool, khối UI, xác nhận chuyển hũ bằng khối `confirm`, đường suy giảm, đóng zip ARM64. Phase 2 (luồng C) thêm ý định `forecast_lookup` (hỏi dự báo một hũ) với tool `forecast___get_forecast` và khối `forecast_timeline`. Harness đầy đủ L0–L5 (Orchestrator, specialist, Verifier, Composer) là việc của phase 3.
+Agent Strands chạy trên AgentCore Runtime (giao thức AG-UI qua SSE). Đã có: router ý định, tra cứu, kiểm tra trước khi chi và what-if (`whatif.py`), lộ trình (`roadmap_agent.py`), bộ kiểm (`verifier.py`), Guardrails, bộ nhớ, xác nhận trước khi ghi và đường suy giảm khi model lỗi. Các mục dưới ghi theo từng phase; phần ghi "phase 1", "phase 2" là lịch sử.
 
 - Proposal: §9, §10.1–§10.6, §12. Tool agent gọi nằm ở [../gateway/tools/](../gateway/tools/README.md); agent không chứa logic số.
 - Mẫu và bẫy đã chạy thật: [spike Strands](../docs/research/spike-strands-agui-local.md), [spike Runtime](../docs/research/spike-agentcore-runtime-cors.md). Quyết định xác nhận: [ADR-0002](../docs/decisions/0002-xac-nhan-truoc-khi-ghi.md).

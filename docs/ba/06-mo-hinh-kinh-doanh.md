@@ -21,7 +21,7 @@
 
 **Lộ trình đề xuất:**
 1. **Cuộc thi:** trình bày Yofina như một **tính năng trong MoMo**.
-2. **Pilot:** 4–8 tuần với một đối tác, có nhóm đối chứng ([mục 4.4](#44-cách-đo-thật-pilot-có-nhóm-đối-chứng)).
+2. **Pilot:** 8 tuần với một đối tác, có nhóm đối chứng ([mục 4.4](#44-cách-đo-thật-pilot-có-nhóm-đối-chứng)).
 3. **Mở rộng:** bán white-label cho ngân hàng số và công ty tài chính có sản phẩm trả sau.
 
 ## 3. Giá trị tạo ra và bên hưởng lợi
@@ -95,6 +95,8 @@ Cách đọc ví dụ này:
 ## 3b. Tính lại kinh tế đơn vị (bản sơ bộ 25/11)
 
 > Làm cho [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33). **Chi phí mỗi lượt** lấy từ số đo của kiểm toán ([độ trễ, chi phí, quota](../research/2026-11-25-audit-agent-aws-latency.md) mục 4). **Số lượt dùng mỗi tháng là giả định**, cần thay bằng số đo trên bản đang chạy (đợt 1, 2 đã deploy đêm 25/11). Tỷ giá 26.300 ₫/USD (tỷ giá trace đang dùng).
+>
+> **02/12:** con số gói Cơ bản 105 ₫ (4 bản tóm tắt mỗi tháng) ở mục này và mục 3c **đã được thay** bằng [mục 3d](#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112). Bản đang chạy tóm tắt thói quen mỗi đêm. [Cách tính](../research/2026-12-02-chi-phi-goi-co-ban.md)
 
 ### Chi phí AI mỗi lượt (đã đo)
 
@@ -178,7 +180,7 @@ Cách đọc ví dụ này:
 
 ### Đề xuất lộ trình
 
-1. **Pilot 3 tháng: M2.** Đối tác không mất gì nếu không có kết quả; đồng thời đo được số thật cho K4, K9. Yofina chịu lỗ chi phí AI trong pilot (khoảng 131 triệu ₫/tháng ở quy mô 300.000 người; pilot thật nhỏ hơn nhiều).
+1. **Pilot 8 tuần: M2.** Đối tác không mất gì nếu không có kết quả; đồng thời đo được số thật cho K4, K9. Yofina chịu lỗ chi phí AI trong pilot (khoảng 131 triệu ₫/tháng ở quy mô 300.000 người; pilot thật nhỏ hơn nhiều).
 2. **Năm đầu: M7.** Ví trả phí nền thấp (500 ₫), bên cho vay trả theo tài khoản trả sau (1.000 ₫), gói nâng cao tính theo chi phí cộng biên. Đạt K7 khi Analyst dùng model rẻ hơn.
 3. **Khi MoMo muốn sở hữu: M4.** Chuyển sang bản quyền năm, MoMo tự chạy với model của MoMo.
 
@@ -202,13 +204,61 @@ Nhóm chọn đi theo ba giai đoạn ở trên. Lý do: có nguồn thu từ g�
 
 ## 3d. Giá kết hợp: phí nền có sàn + phần theo kết quả (01/12)
 
-> **Bản nháp cho [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), chủ dự án chọn 01/12:** kết hợp phí cố định và phần theo kết quả để **không lỗ phí nền tảng ở giai đoạn nào**. Mục này giữ lộ trình M2 → M7 → M4 (I-01), chỉ thêm **sàn giá** vào từng giai đoạn. Trang tích hợp ở [17](17-yofina-trong-momo.md).
+> **Bản nháp cho [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), chủ dự án chọn 01/12:** kết hợp phí cố định và phần theo kết quả. Sàn giá nhằm trang trải chi phí ước tính của gói Cơ bản ở từng giai đoạn M2 → M7 → M4 (I-01). Pilot sẽ đo lại chi phí theo người dùng. [Phương án tích hợp](17-yofina-trong-momo.md)
+
+### Tính lại 02/12 từ log thật ([#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)): phí nền 600 ₫
+
+Bảng dưới là **kịch bản cơ sở khi tích hợp**: tóm tắt thói quen mỗi tuần và loại giao dịch do ví cung cấp. Đơn giá mỗi lời gọi lấy từ log thật. **Bản đang chạy tốn khoảng 1.540 ₫** vì tóm tắt mỗi đêm (khoảng 1.300 ₫). Chuyển sang mỗi tuần là việc sau cuộc thi, chưa có trong code. Tỷ lệ phải hỏi người dùng (17,4%) không phải tỷ lệ gọi model. AgentCore Runtime phần chat tính vào gói Thông minh. [Cách tính, nguồn và độ chắc](../research/2026-12-02-chi-phi-goi-co-ban.md)
+
+| Khoản gói Cơ bản mỗi người/tháng | Cách tính | Số |
+|---|---|---|
+| Tóm tắt thói quen mỗi tuần | 4,33 lần × khoảng 43 ₫ (1.949 token vào, 257 ra) | **khoảng 188 ₫** |
+| Bước model khi phân hũ | 97 khoản chi/tháng (ví demo `minh`) × 8,5% không có hũ sẵn × 80% cần model ≈ 6,6 lời gọi × khoảng 20 ₫ (1.414 token vào, 54 ra) | **khoảng 131 ₫** [tỷ lệ 8,5% từ ví tổng hợp] |
+| Embedding | Ước tính cận trên: mọi giao dịch đều gọi, khoảng 40 token, 0,10 USD/1M token | khoảng 9 ₫ [giả định] |
+| **Chi phí AI theo kịch bản** | Tổng ba dòng trên | **khoảng 330 ₫** |
+| Hạ tầng | Như dưới (Aurora; không có AgentCore vì gói Cơ bản không chat) | khoảng 100 ₫ [giả định] |
+| **Tổng chi phí** | | **khoảng 430 ₫** |
+| **Sàn giá (biên 30%)** | 428 ÷ 0,7 | **khoảng 610 ₫** |
+
+| Kịch bản | Tổng chi phí | So với phí nền 600 ₫ |
+|---|---|---|
+| **Cơ sở khi tích hợp** (bảng trên) | khoảng 430 ₫ | Biên khoảng 28% |
+| 17% giao dịch gọi model nhỏ | khoảng 620 ₫ | Lỗ nhẹ |
+| 71% giao dịch gọi model nhỏ (bộ kiểm nhiều ca khó) | khoảng 1.660 ₫ | Lỗ |
+| Bản đang chạy (tóm tắt mỗi đêm) | khoảng 1.540 ₫ | Lỗ |
+
+**Điểm hòa vốn** ở phí nền 600 ₫: khoảng **16% giao dịch gọi model nhỏ**, với tóm tắt mỗi tuần.
+
+**Quyết định cho tài liệu 03/12 ([#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33)).** Giữ **600 ₫/người hoạt động/tháng** làm phí nền đề xuất cho pilot và giả định cho năm đầu. Với giá vốn AI và hạ tầng khoảng **430 ₫** khi tích hợp, biên ước tính **khoảng 28%**. Để đạt biên 30% ở mức thu 600 ₫, chi phí mỗi người cần xuống **420 ₫**. Với cấu hình đang chạy khoảng **1.540 ₫**, riêng phí nền 600 ₫ thiếu khoảng **940 ₫/người/tháng**. Pilot [#83](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/83) đo lại giá vốn và doanh thu trước khi chốt giá thương mại.
+
+**Gói Thông minh, dự phóng theo hạn mức.** 8 what-if × 1.500 ₫ + 20 tra cứu × 79 ₫ + 10 phiên Runtime × 79 ₫ + 2 ảnh × 263 ₫, cộng khoảng 430 ₫ của gói Cơ bản khi tích hợp, cho tổng giá vốn AI và hạ tầng **khoảng 15.300 ₫/người/tháng**. Mô hình năm đầu dùng **19.000 ₫/người/tháng là doanh thu bán buôn bổ sung dự kiến Yofina thực nhận** từ gói Thông minh. So giá vốn toàn gói với riêng khoản thu này cho biên ước tính **khoảng 19%**. Biên 30% với cùng mức dùng cần thu khoảng **21.900 ₫** hoặc giảm giá vốn xuống **13.300 ₫**. Nếu 19.000 ₫ là giá bán lẻ, tính lại biên theo phần Yofina thực nhận.
+
+**Năm đầu (300.000 người, 9.000 gói Thông minh), theo số mới:**
+
+| | Đủ ba bên | Bên cho vay không ký |
+|---|---|---|
+| Ví: 600 ₫ × 300.000 | 180 triệu ₫ | 180 triệu ₫ |
+| Bên cho vay: 1.000 ₫ × 300.000 | 300 triệu ₫ | 0 |
+| Gói Thông minh: 19.000 ₫ × 9.000 | 171 triệu ₫ | 171 triệu ₫ |
+| R2, R6 | 25 triệu ₫ | 25 triệu ₫ |
+| **Doanh thu** | **676 triệu ₫** | **376 triệu ₫** |
+| Chi phí AI: 330 ₫ × 300.000 + (15.200 − 330) ₫ × 9.000 | khoảng 232 triệu ₫ | khoảng 232 triệu ₫ |
+| Hạ tầng [giả định] | 30 triệu ₫ | 30 triệu ₫ |
+| **Lãi gộp** | **khoảng 414 triệu ₫ (61%)** | **khoảng 114 triệu ₫ (30%)** |
+
+- **Pilot 20.000 người:** thu cố định 12 triệu ₫/tháng, chi phí khoảng 8,6 triệu ₫.
+- **Điều kiện của bảng trên:** tóm tắt thói quen mỗi tuần. Nếu giữ mỗi đêm, chi phí AI tăng khoảng 335 triệu ₫/tháng: lãi gộp còn khoảng 79 triệu ₫ khi đủ ba bên, và lỗ khoảng 221 triệu ₫ khi bên cho vay không ký.
+- **Chi phí AI trên doanh thu khoảng 34%**, vượt K7 (≤ 15%) khi lấy cận trên và chưa tối ưu. Cách hạ: khi tích hợp, dùng danh mục giao dịch của MoMo làm tín hiệu để ít giao dịch phải tới model; tối ưu what-if (#23, #24) hoặc đổi Analyst sang model rẻ hơn (mục 3b).
+- **Số thật để đối chiếu:** AWS tháng 11 khoảng **62 USD** cho cả dự án, gồm phát triển và eval, khoảng 1.576 lượt chat thật.
+- **Cần đo trong pilot:** số giao dịch mỗi người, tỷ lệ giao dịch gọi model nhỏ và embedding, số token mỗi lời gọi. Dùng các số đó để kiểm lại phí nền và biên lợi nhuận.
+
+> Các bảng "Sàn giá", "Giá theo giai đoạn" và ví dụ năm đầu ngay dưới là **bản 01/12**, giữ để so; số mới ở trên.
 
 ### Nguyên tắc
 
-1. **Phần cố định (phí nền) luôn ≥ sàn**, tức tự bù đủ chi phí AI và hạ tầng của gói Cơ bản cho mọi người dùng hoạt động. Bên cho vay không trả đồng nào thì Yofina vẫn không lỗ.
-2. **Phần theo kết quả hoặc theo mức dùng là phần lời**: chia lợi ích với bên cho vay (pilot), phí theo tài khoản trả sau (năm đầu).
-3. **Gói nâng cao tự bù chi phí của nó**: bán buôn theo chi phí cộng biên, có hạn mức lượt; hết lượt thì quay về thẻ số liệu tất định (đã có, NFR-35) hoặc tính R2. Không dòng thu nào phải gánh lỗ cho dòng khác.
+1. **Phí nền đặt theo sàn chi phí ước tính** của gói Cơ bản. So doanh thu với chi phí thực mỗi người trong pilot.
+2. **Phần theo kết quả hoặc mức dùng bổ sung doanh thu** qua chia lợi ích với bên cho vay trong pilot và phí theo tài khoản trả sau ở năm đầu.
+3. **Định giá gói nâng cao theo chi phí cộng biên** và hạn mức lượt. Khi hết hạn mức, dùng thẻ số liệu tất định (NFR-35) hoặc tính R2.
 
 ### Sàn giá
 
@@ -227,7 +277,7 @@ Công thức ([mục 5.3](#53-cách-tính-giá)): **sàn = (chi phí AI + chi ph
 
 | Giai đoạn | Phần cố định (sàn) | Phần theo kết quả, theo mức dùng | Trường hợp xấu nhất |
 |---|---|---|---|
-| **Pilot 3 tháng (M2 + sàn)** | Đối tác trả **300 ₫/người hoạt động**; R5 phí triển khai thu đủ chi phí | **30% phần tổn thất trễ hạn giảm được**, đo so với nhóm đối chứng; chỉ tính khi tổng phí của người dùng không tăng (K4-R) | Không đo được kết quả: thu 300 ₫ ≥ chi phí 205 ₫, **không lỗ** |
+| **Pilot 8 tuần (M2 + sàn)** | Đối tác trả **300 ₫/người hoạt động**; R5 phí triển khai thu đủ chi phí | **30% phần tổn thất trễ hạn giảm được**, đo so với nhóm đối chứng; chỉ tính khi tổng phí của người dùng không tăng (K4-R) | Không đo được kết quả: thu 300 ₫ ≥ chi phí 205 ₫, **không lỗ** |
 | **Năm đầu (M7)** | Ví trả **500 ₫/người hoạt động** | Bên cho vay **1.000 ₫/tài khoản trả sau**; gói Thông minh **19.000 ₫** bán buôn; R2 khi vượt hạn mức (chi phí × 1,3, ví dụ what-if ≈ 2.050 ₫/lượt); R6 gói giám sát | Bên cho vay không ký: vẫn lãi (bảng dưới) |
 | **MoMo sở hữu (M4)** | **Bản quyền năm** (giả định khoảng 6 tỷ ₫) + phí bảo trì ≥ chi phí đội bảo trì | Có thể thêm phần thưởng theo K4 nếu MoMo muốn | MoMo chịu chi phí AI và hạ tầng; Yofina không còn chi phí theo người dùng |
 
@@ -246,9 +296,9 @@ Công thức ([mục 5.3](#53-cách-tính-giá)): **sàn = (chi phí AI + chi ph
 | Chi phí hạ tầng [giả định] | 30 triệu ₫ | 30 triệu ₫ |
 | **Lãi gộp** | **485 triệu ₫ (75%)** | **185 triệu ₫ (53%)** |
 
-**Câu cho slide:** *"Mỗi đồng phí nền đã bù đủ chi phí AI và hạ tầng; phần theo kết quả là phần lời. Đối tác chưa thấy kết quả thì chỉ trả sàn, Yofina không lỗ và đối tác không trả cho thứ chưa chứng minh."*
+**Câu cho slide (chốt 03/12).** “Phí nền đề xuất cho pilot là **600 ₫/người hoạt động/tháng**. Với tóm tắt thói quen hằng tuần và danh mục giao dịch do ví cung cấp, giá vốn AI và hạ tầng ước tính **430 ₫**, cho biên khoảng **28%**. Bản demo đang chạy ước tính **1.540 ₫**. Pilot sẽ đo giá vốn thực và doanh thu Yofina thực nhận.”
 
-**Còn phải đo:** chi phí hạ tầng thật mỗi người (pilot); chi phí AI theo ý định trên bản cuối (v39 hoặc v40); giá bản quyền M4 là giả định để so sánh, không phải báo giá.
+**Đo trong pilot [#83](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/83).** Ghi chi phí AI theo ý định, mức sử dụng thực, chi phí hạ tầng và phục vụ trực tiếp mỗi người, doanh thu Yofina thực nhận và lợi ích của đối tác. Đối chiếu K6, K7 trước khi chốt giá thương mại. Giá bản quyền M4 tiếp tục là giả định.
 
 ## 4. Chỉ số đo lường
 
@@ -433,7 +483,7 @@ Gói được chia theo **loại chi phí** của từng tính năng trong kiế
 
 Nguyên tắc chia gói:
 - **An toàn không bán thêm tiền.** Xác nhận trước khi ghi, luật phù hợp, cảnh báo phí và nhãn AI có ở mọi gói. Nếu gói thấp thiếu những thứ này, người dùng gói thấp sẽ chịu rủi ro, và đó là rủi ro uy tín cho cả đối tác.
-- **Gói Cơ bản phải đủ để thấy giá trị.** Gói này chạy gần như không tốn tiền LLM, nên có thể phát cho toàn bộ người dùng ví để tạo phễu.
+- **Gói Cơ bản phải đủ để thấy giá trị.** Thẻ số liệu dùng engine tính sẵn. Giá vốn gói còn phụ thuộc tần suất tóm tắt thói quen, tỷ lệ giao dịch gọi model và hạ tầng phân bổ theo người dùng (mục 3d).
 - **Gói cao bán theo mức dùng AI**, có hạn mức lượt mỗi tháng. Hết hạn mức thì quay về thẻ số liệu tất định, vì cơ chế này đã có (trần lượt gọi trong `yofina_core.llm`, NFR-35).
 
 ### 5.3 Cách tính giá

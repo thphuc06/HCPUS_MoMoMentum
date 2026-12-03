@@ -245,7 +245,7 @@ Mọi ví đều nhắc hạn trả sau: MoMo trước 5 ngày, ShopeePay có t�
 
 ### 4.6 AI có quyền làm việc liên quan tới tiền: cần bước duyệt rõ ràng
 
-Chatbot của MoMo **ghi chép và thanh toán hóa đơn qua chat**. Trang chính thức không mô tả bước xác nhận cho các thao tác này. Có thể trong app có, cần mở app kiểm tra. Yofina có thể nói rõ và chứng minh được cơ chế của mình: AI chỉ đề xuất; người dùng bấm xác nhận; server cấp token dùng một lần; 13 ca tấn công đã bị chặn ([07 mục 6](07-dac-ta-luong-hoat-dong.md#6-cơ-chế-vận-hành-có-phải-human-in-the-loop-không)).
+Chatbot của MoMo **ghi chép và thanh toán hóa đơn qua chat**. Trang chính thức không mô tả bước xác nhận cho các thao tác này. Có thể trong app có, cần mở app kiểm tra. Yofina có thể nói rõ và chứng minh được cơ chế của mình: AI chỉ đề xuất; người dùng bấm xác nhận; server cấp token dùng một lần; 11 ca tấn công đã bị chặn ([07 mục 6](07-dac-ta-luong-hoat-dong.md#6-cơ-chế-vận-hành-có-phải-human-in-the-loop-không)).
 
 ## 5. Hàm ý cho định vị
 

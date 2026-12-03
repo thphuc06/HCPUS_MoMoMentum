@@ -35,7 +35,7 @@ Bảng trên **không phải lãi suất theo nghĩa pháp lý**; nó chỉ cho 
 
 ### 2.2 Phí cộng dồn khi có nhiều tài khoản trả sau
 
-37,5% người dùng trả sau có từ 3 tài khoản ([01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)). Nếu cả ba đều tính phí cố định khoảng 20.000–33.000 ₫ mỗi kỳ có giao dịch, người đó trả **khoảng 0,7–1,2 triệu ₫ mỗi năm** chỉ để giữ ba hạn mức, chưa tính trễ hạn.
+37,5% trong mẫu 275 Gen Z dùng BNPL từng có ít nhất 3 khoản đồng thời ([01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)). Giả sử ba khoản ở ba nhà cung cấp khác nhau và đều tính phí cố định khoảng 20.000–33.000 ₫ mỗi kỳ có giao dịch, người đó trả **khoảng 0,7–1,2 triệu ₫ mỗi năm** chỉ để giữ ba hạn mức, chưa tính trễ hạn.
 
 ### 2.3 Phí trễ hạn tăng theo số ngày trễ
 
@@ -102,33 +102,31 @@ Ba tham số `p_mất`, `c_thu_hồi` và tỷ lệ người chọn G3 là thứ
 
 Không có số của đối tác thì **không đưa ra một con số dự báo**, mà làm ba việc:
 
-**1. Thay bằng số công khai gần nhất (proxy), ghi rõ là proxy.**
+**1. Dùng số công khai để mô tả bối cảnh và ghi rõ mẫu số.**
 
 | Tham số cần | Proxy công khai | Nguồn |
 |---|---|---|
-| `p_mất` (ca trễ hạn mất gốc) | Tỷ lệ nợ xấu của các công ty tài chính tiêu dùng: **11,2% (2023) → 7,2% (2025)** | FiinGroup, qua [CafeF 05/10/2026](https://cafef.vn/ty-le-no-xau-cac-cong-ty-tai-chinh-giam-manh-188261005110119868.chn) và [VnBusiness 24/08/2026](https://vnbusiness.vn/loi-nhuan-nganh-tai-chinh-tieu-dung-tang-toc.html) |
-| `p_mất`, cận dưới từ khu vực | Nợ xấu trả sau ở Indonesia: ngân hàng **2,36%** (06/2026), công ty tài chính **3,09–3,12%** (06–09/2026) | OJK, qua Kontan, Bisnis.com ([01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511)) |
+| Bối cảnh chất lượng dư nợ | Tỷ lệ nợ xấu của các công ty tài chính tiêu dùng: **11,2% (2023) → 7,2% (2025)** | FiinGroup, qua [CafeF 05/10/2026](https://cafef.vn/ty-le-no-xau-cac-cong-ty-tai-chinh-giam-manh-188261005110119868.chn) và [VnBusiness 24/08/2026](https://vnbusiness.vn/loi-nhuan-nganh-tai-chinh-tieu-dung-tang-toc.html) |
+| Bối cảnh khu vực | Nợ xấu trả sau ở Indonesia: ngân hàng **2,36%** (06/2026), công ty tài chính **3,09–3,12%** (06–09/2026) | OJK, qua Kontan, Bisnis.com ([01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511)) |
 | Chi phí mỗi đồng trễ (tổn thất và thu hồi), dùng ở K9 | Chi phí tín dụng của ngành tài chính tiêu dùng: **14,5% → 11,5%** (năm chưa nêu rõ) | FiinGroup, qua VnBusiness như trên |
 | Mức độ "nặng" của chi phí rủi ro | FE Credit trích dự phòng 6.158 tỷ ₫ ở nửa đầu 2026, gần 98% lợi nhuận trước dự phòng | VnBusiness như trên |
 | `c_thu_hồi` (chi phí nhắc, thu hồi mỗi ca) | Không có số công khai. Ước theo lương CSKH 8–12 triệu ₫/tháng ([CareerLink 2026](https://www.careerlink.vn/cam-nang-viec-lam/tu-van-nghe-nghiep/bo-phan-cham-soc-khach-hang)) | Giả định |
 
-**Kết hợp hai nguồn:** điểm hòa vốn khoảng 2% nằm **dưới cả cận dưới của khu vực** (Indonesia 2,36–3,12%) lẫn số của Việt Nam (7,2%). Kết luận "bên cho vay lời ròng khi trễ hạn giảm" vì vậy đứng được với mọi nguồn công khai đã tìm.
-
-Lưu ý: tỷ lệ nợ xấu tính trên toàn bộ dư nợ, còn `p_mất` tính trên các ca **đã trễ**. Ca đã trễ rủi ro hơn bình quân, nên `p_mất` thật nhiều khả năng **cao hơn** 7,2%. Dùng 7,2% là cách tính thận trọng.
+Tỷ lệ nợ xấu có mẫu số là **tổng dư nợ**. `p_mất` có mẫu số là **số ca đã trễ**. Cần số liệu về các ca đã trễ của đối tác để ước lượng `p_mất` và kiểm chứng lợi ích ròng trong pilot.
 
 **2. Trình bày bằng độ nhạy và điểm hòa vốn, không bằng một con số.** Lời ròng của bên cho vay cho mỗi ca trễ bậc đầu được tránh (D = 1,5 triệu ₫, mất 78.750 ₫ phí trễ, chưa tính G3):
 
 | p_mất \ c_thu_hồi | 20.000 ₫ | 50.000 ₫ | 80.000 ₫ |
 |---|---|---|---|
 | 2% (gần điểm hòa vốn) | −28.750 ₫ | +1.250 ₫ | +31.250 ₫ |
-| **7,2% (nợ xấu ngành 2025)** | **+49.250 ₫** | **+79.250 ₫** | **+109.250 ₫** |
-| 11,2% (nợ xấu ngành 2023) | +109.250 ₫ | +139.250 ₫ | +169.250 ₫ |
+| 7,2% (kịch bản giả định) | +49.250 ₫ | +79.250 ₫ | +109.250 ₫ |
+| 11,2% (kịch bản giả định) | +109.250 ₫ | +139.250 ₫ | +169.250 ₫ |
 
-**Câu nói được trên slide:** điểm hòa vốn là khoảng 2% ca trễ mất gốc, trong khi tỷ lệ nợ xấu bình quân của ngành năm 2025 là 7,2%. Vậy kể cả khi chi phí thu hồi thấp, bên cho vay vẫn có lời ròng khi trễ hạn giảm. Đây là lập luận dựa trên số công khai, không cần số nội bộ của đối tác.
+**Câu nói trên slide:** trong ví dụ trễ bậc đầu với dư nợ 1,5 triệu ₫ và chi phí thu hồi giả định 50.000 ₫, điểm hòa vốn khoảng 2% ca trễ mất gốc. Pilot sẽ đo tỷ lệ mất gốc và chi phí thu hồi thực tế của đối tác.
 
 **3. Tự tạo dữ liệu thay thế.**
 - **Ticket CSKH (H-01):** đọc đánh giá công khai của app MoMo trên App Store và Google Play trong 6 tháng gần nhất, đếm tỷ lệ đánh giá nói về phí, khoản trừ không rõ, hạn trả. Đây là proxy cho tỷ lệ chủ đề, không phải số ticket.
-- **Hành vi trễ hạn:** dùng các số đã có ở [01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ) (29,8% từng trả chậm, 37,5% có từ 3 tài khoản trả sau). Thêm số khu vực ở [01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511).
+- **Hành vi trễ hạn:** dùng các số đã có ở [01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ) (29,8% từng trả chậm, 37,5% từng có ít nhất 3 khoản BNPL đồng thời). Thêm số khu vực ở [01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511).
 - **Hiệu quả của Yofina:** đo trên persona trong demo (số ngày cảnh báo trước, số ca tránh được hụt). Ghi rõ là dữ liệu tổng hợp.
 
 ### Phần lợi từ tiền gửi (G5), ước lượng thô

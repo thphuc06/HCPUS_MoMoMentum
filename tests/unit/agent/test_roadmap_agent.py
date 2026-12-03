@@ -1800,3 +1800,56 @@ def test_loi_ket_dung_bang_ma(status, feasibility, active, expected):
     first = data["phases"][0]["steps"][0]["status"]
     data["counts"] = {"pending": 0, "accepted": 0, "rejected": 0, first: 1}
     assert _roadmap_closing(B.RoadmapData.model_validate(data), active, None) == expected
+
+
+# --- sinh lại giữ mục tiêu của bản đang dùng (video cảnh 5 → 6, 01/12) -------------------------------------------------
+# Lượt chat "để dành 5 triệu trước Tết" lưu mục tiêu vào `goals` của phiên bản (không vào hũ). Job sinh lại dựa trên bản đang dùng
+# phải đưa lại mục tiêu đó cho bộ tối ưu; trước sửa, nó dùng mục tiêu khai ở hũ và bỏ hết các bước của mục tiêu người dùng đã chấp nhận.
+from yofina_agent.roadmap_agent import RegenerationContext  # noqa: E402
+
+ADOPTED_GOAL = {"jar": "du_lich", "target_vnd": 5_000_000, "target_date": "2027-02-05"}
+
+
+def active_with_goal(target_vnd=5_000_000, target_date="2027-02-05"):
+    payload = fixture("get_roadmap.ok.json")
+    goal = payload["data"]["goals"][0]
+    goal.update(target_vnd=target_vnd, target_date=target_date)
+    return payload
+
+
+def regen(tools, reason_code="behavior_changed"):
+    flag_id = fixture("save_roadmap.ok.json")["data"]["reason"]["behavior_flag_id"]
+    extra = {"behavior_flag_id": flag_id} if reason_code == "behavior_changed" else {}
+    return build(tools, outline(review()), reason_code=reason_code, regeneration=RegenerationContext(), **extra)
+
+
+def test_sinh_lai_dua_muc_tieu_cua_ban_dang_dung_cho_bo_toi_uu():
+    tools = scripted_tools(latest=(active_with_goal(),), get_jar_balances=goal_balances())
+    result, _, _ = regen(tools)
+    assert result.outcome.ok
+    assert args_for(tools, "get_roadmap") == [{"which": "active"}]
+    assert args_for(tools, "optimize_allocation") == [{"goals": [ADOPTED_GOAL]}]
+    # không ghi mục tiêu vào hũ
+    assert not args_for(tools, "save_jars")
+
+
+def test_sinh_lai_muc_tieu_trung_hu_thi_nhu_cu():
+    tools = scripted_tools(latest=(active_with_goal(6_000_000, "2027-03-31"),), get_jar_balances=goal_balances())
+    result, _, _ = regen(tools)
+    assert result.outcome.ok
+    assert args_for(tools, "optimize_allocation") == [{}]
+
+
+def test_sinh_lai_do_nguoi_dung_sua_muc_tieu_hu_thi_dung_muc_tieu_hu():
+    tools = scripted_tools(latest=(active_with_goal(),), get_jar_balances=goal_balances())
+    result, _, _ = regen(tools, reason_code="goal_changed")
+    assert result.outcome.ok
+    assert args_for(tools, "optimize_allocation") == [{}]
+
+
+def test_luot_chat_khong_mang_muc_tieu_cua_ban_cu():
+    tools = scripted_tools(latest=(active_with_goal(),), get_jar_balances=goal_balances())
+    result, _, _ = build(tools, outline(review()), reason_code="behavior_changed",
+                         behavior_flag_id=fixture("save_roadmap.ok.json")["data"]["reason"]["behavior_flag_id"])
+    assert result.outcome.ok
+    assert args_for(tools, "optimize_allocation") == [{}]

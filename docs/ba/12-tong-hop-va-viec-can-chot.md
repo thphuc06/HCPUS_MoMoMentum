@@ -54,7 +54,7 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 | BC-12 | Hạn nộp | **03/12** (chủ dự án, theo trang cuộc thi) | 25/11 |
 | — | Có thêm tính năng mới không | Được, tới hết 30/11; chưa xanh thì cắt | 25/11 |
 | C-14 | Persona và tài khoản giám khảo | `minh` 120 ngày; `giamkhao1–3` dùng `minh`, không thuộc `ops` | 25/11 |
-| **I-01** | Mô hình kinh doanh | **M2 (pilot) → M7 (năm đầu) → M4 (bán bản quyền cho MoMo)**; slide mở bằng đích đến M4 ([06 mục 3c](06-mo-hinh-kinh-doanh.md#3c-bảy-mô-hình-kinh-doanh-để-chọn-2511)) **Giá (01/12): kết hợp phí nền có sàn ≥ chi phí (pilot 300 ₫, năm đầu 500 ₫) với phần theo kết quả**, không lỗ ở giai đoạn nào ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112); số còn chờ duyệt ở [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33)) | 26/11; giá 01/12 |
+| **I-01** | Mô hình kinh doanh | **M2 (pilot) → M7 (năm đầu) → M4 (bản quyền)**. Giữ phí nền **600 ₫/người hoạt động/tháng** cho đề xuất pilot. Biên Cơ bản **~28%** theo giá vốn tích hợp **~430 ₫**. Bản demo hiện ước **~1.540 ₫**. Chi phí thật, doanh thu thực nhận và quyết định giá thương mại theo pilot [#83](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/83). | Chốt nội dung 03/12, [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33) |
 | **C-02** | Mức "sát" (vàng) khi kiểm tra trước khi chi | Xanh: trụ tới lương, dư thoải mái. **Vàng: theo P50 vẫn trụ tới lương nhưng số dư ngày lương dưới 3 ngày chi tiêu thường của hũ, hoặc P10 hụt trước lương.** Đỏ: theo P50 cạn trước lương. Đã báo [#30](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/30) | 27/11; **technical làm tối 30/11** (nhánh `p6/yellow-band`), chờ gộp v40 ngày 01/12. Không vào v40 thì lộ trình, dải vàng giữ logic cũ |
 | **C-05** | Ngưỡng "khoản đủ lớn mới hỏi" | **Bỏ.** Thay bằng BR-79 (hỏi theo tổng khoản tự xếp chưa xác nhận trong kỳ, vượt 2% lương thì một thẻ xem lại). **BR-79 vào lộ trình** (chủ dự án chốt 30/11, [#53](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/53)) | 27/11 |
 | **G-01** | Phạm vi demo cho quy tắc mới | **Làm G1** (chi phí trả sau quy ra năm, BR-75) trước 30/11 ở [#54](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/54); đi cùng phí trả chậm #52. G3 và BR-74 đến 77 để sau hạn nộp | 27/11; **technical làm tối 30/11**, chờ gộp v40 ngày 01/12 |
@@ -79,7 +79,7 @@ Ký hiệu cột **Ai chốt**: Nhóm (BA, sản phẩm), Kỹ thuật, Chủ d�
 |---|---|---|---|---|
 | NFR-31 | Bật CloudWatch Transaction Search (có phí) | Không bật; màn trace đọc từ `audit_events` đã đủ cho demo | Chủ dự án | Còn treo trong HANDOFF |
 | NFR-34 | Mức ngân sách AWS mỗi tháng | Chốt một con số để đặt cảnh báo | Chủ dự án | — |
-| NFR | Nới NFR-01 (lượt đầu phiên lạnh lên 3 giây); duyệt NFR-18, 23, 24, 28, 30, 37, 41, 43, 44 | Duyệt theo đề xuất trong file 04 | Kỹ thuật | — |
+| NFR-01, 03, 18 | Chỉ tiêu độ trễ và Aurora | **BA duyệt 02/12**: NFR-01 event đầu dưới 1,5 giây phiên ấm; NFR-03 khối đầu dưới 8 giây, trọn câu dưới 30 giây (p95 32,4 giây, chưa đạt); NFR-18 chấp nhận Aurora min 0, lần đầu dưới 30 giây có dòng báo (22,2 giây). Các NFR khác (23, 24, 28, 30, 37, 41, 43, 44) theo đề xuất file 04 | BA | Đã chốt |
 
 ### 2.2 Trước 1/12 (số kinh doanh [#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33), nháp slide [#37](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/37))
 
@@ -168,7 +168,7 @@ Ba loại: **Tra cứu** (nhóm tự tìm từ nguồn công khai), **Đo nội 
 | Số liệu | Đang dùng | Nằm ở | Nên tìm ở đâu |
 |---|---|---|---|
 | Tỷ lệ 3 bộ hũ mẫu (C-11) | **Đã điền** bộ "Mới đi làm"; 2 bộ còn lại minh họa | BR-70 | Khảo sát mức sống dân cư (VHLSS) và báo cáo lao động việc làm hằng quý của Cục Thống kê (thu nhập bình quân theo nhóm tuổi, cơ cấu chi tiêu); khảo sát người trẻ của Decision Lab, Q&Me; UOB ACSS 2026; giá phòng trọ trong báo cáo thị trường cho thuê của Batdongsan.com.vn; lương mới ra trường trong báo cáo lương của TopCV, VietnamWorks/Navigos. Không khảo sát (25/11): ghi "minh họa", tự hiệu chỉnh theo BR-78 |
-| Mục tiêu hũ đệm mấy tháng (C-13) | **Đã điền**: 3 tháng (CFPB) | BR-64 | Hướng dẫn quỹ khẩn cấp của CFPB (Mỹ) và MoneySense (Singapore); UOB ACSS 2026 (47% Gen Z có tiết kiệm đủ hơn 3 tháng) |
+| Mục tiêu hũ đệm mấy tháng (C-13) | **Đã điền**: 3 tháng (CFPB) | BR-64 | Hướng dẫn quỹ khẩn cấp của CFPB (Mỹ) và MoneySense (Singapore); UOB ACSS 2025 (47% Gen Z có tiết kiệm đủ hơn 3 tháng) |
 | Ngưỡng nghĩa vụ trên thu nhập cho thẻ đỏ (C-03) | **Đã điền**: giữ 36% của code (MAS 55% làm mốc trên) | BR-37 | Tỷ lệ tổng nghĩa vụ trả nợ trên thu nhập (TDSR) 55% của MAS (Singapore); ngưỡng 43% trong quy định khoản vay đủ chuẩn cũ của CFPB; hướng dẫn cho vay có trách nhiệm của Ngân hàng Thái Lan; các thông tư về cho vay tiêu dùng của NHNN trên vbpl.vn hoặc thuvienphapluat.vn |
 | Hạn mức thật cho tài khoản mới, bước xác nhận của chatbot MoMo | Chưa có | 09 mục 6 | Mở app, chụp màn hình |
 | Giữ chân D30 của app tài chính ở Việt Nam hoặc Đông Nam Á | **Đã bổ sung** Adjust Nhật Bản 8%, AppsFlyer Đông Nam Á; còn thiếu số tuyệt đối của Việt Nam | K3 | Báo cáo theo khu vực của AppsFlyer, Adjust; báo cáo e-Conomy SEA (Google, Temasek, Bain) |

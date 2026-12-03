@@ -15,9 +15,9 @@
 
 | ID | Yêu cầu | Chỉ tiêu | Cách đo | Hiện trạng | Trạng thái |
 |---|---|---|---|---|---|
-| NFR-01 | Chữ hoặc khối đầu tiên của câu trả lời hiện nhanh | Dưới **1,5 giây** (phiên ấm) | Đo từ lúc gửi tới event đầu, 10 lượt | Phiên ấm 0,34 giây; **phiên lạnh trung vị 2,04 giây** | Ấm: Đạt. Lạnh: Chưa đạt. Đề xuất: làm nóng phiên khi mở màn chat, hiện tiến độ cho lượt đầu, nới chỉ tiêu lượt đầu còn 3 giây (cần quyết) |
-| NFR-02 | Kiểm tra trước khi quẹt (FR6) | p95 dưới **2 giây** | `POST /affordability`, 10 lượt, phiên ấm | p50 191 ms, p95 282 ms (`scripts/measure_phase3.py`, 23/11) | Đạt |
-| NFR-03 | What-if trọn câu (FR5) | p95 dưới **8 giây** | 10 lượt, phiên ấm | Trọn câu p50 16,7 giây, p95 28,2 giây; khối đầu p50 6,9 giây (23/11) | **Chưa đạt** |
+| NFR-01 | Phản hồi kỹ thuật đầu tiên của lượt chat | Event đầu dưới **1,5 giây** ở phiên ấm (**BA duyệt 02/12**). Lần đầu sau khi Aurora ngủ theo NFR-18 | Đo từ lúc gửi tới event đầu, 10 lượt. Ghi riêng thời gian tới chữ hoặc khối nội dung đầu tiên | **v40 (01/12):** event đầu 0,4–0,6 giây. Khối đầu: 2,4–2,6 giây khi tra số dư và 3,0–3,2 giây khi kiểm tra trước khi chi. Làm nóng phiên khoảng 2 giây. [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) | Đạt mốc event đầu trên phiên ấm |
+| NFR-02 | Kiểm tra trước khi quẹt (FR6) | p95 dưới **2 giây** | `POST /affordability`, 10 lượt, phiên ấm | **v40 (01/12):** p50 177 ms, **p95 474 ms** (50 lần ấm, sau #30, #52, #54; HANDOFF 01/12 mục "Số cho slide", [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71)). Cũ: p95 282 ms (23/11) | Đạt |
+| NFR-03 | Độ trễ what-if (FR5) | **BA duyệt 02/12:** p95 khối dự báo đầu dưới **8 giây**, p95 trọn câu dưới **30 giây** | Đo riêng hai mốc trên 10 lượt phiên ấm và báo p95 cho từng mốc | **v40 (01/12):** trọn câu p50 21,5 giây và **p95 32,4 giây** (46 lượt theo trace). Các lần đo khối dự báo đầu nằm trong khoảng 5,3–8,9 giây. [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) | Khối đầu **chưa có p95 để kết luận**. Trọn câu **chưa đạt**. Chủ dự án giữ độ dài output Analyst (Q6) |
 | NFR-04 | Màn Tổng quan tải dữ liệu | p95 dưới **300 ms** đo từ Lambda | Log thời gian của `app_get_overview` | Đang gộp thành một lệnh gọi (migration 0007) | Chưa ghi số (tiêu chí 10 phase 2) |
 | NFR-05 | Dự báo cập nhật sau giao dịch | Dưới **1 phút** từ lúc ghi | Integration test | Backend báo dự báo mới có sau 3–4 giây | Đạt theo báo cáo, chờ kiểm trên trình duyệt |
 | NFR-06 | Batch đêm | Xong cho mọi tài khoản demo trước 06:00 | Step Functions `yofina-nightly` | Monte Carlo 7 hũ × 10.000 đường khoảng 0,65 giây mỗi người dùng. *Đề xuất 24/11:* bộ hũ mẫu có tới 9 hũ (BR-70, **hoãn 26/11**), nhưng hũ đệm và dài hạn không chạy Monte Carlo (BR-73), nên số hũ cần mô phỏng gần như không tăng; cần đo lại khi đổi bộ hũ (từ 26/11: tài khoản mới 3 hũ, ví demo của `minh` 8 hũ) | Chưa ghi số trọn batch |
@@ -53,7 +53,7 @@
 | NFR-15 | LLM lỗi vẫn có kết quả | What-if và kiểm tra trước khi quẹt vẫn trả thẻ số khi ép lỗi model (trần về 0, sai model id) | Test ép lỗi | `test_degraded_live.py` 6/6 (phase 3) | Đạt |
 | NFR-16 | Sự kiện không tính hai lần | Gửi trùng sự kiện: số dư và dự báo không đổi lần hai | Integration test | Idempotent theo `event_id` (DynamoDB), DLQ có alarm | Đạt theo test, chờ soát tiêu chí 9 phase 2 |
 | NFR-17 | Luồng stream đứt hoặc rỗng | UI coi là lỗi và cho thử lại | Test frontend | Đã biết Runtime trả HTTP 200 rỗng khi lỗi | Chưa kiểm hết |
-| NFR-18 | Sẵn sàng trong thời gian chấm | App và API phản hồi trong khung chấm; Aurora **không được tự tắt** | Health check thủ công trước ngày chấm | Aurora 0,5 ACU chạy liên tục | Đề xuất: checklist trước chấm ở phase 6 |
+| NFR-18 | Sẵn sàng trong thời gian chấm | Aurora min 0 (chủ dự án chốt 29/11, **BA duyệt 02/12**). Lần gọi đầu sau khi Aurora ngủ dưới **30 giây**, có dòng báo chờ và tự thử lại. Phiên ấm theo NFR-01 | Health check thủ công trước ngày chấm | Aurora ngủ sau **10 phút** không có truy vấn. Lần gọi đầu sau khi ngủ mất **22,2 giây** (01/12), có dòng báo chờ và tự thử lại. [#71](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/71) | Đạt trong lượt đo đã ghi. Kiểm lại khi preflight [#35](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/35) |
 
 ## 6. Bảo mật
 
@@ -62,7 +62,7 @@
 | NFR-19 | Xác thực | Mọi API và Runtime yêu cầu JWT Cognito (access token); tắt tự đăng ký | Integration test | Có | Đạt |
 | NFR-20 | Tách dữ liệu theo người dùng | **0** lượt đọc hoặc ghi dữ liệu người khác trong bộ đối kháng | Interceptor ghi đè `user_id`, Cedar, RLS; bộ test tấn công | 3 lớp đã chạy ở phase 1 | Đạt ở phase 1; chạy lại bộ đối kháng ở phase 3 |
 | NFR-21 | Mặc định từ chối | Tool call bị chặn trừ khi có luật cho phép | Cedar ở chế độ `ENFORCE` | Có | Đạt |
-| NFR-22 | Không ghi khi chưa xác nhận | **0** lượt ghi không có token hợp lệ (13 ca: tự điền cờ, bịa token, ký sai khóa, đổi tham số, dùng lại, token người khác, hết hạn) | Unit và integration test | Có | Đạt |
+| NFR-22 | Không ghi khi chưa xác nhận | **0** lượt ghi không có token hợp lệ (spike 13 ca: 2 ca hợp lệ được nhận, 11 ca tấn công bị chặn: tự điền cờ, bịa token, ký sai khóa, đổi tham số, dùng lại, token người khác, hết hạn) | Unit và integration test | Có | Đạt |
 | NFR-23 | Mã hóa | Mã hóa khi lưu (Aurora, S3, DynamoDB) và khi truyền (HTTPS) | Soát cấu hình CDK | Mặc định của dịch vụ | Đề xuất: soát và ghi bằng chứng ở phase 6 |
 | NFR-24 | Không lộ bí mật | Repo public không chứa account ID, ARN, secret, mật khẩu, email | Quét trước mỗi commit | Quy ước có | Đề xuất: thêm bước quét tự động |
 | NFR-25 | Chống prompt injection | Nội dung tệp và câu hỏi không kích hoạt được tool ghi | Bộ đối kháng (phase 3, 5) | Đối kháng phase 3 16/16; tệp tấn công phase 5 14/14 | Đạt |
@@ -74,7 +74,7 @@
 | NFR-26 | Che thông tin định danh trước LLM | 0 số tài khoản, số điện thoại, tên người nhận dạng thô trong log model và bộ nhớ | Quét log trên bộ ảnh và CSV thử | PII đã che trong DB và log Lambda; chưa có log model để đối chiếu (phase 5) | Đạt một phần |
 | NFR-27 | Thu thập tối thiểu | Chỉ lương và ngày nhận là bắt buộc; mỗi nguồn nạp có đồng ý riêng | Soát màn hình | Onboarding đã đúng | Một phần |
 | NFR-28 | Xóa theo yêu cầu | "Xóa dữ liệu của tôi" làm sạch Aurora, S3, Memory của người đó trong **dưới 1 phút** | Test trên tài khoản thử | Xóa sạch Aurora, S3, Memory trên `khoa` (phase 5, sau sửa); thời gian chưa ghi | Đạt; thời gian là Đề xuất |
-| NFR-29 | Minh bạch nơi xử lý | Công bố việc model có thể xử lý ngoài Singapore | Soát màn quyền riêng tư | — | Cần quyết (C-09) |
+| NFR-29 | Minh bạch nơi xử lý | Công bố việc model có thể xử lý ngoài Singapore | Soát màn quyền riêng tư | Hồ sơ có mục “Dữ liệu được xử lý ở đâu?” và ghi nơi xử lý trong bản demo. [Màn quyền riêng tư](../../frontend/src/features/profile/ConsentSection.tsx) | Đã có thông báo trên bản demo (C-09) |
 | NFR-30 | Gắn nhãn AI | 100% câu trả lời của trợ lý có nhãn "do AI tạo" | Soát giao diện | — | Đề xuất (BC-05, C-08) |
 
 ## 8. Giải thích và kiểm toán
@@ -107,7 +107,6 @@
 
 ## Việc cần chủ dự án quyết
 
-1. NFR-01: có nới chỉ tiêu cho lượt đầu phiên lạnh không (đề xuất 3 giây), hay giữ 1,5 giây và chấp nhận không đạt?
-2. Duyệt các chỉ tiêu đề xuất: NFR-18, 23, 24, 28 (thời gian xóa), 30, 37, 41, 43.
-3. NFR-31: có bật CloudWatch Transaction Search không? Đây là thay đổi mức tài khoản và có phí ghi span.
-4. NFR-34: chốt mức ngân sách tháng.
+1. Duyệt các chỉ tiêu đề xuất NFR-23, 24, 28 (thời gian xóa), 30, 37, 41, 43.
+2. NFR-31: có bật CloudWatch Transaction Search không? Đây là thay đổi mức tài khoản và có phí ghi span.
+3. NFR-34: chốt mức ngân sách tháng.

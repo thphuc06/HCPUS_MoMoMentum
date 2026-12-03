@@ -136,7 +136,7 @@ Cách chạy: mỗi việc một worker trong worktree riêng `C:\moMo-wt\p5-<vi
 
 ### Luồng A (F6 nạp dữ liệu) — xong và deploy 23/11; các luồng B, C, D, E (phần ngoài F6) chưa làm
 
-Làm song song với phase 3 trên nhánh `feat/ingest`, merge vào `main` ở `82de21d`. Thiết kế: [contracts/README.md](../../contracts/README.md) mục "Phase 5 (F6)"; ghi chú ghép: [ingest-merge-notes.md](../ingest-merge-notes.md).
+Làm song song với phase 3 trên nhánh `feat/ingest`, merge vào `main` ở `82de21d`. Thiết kế: [contracts/README.md](../../../contracts/README.md) mục "Phase 5 (F6)"; ghi chú ghép: [ingest-merge-notes.md](../ingest-merge-notes.md).
 
 - **Đã có**: migration `0050_ingest` (nguồn trả `external` không bao giờ đổi số dư hũ; bảng `ingest_jobs`, `ingest_rows`, `consents` RLS FORCE; độ phủ dữ liệu tính cả thu chi ngoài ví), stack `YofinaIngest` (bucket, SQS + DLQ, `yofina-ingest-api`, worker `yofina-ingest`), trích ảnh bằng Sonnet 4.6 (dự phòng Kimi K3), CSV bằng parser + Nova 2 Lite, che PII trước khi lưu, khử trùng chéo nguồn, gán hũ (loại giao dịch, luật, rồi model), `confirm_rows` có token qua `/ingest/confirmations` + `/ingest/actions` rồi tính lại dự báo, màn I1–I4 (Tổng quan → Tiền vào → "Nạp ảnh / sao kê ngoài ví"), persona `vy` cho `giamkhao3`.
 - **Kiểm trên môi trường thật** (`tests/integration/test_ingest_live.py`, 11/11, 23/11): nạp `data/personas/samples/vy_sao_ke_vcb.csv` tới bước duyệt, đổi hũ một dòng, chốt bằng token; độ phủ tăng (0,664 lên 0,839 theo bộ sinh); số dư hũ và tổng ví không đổi; token dùng lại bị chặn (`TOKEN_REUSED`), chốt lại job đã xong bị chặn (`ALREADY_APPLIED`); nạp lại cùng tệp bị từ chối (`INGEST_DUPLICATE_FILE`); ảnh không phải tài liệu tài chính bị từ chối (`INGEST_NOT_FINANCIAL`); đặt lại demo xóa job, đồng ý và dòng nạp.

@@ -84,7 +84,7 @@ quadrantChart
 | | Tác động | Tính năng gây ra | Cách đo |
 |---|---|---|---|
 | ➕ | **Mọi gợi ý truy vết được**: dữ liệu đã dùng, luật đã kiểm, `trace_id` | FR11, `audit_events` | NFR-31: 100% lượt có trace |
-| ➕ | **Không có thao tác ghi nào AI tự làm**: token dùng một lần, đã chặn 13 ca tấn công | BR-45 | NFR-22 |
+| ➕ | **Không có thao tác ghi nào AI tự làm**: token dùng một lần, đã chặn 11 ca tấn công | BR-45 | NFR-22 |
 | ➕ | **Luật phù hợp tất định, kiểm thử được**, không dựa vào lời tự nhận của model | BR-42, Verifier | NFR-33: 0 gợi ý vi phạm trong bộ đối kháng 50 câu |
 | ➕ | **Bảng vận hành** xem số lần luật chặn | FR15, R6 | — |
 | ➖ | **Thêm việc**: duyệt luật phù hợp, ngưỡng, biểu phí; giám sát rủi ro mô hình (dự báo sai, AI viết sai số) | Toàn sản phẩm | **Xử lý:** số chỉ đến từ engine (BR-48), kiểm số tự động (NFR-07), backtest công khai (NFR-10, 11) |
@@ -161,7 +161,7 @@ flowchart LR
 
 | Mốc | Chứng minh được gì | Cho stakeholder nào |
 |---|---|---|
-| **M0 Cuộc thi** | Dự báo đúng và sớm (backtest); xác nhận bằng token chặn 13 ca tấn công; trace 100% lượt; chi phí mỗi lượt | S2 (giám khảo của MoMo), S4, S6 |
+| **M0 Cuộc thi** | Dự báo đúng và sớm (backtest); xác nhận bằng token chặn 11 ca tấn công; trace 100% lượt; chi phí mỗi lượt | S2 (giám khảo của MoMo), S4, S6 |
 | **M1 Pilot 8 tuần** | Phí trễ hạn giảm và tổng phí không tăng (K4, K4-R); giữ chân W4, W8; ticket CSKH về phí | S1, S3, S5 |
 | **M2 Năm đầu** | Độ phủ, doanh thu, ROI đối tác; tiền gửi từ hũ đệm và dài hạn | S2, S3 |
 

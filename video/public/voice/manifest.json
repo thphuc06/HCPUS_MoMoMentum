@@ -8,11 +8,11 @@
   },
   "polly": {
     "lastRunCalls": 1,
-    "lastRunCharactersSent": 94,
-    "totalCharactersSent": 3070,
+    "lastRunCharactersSent": 64,
+    "totalCharactersSent": 3427,
     "usdPerMillionCharacters": 30
   },
-  "speechMs": 165264,
+  "speechMs": 167328,
   "items": [
     {
       "id": "s0-00",
@@ -168,29 +168,39 @@
       "id": "s3-03",
       "scene": "3",
       "index": 3,
-      "text": "Yofina lays out options.",
-      "ssml": "<speak><s>Yofina lays out options.</s></speak>",
+      "text": "It also spells out the yearly cost, and the late fees.",
+      "ssml": "<speak><s>It also spells out the yearly cost, and the late fees.</s></speak>",
       "file": "voice/s3-03.mp3",
-      "hash": "3b8a074701a6e30f",
-      "ms": 1776
+      "hash": "6839ffa10348f982",
+      "ms": 3360
     },
     {
       "id": "s3-04",
       "scene": "3",
       "index": 4,
-      "text": "Its pick: wait. Or top up from the emergency fund, with a reminder to keep it for emergencies.",
-      "ssml": "<speak><s>Its pick: wait.</s> <s>Or top up from the emergency fund, with a reminder to keep it for emergencies.</s></speak>",
+      "text": "Yofina lays out options.",
+      "ssml": "<speak><s>Yofina lays out options.</s></speak>",
       "file": "voice/s3-04.mp3",
-      "hash": "d8ee02c2b6ec116b",
-      "ms": 6336
+      "hash": "3b8a074701a6e30f",
+      "ms": 1776
     },
     {
       "id": "s3-05",
       "scene": "3",
       "index": 5,
+      "text": "Its pick: wait. Or top up from the emergency fund, with a reminder to keep it for emergencies.",
+      "ssml": "<speak><s>Its pick: wait.</s> <s>Or top up from the emergency fund, with a reminder to keep it for emergencies.</s></speak>",
+      "file": "voice/s3-05.mp3",
+      "hash": "d8ee02c2b6ec116b",
+      "ms": 6336
+    },
+    {
+      "id": "s3-06",
+      "scene": "3",
+      "index": 6,
       "text": "He taps one. Nothing moves until he confirms.",
       "ssml": "<speak><s>He taps one.</s> <s>Nothing moves until he confirms.</s></speak>",
-      "file": "voice/s3-05.mp3",
+      "file": "voice/s3-06.mp3",
       "hash": "a657532cdf80adb5",
       "ms": 3240
     },
@@ -238,11 +248,11 @@
       "id": "s5-01",
       "scene": "5",
       "index": 1,
-      "text": "Yofina checks that he wants a new plan, picks a jar, and builds it in stages.",
-      "ssml": "<speak><s>Yofina checks that he wants a new plan, picks a jar, and builds it in stages.</s></speak>",
+      "text": "Yofina asks which jar the goal belongs to, then builds a plan in stages.",
+      "ssml": "<speak><s>Yofina asks which jar the goal belongs to, then builds a plan in stages.</s></speak>",
       "file": "voice/s5-01.mp3",
-      "hash": "40a880b848a21823",
-      "ms": 4800
+      "hash": "55d997d6f165653f",
+      "ms": 4728
     },
     {
       "id": "s5-02",
@@ -318,11 +328,11 @@
       "id": "s6-04",
       "scene": "6",
       "index": 4,
-      "text": "He compares it with the old one, and sees why each step changed.",
-      "ssml": "<speak><s>He compares it with the old one, and sees why each step changed.</s></speak>",
+      "text": "He compares it with the old one, and sees what changed, and why.",
+      "ssml": "<speak><s>He compares it with the old one, and sees what changed, and why.</s></speak>",
       "file": "voice/s6-04.mp3",
-      "hash": "826d7c25066f415e",
-      "ms": 4200
+      "hash": "db140b6dd4b3434d",
+      "ms": 4416
     },
     {
       "id": "s6-05",
@@ -368,11 +378,11 @@
       "id": "s8-00",
       "scene": "8",
       "index": 0,
-      "text": "Every answer can be explained, down to each rule checked and each model call.",
-      "ssml": "<speak><s>Every answer can be explained, down to each rule checked and each model call.</s></speak>",
+      "text": "Every answer is traceable, down to each model call.",
+      "ssml": "<speak><s>Every answer is traceable, down to each model call.</s></speak>",
       "file": "voice/s8-00.mp3",
-      "hash": "9513ff37e7c7f2d1",
-      "ms": 4848
+      "hash": "43b2db25b89b8a0e",
+      "ms": 3408
     },
     {
       "id": "s8-01",
