@@ -35,7 +35,7 @@ Bảng trên **không phải lãi suất theo nghĩa pháp lý**; nó chỉ cho 
 
 ### 2.2 Phí cộng dồn khi có nhiều tài khoản trả sau
 
-37,5% người dùng trả sau có từ 3 tài khoản ([01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)). Nếu cả ba đều tính phí cố định khoảng 20.000–33.000 ₫ mỗi kỳ có giao dịch, người đó trả **khoảng 0,7–1,2 triệu ₫ mỗi năm** chỉ để giữ ba hạn mức, chưa tính trễ hạn.
+37,5% trong mẫu 275 Gen Z dùng BNPL từng có ít nhất 3 khoản đồng thời ([01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)). Giả sử ba khoản ở ba nhà cung cấp khác nhau và đều tính phí cố định khoảng 20.000–33.000 ₫ mỗi kỳ có giao dịch, người đó trả **khoảng 0,7–1,2 triệu ₫ mỗi năm** chỉ để giữ ba hạn mức, chưa tính trễ hạn.
 
 ### 2.3 Phí trễ hạn tăng theo số ngày trễ
 
@@ -126,7 +126,7 @@ Tỷ lệ nợ xấu có mẫu số là **tổng dư nợ**. `p_mất` có mẫu
 
 **3. Tự tạo dữ liệu thay thế.**
 - **Ticket CSKH (H-01):** đọc đánh giá công khai của app MoMo trên App Store và Google Play trong 6 tháng gần nhất, đếm tỷ lệ đánh giá nói về phí, khoản trừ không rõ, hạn trả. Đây là proxy cho tỷ lệ chủ đề, không phải số ticket.
-- **Hành vi trễ hạn:** dùng các số đã có ở [01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ) (29,8% từng trả chậm, 37,5% có từ 3 tài khoản trả sau). Thêm số khu vực ở [01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511).
+- **Hành vi trễ hạn:** dùng các số đã có ở [01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ) (29,8% từng trả chậm, 37,5% từng có ít nhất 3 khoản BNPL đồng thời). Thêm số khu vực ở [01 mục 7a](01-boi-canh-thi-truong.md#7a-số-liệu-tham-chiếu-từ-các-nước-lân-cận-bổ-sung-2511).
 - **Hiệu quả của Yofina:** đo trên persona trong demo (số ngày cảnh báo trước, số ca tránh được hụt). Ghi rõ là dữ liệu tổng hợp.
 
 ### Phần lợi từ tiền gửi (G5), ước lượng thô

@@ -38,7 +38,7 @@ Ba nguyên tắc:
 | K6 | Biên lợi nhuận gộp | M2 | Sản phẩm AI: **45%** (2025) → **52–53%** (2026, ICONIQ). Phần mềm SaaS: trung vị **80%** | **≥ 65%** toàn bộ; **≥ 75%** gói Cơ bản | Vừa |
 | K7 | Chi phí AI trên doanh thu | M2 | Inference ở giai đoạn mở rộng: **khoảng 23%** giá vốn sản phẩm (ICONIQ) | **≤ 15%** doanh thu | Vừa |
 | K8 | Tỷ lệ chuyển sang gói trả phí | M2 | Freemium mọi ngành: **2,1%** sau 35 ngày; app tài chính **khoảng 4%**; dùng thử 17–32 ngày: **42,5%** chuyển sang trả phí | **3%** người dùng kích hoạt; **≥ 35%** người dùng thử | Thấp–vừa |
-| K10 **[đề xuất 24/11]** | Tỷ lệ người dùng có hũ đệm đạt ít nhất 1 tháng chi thiết yếu | M1 → M2 | Gen Z có tiết kiệm đủ hơn 3 tháng chi tiêu: **47%** (UOB ACSS 2026, tự khai); chưa có benchmark cho người dùng app | **≥ 25%** người dùng hoạt động sau 6 tháng (mục 3.9) | Thấp |
+| K10 **[đề xuất 24/11]** | Tỷ lệ người dùng có hũ đệm đạt ít nhất 1 tháng chi thiết yếu | M1 → M2 | Gen Z có tiết kiệm đủ hơn 3 tháng chi tiêu: **47%** (UOB ACSS 2025, tự khai); chưa có benchmark cho người dùng app | **≥ 25%** người dùng hoạt động sau 6 tháng (mục 3.9) | Thấp |
 | K11 **[đề xuất 24/11]** | Ticket CSKH về phí, khoản trừ, hạn trả trên 1.000 người dùng/tháng | M1 | Chưa có benchmark Việt Nam; tham khảo Gartner: tự phục vụ rẻ hơn khoảng 7 lần so với có người hỗ trợ | **Giảm ≥ 20%** so với nhóm đối chứng; mốc lấy 3 tháng trước pilot ([06 mục 4.3](06-mo-hinh-kinh-doanh.md#43-roi)) | Vừa |
 | K9 | ROI của đối tác | M1 → M2 | Không có benchmark công khai; tính bằng điểm hòa vốn (mục 3.6) | **≥ 1** (hòa vốn) cuối pilot; **≥ 3** năm đầu | Thấp |
 
@@ -50,7 +50,7 @@ Ba nguyên tắc:
   - Tính năng Quản Lý Chi Tiêu của MoMo có hơn 3 triệu người dùng mỗi tháng trên hơn 30 triệu người dùng, tức khoảng **10%** ([01, nguồn #10](01-boi-canh-thi-truong.md#9-nguồn)).
   - Trợ lý Erica của Bank of America có 20,6 triệu người dùng năm 2025 trên khoảng 59 triệu khách hàng số, tức khoảng **35%**, sau 7 năm vận hành [K-2].
 - **Vì sao cao hơn 10% của MoMo:**
-  - Yofina không nhắm toàn bộ người dùng ví mà nhắm **nhóm có trả sau** (khoảng 2 triệu người ở MoMo). Đây là nhóm có pain point rõ nhất: 37,5% có từ 3 tài khoản trả sau, 29,8% từng trả chậm ([01, mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)).
+  - Yofina không nhắm toàn bộ người dùng ví mà nhắm **nhóm có trả sau** (khoảng 2 triệu người ở MoMo). Đây là nhóm có pain point rõ nhất: 37,5% từng có ít nhất 3 khoản BNPL đồng thời, 29,8% từng trả chậm ([01, mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)).
   - Lối vào đặt **đúng lúc cần**: ngay khi chọn trả sau, hoặc ngay khi thẻ "hũ sắp cạn" hiện lên. Tính năng quản lý chi tiêu thông thường thì người dùng phải tự tìm.
   - Onboarding chỉ có 2 trường bắt buộc (BR-01). Khi tích hợp vào ví, lương có thể được gợi ý sẵn từ giao dịch.
 - **Vì sao thấp hơn 35% của Erica:** Erica là trợ lý chung cho mọi việc ngân hàng và đã chạy 7 năm. Yofina mới ra mắt và chỉ làm một việc.
@@ -154,7 +154,7 @@ Hệ quả cho việc định giá:
 ### 3.9 K10: hũ đệm đạt ít nhất 1 tháng chi thiết yếu (đề xuất 24/11)
 
 - **Vì sao cần:** K1–K9 đo người dùng có dùng không và đối tác có lời không, nhưng chưa đo trực tiếp **người dùng có an toàn hơn không**. K10 đo kết quả của cơ cấu hũ mới (BR-64, BR-65), và cũng là điều kiện mở R7 (chỉ gợi ý tích lũy khi hũ đệm đủ).
-- **Benchmark:** 47% Gen Z tự khai có tiết kiệm đủ chi tiêu hơn 3 tháng (UOB ACSS 2026, [01](01-boi-canh-thi-truong.md)). Số này là tự khai trên toàn bộ tiền tiết kiệm, không phải số dư một hũ trong app, nên chỉ dùng làm trần tham khảo.
+- **Benchmark:** 47% Gen Z tự khai có tiết kiệm đủ chi tiêu hơn 3 tháng (UOB ACSS 2025, [01](01-boi-canh-thi-truong.md)). Số này là tự khai trên toàn bộ tiền tiết kiệm, không phải số dư một hũ trong app, nên chỉ dùng làm trần tham khảo.
 - **Vì sao chọn 1 tháng sau 6 tháng, mục tiêu 25% (cập nhật 26/11 theo bộ ba hũ mặc định đã code):** mục tiêu mặc định của hũ đệm là 3 tháng (C-13). Tài khoản mới có hũ **Dự phòng 25% lương** (bộ 42/33/25, [02 mục B2a](02-business-rules.md), đoạn "Chốt 26/11"); chi thiết yếu (Nghĩa vụ 33% cộng phần ăn uống, đi lại trong Chi hằng ngày, khoảng 37%) khoảng 70% lương. Như vậy cần khoảng **3 kỳ lương** để có 1 tháng chi thiết yếu nếu chia đủ mỗi kỳ (bản 24/11 tính trên bộ 8 hũ, đệm 15%, ra khoảng 5 kỳ). Giữ mốc 6 tháng vì hũ Dự phòng của bộ mặc định còn gánh cả phần quỹ dồn và mục tiêu cho tới khi người dùng tự thêm các hũ đó, và chừa chỗ cho các kỳ bị rút hoặc chia thiếu. 25% (khoảng một nửa của 47%) là mức thận trọng.
 - **Cách đo:** số dư hũ `buffer` ÷ chi thiết yếu hằng tháng (BR-64), ở người dùng hoạt động từ 6 tháng, so với nhóm đối chứng trong pilot ([06 mục 4.4](06-mo-hinh-kinh-doanh.md#44-cách-đo-thật-pilot-có-nhóm-đối-chứng)).
 - **Giới hạn:** người dùng có thể giữ tiết kiệm ở ngân hàng, ngoài ví. K10 đo hành vi trong sản phẩm, không đo toàn bộ tài sản.

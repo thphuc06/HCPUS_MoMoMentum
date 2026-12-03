@@ -68,7 +68,7 @@ Ba nguyên tắc chạy xuyên suốt:
 
 1. **LLM không tự tính số.** Mọi con số đến từ engine tất định hoặc mô hình dự báo, qua tool.
 2. **Không đổi số dư khi chưa có xác nhận.** Mỗi lần ghi cần người dùng bấm xác nhận, bằng token dùng một lần do server cấp ([ADR-0002](docs/decisions/0002-xac-nhan-truoc-khi-ghi.md)).
-3. **Câu trả lời truy được nguồn.** Bảng "Vì sao" hiện dữ liệu đã dùng, luật đã kiểm và trace từng bước.
+3. **Câu trả lời truy được nguồn.** Bảng "Vì sao" hiện dữ liệu đã dùng, luật đã kiểm, độ tin cậy, thời gian từng bước và mã trace. Màn trace từng bước chỉ mở cho tài khoản vận hành.
 
 ## Kiến trúc
 
@@ -200,7 +200,7 @@ Khai theo thể lệ (Điều 12.5, 28.1). Phần không liệt kê ở đây đ
 
 **Khi làm video**: giọng đọc tiếng Anh bằng Amazon Polly (engine generative, giọng Tiffany); hình là app thật quay bằng Playwright, dựng bằng Remotion ([video/README.md](video/README.md)).
 
-**Khi làm sản phẩm**: trợ lý lập trình AI (agent viết mã) được dùng để điều phối, viết mã, tài liệu, test và review, chạy các worker song song theo issue; Figma MCP cho thiết kế giao diện. Mỗi thay đổi do AI làm có một mục trong [docs/ai-log/](docs/ai-log/README.md) (ai làm, đổi gì, vì sao, đã kiểm gì).
+**Khi làm sản phẩm**: **Kiro CLI**, **Claude Code** và **Codex** được dùng để điều phối, viết mã, tài liệu, test và review, chạy các worker song song theo issue; Figma MCP cho thiết kế giao diện. Mỗi thay đổi do AI làm có một mục trong [docs/ai-log/](docs/ai-log/README.md) (ai làm, đổi gì, vì sao, đã kiểm gì).
 
 ### Nguồn dữ liệu
 

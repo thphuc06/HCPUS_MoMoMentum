@@ -21,7 +21,7 @@
 
 **Lộ trình đề xuất:**
 1. **Cuộc thi:** trình bày Yofina như một **tính năng trong MoMo**.
-2. **Pilot:** 4–8 tuần với một đối tác, có nhóm đối chứng ([mục 4.4](#44-cách-đo-thật-pilot-có-nhóm-đối-chứng)).
+2. **Pilot:** 8 tuần với một đối tác, có nhóm đối chứng ([mục 4.4](#44-cách-đo-thật-pilot-có-nhóm-đối-chứng)).
 3. **Mở rộng:** bán white-label cho ngân hàng số và công ty tài chính có sản phẩm trả sau.
 
 ## 3. Giá trị tạo ra và bên hưởng lợi
@@ -180,7 +180,7 @@ Cách đọc ví dụ này:
 
 ### Đề xuất lộ trình
 
-1. **Pilot 3 tháng: M2.** Đối tác không mất gì nếu không có kết quả; đồng thời đo được số thật cho K4, K9. Yofina chịu lỗ chi phí AI trong pilot (khoảng 131 triệu ₫/tháng ở quy mô 300.000 người; pilot thật nhỏ hơn nhiều).
+1. **Pilot 8 tuần: M2.** Đối tác không mất gì nếu không có kết quả; đồng thời đo được số thật cho K4, K9. Yofina chịu lỗ chi phí AI trong pilot (khoảng 131 triệu ₫/tháng ở quy mô 300.000 người; pilot thật nhỏ hơn nhiều).
 2. **Năm đầu: M7.** Ví trả phí nền thấp (500 ₫), bên cho vay trả theo tài khoản trả sau (1.000 ₫), gói nâng cao tính theo chi phí cộng biên. Đạt K7 khi Analyst dùng model rẻ hơn.
 3. **Khi MoMo muốn sở hữu: M4.** Chuyển sang bản quyền năm, MoMo tự chạy với model của MoMo.
 
@@ -277,7 +277,7 @@ Công thức ([mục 5.3](#53-cách-tính-giá)): **sàn = (chi phí AI + chi ph
 
 | Giai đoạn | Phần cố định (sàn) | Phần theo kết quả, theo mức dùng | Trường hợp xấu nhất |
 |---|---|---|---|
-| **Pilot 3 tháng (M2 + sàn)** | Đối tác trả **300 ₫/người hoạt động**; R5 phí triển khai thu đủ chi phí | **30% phần tổn thất trễ hạn giảm được**, đo so với nhóm đối chứng; chỉ tính khi tổng phí của người dùng không tăng (K4-R) | Không đo được kết quả: thu 300 ₫ ≥ chi phí 205 ₫, **không lỗ** |
+| **Pilot 8 tuần (M2 + sàn)** | Đối tác trả **300 ₫/người hoạt động**; R5 phí triển khai thu đủ chi phí | **30% phần tổn thất trễ hạn giảm được**, đo so với nhóm đối chứng; chỉ tính khi tổng phí của người dùng không tăng (K4-R) | Không đo được kết quả: thu 300 ₫ ≥ chi phí 205 ₫, **không lỗ** |
 | **Năm đầu (M7)** | Ví trả **500 ₫/người hoạt động** | Bên cho vay **1.000 ₫/tài khoản trả sau**; gói Thông minh **19.000 ₫** bán buôn; R2 khi vượt hạn mức (chi phí × 1,3, ví dụ what-if ≈ 2.050 ₫/lượt); R6 gói giám sát | Bên cho vay không ký: vẫn lãi (bảng dưới) |
 | **MoMo sở hữu (M4)** | **Bản quyền năm** (giả định khoảng 6 tỷ ₫) + phí bảo trì ≥ chi phí đội bảo trì | Có thể thêm phần thưởng theo K4 nếu MoMo muốn | MoMo chịu chi phí AI và hạ tầng; Yofina không còn chi phí theo người dùng |
 

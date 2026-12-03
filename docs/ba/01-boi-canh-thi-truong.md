@@ -9,7 +9,7 @@ Số trong ngoặc vuông, ví dụ [#9], là số thứ tự nguồn ở [mục
 
 1. **Ví điện tử đã phổ biến, nhưng phần lớn chỉ để thanh toán.** Cuối 9/2025 có khoảng 30,35 triệu ví đang hoạt động. MoMo (64%) và ZaloPay (43%) dẫn đầu về mức thâm nhập [#9]. Công cụ quản lý chi tiêu có sẵn trong ví đều **nhìn lại quá khứ**: ghi nhận, phân loại, ngân sách và báo cáo (theo trang chính thức, [09](09-phan-tich-doi-thu.md)).
 2. **Nhu cầu quản lý có thật, nhưng rất ít người duy trì được.** Theo số nội bộ của MoMo, hơn 90% người dùng muốn quản lý chi tiêu, chỉ 8% làm có hệ thống [#11]. Khoảng 3 triệu người dùng tính năng Quản Lý Chi Tiêu mỗi tháng, trên nền hơn 30 triệu người dùng [#10].
-3. **Nợ nhỏ (mua trước trả sau) đã thành chuyện thường ở người trẻ, và bị phân tán.** Trong các khảo sát 2026, 61–64% người 18–35 tuổi từng dùng [#6, #7]. Trong một mẫu Gen Z có dùng BNPL, 37,5% có từ 3 tài khoản cùng lúc và 29,8% từng trả chậm [#4].
+3. **Nợ nhỏ (mua trước trả sau) đã thành chuyện thường ở người trẻ, và bị phân tán.** Trong các khảo sát 2026, 61–64% người 18–35 tuổi từng dùng [#6, #7]. Trong một mẫu Gen Z có dùng BNPL, 37,5% từng có ít nhất 3 khoản BNPL đồng thời và 29,8% từng trả chậm [#4].
 4. **Phí và nghĩa vụ là thứ người trẻ không nhìn thấy trước.**
    - **Số phải trả có thể cao hơn giá trị đã mua, kể cả khi trả đủ và đúng hạn.** Một đơn 200.000 ₫ chịu phí dịch vụ 33.000 ₫, tức 16,5% giá trị đơn. Một giao dịch nhỏ đầu tháng có thể làm phát sinh phí của cả tháng. Bài báo kết luận: "Tên ứng dụng hay mức lãi suất giới thiệu chưa đủ để xác định tổng tiền phải trả" [#20].
    - **Phí trả chậm cao, nằm trong biểu phí.** Biểu phí MoMo công bố phí trả chậm từ 5,25% đến 21% dư nợ quá hạn, tùy số ngày chậm, hiệu lực từ 01/04/2026 ([trang chính thức của MoMo](https://www.momo.vn/hoi-dap/phi-cham-tra-vi-tra-sau)). Phần dư nợ chuyển kỳ chịu phí 6,3% [#20].
@@ -62,7 +62,7 @@ Lưu ý: chưa có nguồn nào cắt đúng nhóm 18–30. Các khảo sát dù
 | 85% người Việt dùng công cụ quản lý tài sản số; 29% dùng để theo dõi chi tiêu và dòng tiền; 30% theo dõi chi tiêu chủ động | 18–65, 1.000 người VN, khảo sát 6/2026 | UOB ACSS 2026, 17/11/2026 | Cao (báo cáo gốc) |
 | Hơn một nửa dùng AI cho tài chính hằng ngày; 30% dùng AI cho quyết định ngân sách, chi tiêu, tiết kiệm. Nhưng **82% tin người thân, bạn bè hơn AI**; 76% tin app ngân sách | Như trên | Như trên | Cao |
 | 89% tiết kiệm ít nhất 10% thu nhập; 92% có quỹ dự phòng; 59% có quỹ đủ 3–6 tháng chi tiêu | Như trên (toàn mẫu, không riêng người trẻ) | Như trên | Cao |
-| **Gen Z là nhóm chuẩn bị tài chính kém nhất**: chỉ 47% có khoản tiết kiệm đủ chi tiêu hơn 3 tháng; 5% hoàn toàn không có quỹ dự phòng hay bảo hiểm | Gen Z | VnEconomy tóm tắt UOB ACSS 2026 | Trung bình (bản tóm tắt báo chí, cần đối chiếu bản gốc) |
+| **Gen Z là nhóm chuẩn bị tài chính kém nhất**: chỉ 47% có khoản tiết kiệm đủ chi tiêu hơn 3 tháng; 5% hoàn toàn không có quỹ dự phòng hay bảo hiểm | Gen Z | VnEconomy 20/11/2025, tóm tắt **UOB ACSS 2025** (khảo sát 5–6/2025) | Trung bình (bản tóm tắt báo chí) |
 | 77% Gen Z thích tận hưởng hiện tại hơn lo cho tương lai; áp lực bạn bè và xã hội khiến khó tiết kiệm | Gen Z | VnEconomy, Nhịp cầu đầu tư (UOB) | Trung bình |
 | 62% người Việt lo chi phí sinh hoạt tăng | Toàn mẫu | Dân trí 18/11/2026 (UOB ACSS 2026) | Trung bình |
 | Hơn 90% muốn quản lý chi tiêu, chỉ 8% làm có hệ thống | Người dùng MoMo | Blog MoMo 14/10/2026 (số nội bộ, không công bố phương pháp) | Thấp–trung bình |
@@ -74,7 +74,7 @@ Lưu ý: chưa có nguồn nào cắt đúng nhóm 18–30. Các khảo sát dù
 | 61,73% đã dùng mua trước trả sau, phần lớn là sinh viên 18–22 thu nhập dưới 10 triệu/tháng. Động cơ: voucher, đỡ thiếu tiền tạm thời | 173 người 18–35 | Dân trí 31/01/2026 | Thấp (mẫu nhỏ, không rõ đơn vị khảo sát) |
 | 64,3% đã dùng mua trước trả sau trong 12 tháng | 18–35 | Đời sống & Pháp luật 08/2026 | Trung bình |
 | 41% người 22–35 dùng trong 6 tháng, gần gấp đôi 3 năm trước. Khoảng 60% người trẻ có ít nhất một khoản nợ tiêu dùng, **25% thường quên hoặc trả chậm** | 22–35 | Báo Đầu tư 07/10/2026 (PGS.TS Lê Thanh Tâm, NEU, dẫn nghiên cứu không nêu tên) | Trung bình–thấp |
-| Trong 275 Gen Z đã dùng BNPL: 54,5% là sinh viên; **68,4% chưa từng học quản lý tài chính cá nhân**; 40% dùng từ 2 lần/tháng; **37,5% có từ 3 tài khoản BNPL cùng lúc**; **29,8% từng trả chậm**; 66,5% ít nhất thỉnh thoảng phải cắt chi tiêu khác để trả; 19,2% dùng tín dụng khác để trả | Gen Z có dùng BNPL | Tạp chí Kinh tế – Tài chính 20/09/2026 | Trung bình (nghiên cứu có phương pháp, mẫu tự báo cáo) |
+| Trong 275 Gen Z đã dùng BNPL: 54,5% là sinh viên; **68,4% chưa từng học quản lý tài chính cá nhân**; 40% dùng từ 2 lần/tháng; **37,5% từng duy trì ít nhất 3 khoản BNPL đồng thời**; **29,8% từng trả chậm**; 66,5% ít nhất thỉnh thoảng phải cắt chi tiêu khác để trả; 19,2% dùng tín dụng khác để trả | Gen Z có dùng BNPL | Tạp chí Kinh tế – Tài chính 20/09/2026 | Trung bình (nghiên cứu có phương pháp, mẫu tự báo cáo) |
 | Điểm hiểu biết tài chính khách quan 2,88/5 (57,6% câu đúng). Yếu tố tác động mạnh nhất tới kiểm soát rủi ro BNPL: **tự kiểm soát (β 0,316)** và **nhận thức rủi ro (β 0,305)**, hơn hẳn kiến thức tài chính (β 0,132) | Như trên | Như trên | Trung bình |
 | Việt Nam **chưa có số liệu công khai** về số tài khoản BNPL mỗi sinh viên. Người trẻ coi hạn mức như thu nhập; nền tảng nhấn "0%" hơn tổng số phải trả | Sinh viên | Công dân khuyến học 30/10/2026 (bài dự thi, dẫn TS Hoàng Văn Thành) | Thấp (ý kiến) |
 | Dư nợ tiêu dùng tăng 26% năm 2025; nợ quá hạn thẻ 6–8% | Toàn thị trường | Báo Đầu tư 07/10/2026 | Trung bình |
@@ -92,7 +92,7 @@ Lưu ý: chưa có nguồn nào cắt đúng nhóm 18–30. Các khảo sát dù
 | ID | Pain point | Bằng chứng | Công cụ hiện tại làm gì |
 |---|---|---|---|
 | P1 | **Không biết trước lúc thiếu tiền.** Chỉ thấy đã tiêu gì, không thấy sắp hụt khi nào trước kỳ lương | Công cụ đều nhìn lại (mục 3); 62% lo chi phí sinh hoạt | Ngân sách và cảnh báo vượt mức **sau khi** đã tiêu |
-| P2 | **Nợ nhỏ phân tán, không thấy tổng nghĩa vụ.** Nhiều tài khoản trả sau, nhiều ngày đến hạn | 37,5% có từ 3 tài khoản BNPL; 25% thường quên hoặc trả chậm | Mỗi sản phẩm tự hiện dư nợ của mình, không gộp vào kế hoạch chi |
+| P2 | **Nợ nhỏ phân tán, không thấy tổng nghĩa vụ.** Nhiều tài khoản trả sau, nhiều ngày đến hạn | 37,5% từng có ít nhất 3 khoản BNPL đồng thời; 25% thường quên hoặc trả chậm | Mỗi sản phẩm tự hiện dư nợ của mình, không gộp vào kế hoạch chi |
 | P3 | **Phí bất ngờ và tổng chi phí thật bị che.** Thấy "0%" mà không thấy phí dịch vụ, phí trễ | Ca 200.000 ₫ [#6]; phí 33.000 ₫ bằng 16,5% đơn 200.000 ₫ dù trả đúng hạn, phí trả chậm 5,25–21% [#20]; "nhấn 0% hơn tổng phải trả" [#8] | Biểu phí nằm trong điều khoản, không tính sẵn lúc mua |
 | P4 | **Muốn quản lý nhưng không duy trì được.** Nhập tay, phân loại sai, bỏ giữa chừng | Hơn 90% muốn, 8% làm có hệ thống | AI phân loại trong ví (MoMo); app độc lập chủ yếu nhập tay |
 | P5 | **Quyết định lúc mua dựa trên cảm hứng.** Thiếu hiểu biết và thiếu tự kiểm soát đúng lúc cần | 68,4% chưa học quản lý tài chính; điểm 2,88/5; tự kiểm soát là yếu tố mạnh nhất; 66,5% phải cắt chi khác để trả | Không có bước "kiểm tra trước khi quẹt" |
@@ -153,14 +153,14 @@ Lưu ý: chưa có nguồn nào cắt đúng nhóm 18–30. Các khảo sát dù
 - **Nên làm thêm** (đề xuất, chủ dự án chọn):
   1. Mở app MoMo, ZaloPay, một app ngân hàng; chụp màn hình tính năng quản lý chi tiêu để chốt bảng mục 3. Đây là câu hỏi còn mở trong [open-questions](../requirements/open-questions.md).
   2. Phỏng vấn nhanh 5–8 người 18–30 có dùng trả sau, dựa trên P1–P7, để có trích dẫn thật cho slide.
-  3. Đối chiếu số Gen Z của UOB ACSS 2026 trên báo cáo gốc hoặc infographic.
+  3. Số Gen Z 47% thuộc UOB ACSS 2025 (đối chiếu VnEconomy 03/12). Trang UOB ACSS 2026 Việt Nam không có số này; tìm số Gen Z mới hơn nếu cần.
 
 ## 9. Nguồn
 
 | # | Nguồn | Ngày | Loại | Độ tin cậy |
 |---|---|---|---|---|
 | 1 | [UOB ASEAN Consumer Sentiment Study 2026, Vietnam](https://www.uob.com.sg/asean-insights/articles/acss-2026-vietnam.page) | 17/11/2026 | Khảo sát ngân hàng, 1.000 người VN | Cao |
-| 2 | [VnEconomy: UOB, người tiêu dùng Việt dẫn đầu khu vực về mức độ lạc quan](https://vneconomy.vn/uob-nguoi-tieu-dung-viet-dan-dau-khu-vuc-ve-muc-do-lac-quan-voi-nen-tang-tai-chinh-vung-vang.htm) | 2026 (chưa đối chiếu ngày) | Báo chí tóm tắt (số Gen Z) | Trung bình |
+| 2 | [VnEconomy: UOB, người tiêu dùng Việt dẫn đầu khu vực về mức độ lạc quan](https://vneconomy.vn/uob-nguoi-tieu-dung-viet-dan-dau-khu-vuc-ve-muc-do-lac-quan-voi-nen-tang-tai-chinh-vung-vang.htm) | 20/11/2025 (ACSS 2025) | Báo chí tóm tắt (số Gen Z) | Trung bình |
 | 3 | [Dân trí: người tiêu dùng Việt Nam lạc quan nhất ASEAN](https://dantri.com.vn/kinh-doanh/nguoi-tieu-dung-viet-nam-lac-quan-nhat-asean-uu-tien-tiet-kiem-20261118213710875.htm) | 18/11/2026 | Báo chí | Trung bình |
 | 4 | [Tạp chí Kinh tế – Tài chính: Hiểu biết tài chính và kiểm soát rủi ro BNPL của Gen Z](https://nghiencuu.tapchikinhtetaichinh.vn/hieu-biet-tai-chinh-va-kiem-soat-rui-ro-dich-vu-mua-truoc-tra-sau-cua-gen-z-viet-nam-167509.html) | 20/09/2026 | Nghiên cứu, 275 người | Trung bình |
 | 5 | [Báo Đầu tư: Mua trước trả sau tăng mạnh, người trẻ ngập trong nợ nần](https://baodautu.vn/mua-truoc-tra-sau-tang-manh-nguoi-tre-ngap-trong-no-nan-d714532.html) | 07/10/2026 | Báo chí dẫn chuyên gia | Trung bình–thấp |

@@ -37,10 +37,10 @@ Slide dự phòng (thay vào nếu cần, hoặc để ở phần hỏi đáp ch
   - Minh, 22 tuổi, lương 9 triệu, dùng trả sau. Ba tháng liền cuối tháng phải bù tiền ăn **3,5 triệu ₫**, lấy từ chính hũ Du lịch và hũ Dự phòng ([14 mục 2](14-ke-hoach-hu-ben-vung-loi-dan-slide.md)).
   - Hai đến ba số thị trường (chọn ở dưới).
 - **Số có nguồn để chọn:**
-  - **29,8%** người dùng trả sau từng trả chậm; **37,5%** có từ 3 tài khoản trả sau ([01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)).
+  - Trong 275 Gen Z đã dùng BNPL: **29,8%** từng trả chậm; **37,5%** từng có ít nhất 3 khoản BNPL đồng thời ([01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ)).
   - Hơn **90%** muốn quản lý chi tiêu, chỉ **8%** làm có hệ thống ([01](01-boi-canh-thi-truong.md), nguồn #11, số MoMo tự công bố).
   - Phí trả sau 33.000 ₫/tháng, quy ra năm khoảng **40–79%** trên khoản dư nợ nhỏ 0,5–1 triệu ([11 mục 2.1](11-can-bang-chi-phi-va-loi-ich.md)).
-  - Chỉ **47%** Gen Z có tiết kiệm đủ hơn 3 tháng chi tiêu (UOB ACSS 2026, [01](01-boi-canh-thi-truong.md)).
+  - Chỉ **47%** Gen Z có tiết kiệm đủ hơn 3 tháng chi tiêu (UOB ACSS 2025, [01](01-boi-canh-thi-truong.md)).
 - **Hình:** dòng thời gian một tháng của Minh: lương ngày 5, các khoản trả sau, ngày hũ Ăn uống cạn 23/11, ngày rút Du lịch bù tiền ăn.
 - **Phương án:** **A** mở bằng chuyện Minh rồi mới đưa số (gần gũi, dễ nhớ). **B** mở bằng 3 số thị trường rồi mới tới Minh (mạnh về quy mô).
 
@@ -238,10 +238,10 @@ Mã [S…] dùng trong slide 9. **Số công nghệ, thời gian chạy, hạ t�
 
 | Mã | Số | Slide | Nguồn gốc | Ngày | Loại, độ tin cậy | Tài liệu BA |
 |---|---|---|---|---|---|---|
-| S1 | 29,8% từng trả chậm; 37,5% có từ 3 tài khoản trả sau (275 Gen Z dùng BNPL) | 1 | [Tạp chí Kinh tế – Tài chính](https://nghiencuu.tapchikinhtetaichinh.vn/hieu-biet-tai-chinh-va-kiem-soat-rui-ro-dich-vu-mua-truoc-tra-sau-cua-gen-z-viet-nam-167509.html) | 20/09/2026 | Công khai, trung bình (mẫu 275) | [01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ) |
+| S1 | 29,8% từng trả chậm; 37,5% từng có ít nhất 3 khoản BNPL đồng thời (275 Gen Z dùng BNPL) | 1 | [Tạp chí Kinh tế – Tài chính](https://nghiencuu.tapchikinhtetaichinh.vn/hieu-biet-tai-chinh-va-kiem-soat-rui-ro-dich-vu-mua-truoc-tra-sau-cua-gen-z-viet-nam-167509.html) | 20/09/2026 | Công khai, trung bình (mẫu 275) | [01 mục 4.2](01-boi-canh-thi-truong.md#42-mua-trước-trả-sau-và-nợ-nhỏ) |
 | S2 | Hơn 90% muốn quản lý chi tiêu, 8% làm có hệ thống | 1 | [Blog MoMo](https://www.momo.vn/tai-chinh/blog/app-quan-ly-chi-tieu-5166) | 14/10/2026 | Công khai, thấp–trung bình (số nội bộ MoMo, không nêu phương pháp) | [01 mục 4.1](01-boi-canh-thi-truong.md#41-hành-vi-tài-chính-và-mức-chuẩn-bị) |
 | S3 | Phí 33.000 ₫/tháng; 396.000 ₫/năm; 40–79%/năm trên dư nợ 0,5–1 triệu | 1, 9 | [MoMo biểu phí Ví Trả Sau](https://www.momo.vn/vi-tra-sau/bieu-phi); phép quy đổi do nhóm tính | 2026 | Công khai (phí), tính toán (tỷ lệ) | [11 mục 2.1](11-can-bang-chi-phi-va-loi-ich.md#21-phí-cố-định-nặng-nhất-với-người-dư-nợ-nhỏ) |
-| S4 | 47% Gen Z có quỹ đủ hơn 3 tháng chi tiêu | 1, 9 | [UOB ACSS 2026 Vietnam](https://www.uob.com.sg/asean-insights/articles/acss-2026-vietnam.page); số Gen Z qua [VnEconomy](https://vneconomy.vn/uob-nguoi-tieu-dung-viet-dan-dau-khu-vuc-ve-muc-do-lac-quan-voi-nen-tang-tai-chinh-vung-vang.htm) | 17/11/2026 | Công khai, trung bình (số Gen Z từ bản tóm tắt báo chí) | [01 mục 4.1](01-boi-canh-thi-truong.md#41-hành-vi-tài-chính-và-mức-chuẩn-bị) |
+| S4 | 47% Gen Z có quỹ đủ hơn 3 tháng chi tiêu | 1, 9 | UOB ACSS 2025, qua [VnEconomy](https://vneconomy.vn/uob-nguoi-tieu-dung-viet-dan-dau-khu-vuc-ve-muc-do-lac-quan-voi-nen-tang-tai-chinh-vung-vang.htm) | 20/11/2025 | Công khai, trung bình (số Gen Z từ bản tóm tắt báo chí) | [01 mục 4.1](01-boi-canh-thi-truong.md#41-hành-vi-tài-chính-và-mức-chuẩn-bị) |
 | S5 | Minh 22 tuổi, lương 9 triệu, bù tiền ăn 3,5 triệu ₫ | 1 | Persona `minh`, dữ liệu tổng hợp 120 ngày | — | **Nhân vật minh họa**, ghi "dữ liệu mô phỏng" | [14 mục 2](14-ke-hoach-hu-ben-vung-loi-dan-slide.md) |
 | S6 | MoMo hơn 30 triệu người dùng; Quản Lý Chi Tiêu hơn 3 triệu/tháng (khoảng 10%); Ví Trả Sau khoảng 2 triệu | 9 | [CafeF](https://cafef.vn/momo-dua-tai-chinh-so-den-gan-hon-voi-nguoi-viet-gop-phan-nang-cao-chat-luong-song-tu-nhung-thay-doi-nho-moi-ngay-188261105224527097.chn) | 05/11/2026 | Công khai, thấp–trung bình (doanh nghiệp tự công bố) | [01 mục 2](01-boi-canh-thi-truong.md#2-thị-trường-ví-điện-tử-việt-nam), [08 K1](08-kpi-kinh-doanh.md#31-k1-15-người-dùng-trả-sau-dùng-yofina-sau-12-tháng) |
 | S7 | Erica khoảng 35% khách hàng số (20,6 triệu trên khoảng 59 triệu) sau 7 năm | 9 | [Bank of America newsroom](https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/03/bofa-ai-and-digital-innovations-fuel-30-billion-client-interacti.html) | 10/03/2026 | Công khai, cao | [08 K1](08-kpi-kinh-doanh.md#31-k1-15-người-dùng-trả-sau-dùng-yofina-sau-12-tháng) |
