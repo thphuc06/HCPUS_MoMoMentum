@@ -229,9 +229,9 @@ Bảng dưới là **kịch bản cơ sở khi tích hợp**: tóm tắt thói q
 
 **Điểm hòa vốn** ở phí nền 600 ₫: khoảng **16% giao dịch gọi model nhỏ**, với tóm tắt mỗi tuần.
 
-**Hệ quả:** phí nền 300 ₫ của bản 01/12 **thấp hơn chi phí** (lỗ khoảng 130 ₫/người); 500 ₫ chỉ lời khoảng 14%. **Chốt 02/12 (BA duyệt): phí nền 600 ₫/người hoạt động cho cả pilot và năm đầu** (biên khoảng 28% ở kịch bản cơ sở, hơi dưới mức 30% đặt ra), vẫn thấp hơn nhiều giá trị bên cho vay nhận được (khoảng 2.000 ₫/người, K9).
+**Quyết định cho tài liệu 03/12 ([#33](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/33)).** Giữ **600 ₫/người hoạt động/tháng** làm phí nền đề xuất cho pilot và giả định cho năm đầu. Với giá vốn AI và hạ tầng khoảng **430 ₫** khi tích hợp, biên ước tính **khoảng 28%**. Để đạt biên 30% ở mức thu 600 ₫, chi phí mỗi người cần xuống **420 ₫**. Với cấu hình đang chạy khoảng **1.540 ₫**, riêng phí nền 600 ₫ thiếu khoảng **940 ₫/người/tháng**. Pilot [#83](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/83) đo lại giá vốn và doanh thu trước khi chốt giá thương mại.
 
-**Gói Thông minh tính lại** (what-if đo trên v40 khoảng 1.300–1.500 ₫, lấy cận trên): 8 what-if × 1.500 = 12.000 ₫; 20 tra cứu × 79 = 1.580 ₫; 10 phiên Runtime × 79 = 790 ₫; 2 ảnh × 263 = 526 ₫; cộng phần Cơ bản 330 ₫ ⇒ **khoảng 15.200 ₫**, cộng hạ tầng khoảng 15.300 ₫. Giá 19.000 ₫ vẫn có lời, biên khoảng 19% (chưa làm tối ưu).
+**Gói Thông minh, dự phóng theo hạn mức.** 8 what-if × 1.500 ₫ + 20 tra cứu × 79 ₫ + 10 phiên Runtime × 79 ₫ + 2 ảnh × 263 ₫, cộng khoảng 430 ₫ của gói Cơ bản khi tích hợp, cho tổng giá vốn AI và hạ tầng **khoảng 15.300 ₫/người/tháng**. Mô hình năm đầu dùng **19.000 ₫/người/tháng là doanh thu bán buôn bổ sung dự kiến Yofina thực nhận** từ gói Thông minh. So giá vốn toàn gói với riêng khoản thu này cho biên ước tính **khoảng 19%**. Biên 30% với cùng mức dùng cần thu khoảng **21.900 ₫** hoặc giảm giá vốn xuống **13.300 ₫**. Nếu 19.000 ₫ là giá bán lẻ, tính lại biên theo phần Yofina thực nhận.
 
 **Năm đầu (300.000 người, 9.000 gói Thông minh), theo số mới:**
 
@@ -296,9 +296,9 @@ Công thức ([mục 5.3](#53-cách-tính-giá)): **sàn = (chi phí AI + chi ph
 | Chi phí hạ tầng [giả định] | 30 triệu ₫ | 30 triệu ₫ |
 | **Lãi gộp** | **485 triệu ₫ (75%)** | **185 triệu ₫ (53%)** |
 
-**Câu cho slide (cập nhật 02/12).** “Phí nền đề xuất là 600 ₫ mỗi người hoạt động mỗi tháng, dựa trên kịch bản chi phí khoảng 430 ₫ khi tích hợp. Hòa vốn khi dưới khoảng 16% giao dịch phải gọi model. Pilot sẽ đo chi phí thực và xác định phần thanh toán theo lợi ích đo được.”
+**Câu cho slide (chốt 03/12).** “Phí nền đề xuất cho pilot là **600 ₫/người hoạt động/tháng**. Với tóm tắt thói quen hằng tuần và danh mục giao dịch do ví cung cấp, giá vốn AI và hạ tầng ước tính **430 ₫**, cho biên khoảng **28%**. Bản demo đang chạy ước tính **1.540 ₫**. Pilot sẽ đo giá vốn thực và doanh thu Yofina thực nhận.”
 
-**Còn phải đo:** chi phí hạ tầng thật mỗi người (pilot); chi phí AI theo ý định trên bản cuối (v39 hoặc v40); giá bản quyền M4 là giả định để so sánh, không phải báo giá.
+**Đo trong pilot [#83](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/83).** Ghi chi phí AI theo ý định, mức sử dụng thực, chi phí hạ tầng và phục vụ trực tiếp mỗi người, doanh thu Yofina thực nhận và lợi ích của đối tác. Đối chiếu K6, K7 trước khi chốt giá thương mại. Giá bản quyền M4 tiếp tục là giả định.
 
 ## 4. Chỉ số đo lường
 
@@ -483,7 +483,7 @@ Gói được chia theo **loại chi phí** của từng tính năng trong kiế
 
 Nguyên tắc chia gói:
 - **An toàn không bán thêm tiền.** Xác nhận trước khi ghi, luật phù hợp, cảnh báo phí và nhãn AI có ở mọi gói. Nếu gói thấp thiếu những thứ này, người dùng gói thấp sẽ chịu rủi ro, và đó là rủi ro uy tín cho cả đối tác.
-- **Gói Cơ bản phải đủ để thấy giá trị.** Gói này chạy gần như không tốn tiền LLM, nên có thể phát cho toàn bộ người dùng ví để tạo phễu.
+- **Gói Cơ bản phải đủ để thấy giá trị.** Thẻ số liệu dùng engine tính sẵn. Giá vốn gói còn phụ thuộc tần suất tóm tắt thói quen, tỷ lệ giao dịch gọi model và hạ tầng phân bổ theo người dùng (mục 3d).
 - **Gói cao bán theo mức dùng AI**, có hạn mức lượt mỗi tháng. Hết hạn mức thì quay về thẻ số liệu tất định, vì cơ chế này đã có (trần lượt gọi trong `yofina_core.llm`, NFR-35).
 
 ### 5.3 Cách tính giá

@@ -53,20 +53,20 @@ Thu thập tối thiểu (BC-06): chỉ những gì cần cho dự báo và ki�
 
 | Giai đoạn | Chạy ở đâu | Chi phí AI và hạ tầng | Yofina thu |
 |---|---|---|---|
-| Pilot (M2 + sàn) | Hạ tầng Yofina | Yofina chịu, **được bù bằng phí sàn** | Phí sàn + phần theo kết quả ([06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112)) |
-| Năm đầu (M7) | Hạ tầng Yofina | Yofina chịu, mọi dòng giá ≥ chi phí | Ví, bên cho vay, gói nâng cao |
+| Pilot (M2 + sàn) | Hạ tầng Yofina | Yofina chịu chi phí. Kịch bản tích hợp ước khoảng **430 ₫/người/tháng** với tóm tắt hằng tuần và danh mục giao dịch từ ví. Bản demo tóm tắt mỗi đêm ước khoảng **1.540 ₫**. | Phí nền đề xuất **600 ₫/người hoạt động/tháng** và phần theo kết quả. Biên Cơ bản ước khoảng 28% khi tích hợp. [06 mục 3d](06-mo-hinh-kinh-doanh.md#3d-giá-kết-hợp-phí-nền-có-sàn--phần-theo-kết-quả-0112) |
+| Năm đầu (M7) | Hạ tầng Yofina | Yofina chịu chi phí. Kết quả pilot xác định giá vốn và hạn mức từng gói. | Doanh thu dự kiến từ ví, bên cho vay và phần bán buôn bổ sung của gói nâng cao. |
 | MoMo sở hữu (M4) | Hạ tầng MoMo | **MoMo chịu**, dùng model của MoMo | Bản quyền năm + bảo trì |
 
 ## 6. Các bước tích hợp đề xuất
 
 1. **Sandbox 2–4 tuần:** MoMo cấp dữ liệu giao dịch đã ẩn danh của một nhóm nhỏ; chạy lại backtest K5 trên dữ liệu thật; thử model của MoMo trên bộ golden.
-2. **Pilot 4–8 tuần có nhóm đối chứng** ([06 mục 4.4](06-mo-hinh-kinh-doanh.md#44-cách-đo-thật-pilot-có-nhóm-đối-chứng)): điểm vào E1 đến E4 cho nhóm thử; đo K4 (trễ hạn), K3 (giữ chân), chi phí thật mỗi người.
+2. **Pilot 8 tuần có nhóm đối chứng** theo [kế hoạch đo chi tiết](06-mo-hinh-kinh-doanh.md#44-cách-đo-thật-pilot-có-nhóm-đối-chứng). Dùng E1 đến E4 cho nhóm thử. Đo K4 (trễ hạn), K3 (giữ chân), giá vốn theo người dùng và doanh thu Yofina thực nhận. [#83](https://github.com/thphuc06/HCPUS_MoMoMentum/issues/83)
 3. **Mở rộng (M7):** thêm E5 (trợ lý) có hạn mức; nối biểu phí của các bên cho vay.
 4. **Bàn giao (M4):** chuyển mã và bộ eval; MoMo chạy trên hạ tầng của mình.
 
 ## 7. Câu cho slide
 
-*"Yofina được thiết kế để chạy bên trong MoMo: bốn điểm chạm không cần LLM (trang chủ, lương về, màn thanh toán, nhắc hạn trả sau) cho mọi người dùng với chi phí AI ước tính khoảng 330 ₫ mỗi tháng khi tích hợp; LLM chỉ ở trợ lý, đổi được sang model của MoMo vì mọi con số do engine tính. AI đề xuất, con người quyết định."*
+*"Yofina được thiết kế để tích hợp vào MoMo. AI dự báo xác suất cạn từng hũ, phát hiện đổi thói quen và lập lộ trình được engine kiểm tra. Các điểm chạm trong ví có thể dùng kết quả tính sẵn. LLM hỗ trợ trợ lý và các bước nền như phân hũ, tóm tắt. Giá vốn AI của gói Cơ bản ước tính khoảng 330 ₫/người/tháng trong kịch bản tích hợp. AI đề xuất, con người quyết định."*
 
 ## 8. Giới hạn cần nói thật
 
