@@ -438,6 +438,8 @@ Chia vai cho 3 người: một người lo agent và harness, một người lo 
 
 ## 16. Kế thừa từ Swinburne và câu hỏi mở (§16)
 
+> **Đính chính 03/12/2026 (đội Yofina).** Câu "khoảng một nửa nền kỹ thuật dùng lại được" và cột "Giữ" dưới đây là nhận định lúc viết proposal (bản nháp 20/11/2026), nói về ý tưởng và thiết kế.
+
 Khoảng một nửa nền kỹ thuật của proposal Swinburne dùng lại được; phần thay đổi lớn nhất là đổi trục từ tín hiệu vĩ mô sang nghĩa vụ và hành vi của từng người.
 
 | Thành phần trong Swinburne | Quyết định | Thay đổi |
